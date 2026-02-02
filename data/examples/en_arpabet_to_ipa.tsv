@@ -1,0 +1,20 @@
+HELLO	HH AH0 L OW1	h ə l oʊ	0 1
+WORLD	W ER1 L D	w ɝ l d	1
+COMPUTER	K AH0 M P Y UW1 T ER0	k ə m p j u t ɚ	0 1 0
+LANGUAGE	L AE1 NG G W IH0 JH	l æ ŋ g w ɪ dʒ	1 0
+MACHINE	M AH0 SH IY1 N	m ə ʃ i n	0 1
+LEARNING	L ER1 N IH0 NG	l ɝ n ɪ ŋ	1 0
+ACCENT	AE1 K S EH2 N T	æ k s ɛ n t	1 2
+STRESS	S T R EH1 S	s t ɹ ɛ s	1
+PHONEME	F OW1 N IY0 M	f oʊ n i m	1 0
+ENGLISH	IH1 NG G L IH0 SH	ɪ ŋ g l ɪ ʃ	1 0
+MODEL	M AA1 D AH0 L	m ɑ d ə l	1 0
+NEURAL	N UH1 R AH0 L	n ʊ ɹ ə l	1 0
+TRANSFORMER	T R AE0 N S F AO1 R M ER0	t ɹ æ n s f ɔ ɹ m ɚ	0 1 0
+DATA	D EY1 T AH0	d eɪ t ə	1 0
+TRAINING	T R EY1 N IH0 NG	t ɹ eɪ n ɪ ŋ	1 0
+EVALUATION	IH0 V AE2 L Y UW0 EY1 SH AH0 N	ɪ v æ l j u eɪ ʃ ə n	0 2 0 1 0
+PRONUNCIATION	P R AH0 N AH2 N S IY0 EY1 SH AH0 N	p ɹ ə n ə n s i eɪ ʃ ə n	0 2 0 1 0
+DICTIONARY	D IH1 K SH AH0 N EH2 R IY0	d ɪ k ʃ ə n ɛ ɹ i	1 0 2 0
+PERFORMANCE	P ER0 F AO1 R M AH0 N S	p ɚ f ɔ ɹ m ə n s	0 1 0
+ACCELERATE	AE0 K S EH1 L ER0 EY2 T	æ k s ɛ l ɚ eɪ t	0 1 0 2
