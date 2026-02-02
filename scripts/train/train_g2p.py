@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 import argparse
+import math
 import os
 import sys
 from pathlib import Path
@@ -41,6 +42,66 @@ def _override(config: Dict[str, Any], args: argparse.Namespace) -> None:
         config.setdefault("data", {})["max_samples"] = args.max_samples
     if args.epochs is not None:
         config.setdefault("train", {})["epochs"] = args.epochs
+
+
+def _build_scheduler(optimizer, train_cfg, steps_per_epoch, epochs):
+    """Build LR scheduler with linear warmup + cosine decay, or None."""
+    sched_cfg = train_cfg.get("scheduler")
+    if not sched_cfg:
+        return None
+    warmup_steps = int(sched_cfg.get("warmup_steps", 500))
+    min_lr = float(sched_cfg.get("min_lr", 1e-6))
+    base_lr = optimizer.param_groups[0]["lr"]
+    total_steps = steps_per_epoch * epochs
+
+    def lr_lambda(step):
+        if step < warmup_steps:
+            return max(step, 1) / max(warmup_steps, 1)
+        progress = (step - warmup_steps) / max(total_steps - warmup_steps, 1)
+        cosine = 0.5 * (1.0 + math.cos(math.pi * progress))
+        return max(min_lr / base_lr, cosine)
+
+    return torch.optim.lr_scheduler.LambdaLR(optimizer, lr_lambda)
+
+
+@torch.no_grad()
+def _validate(model, val_loader, phone_loss_fn, prosody_loss_fn,
+              w_phone, w_prosody, device, use_amp):
+    """Run validation and return (avg_loss, avg_phone_loss, avg_prosody_loss)."""
+    model.eval()
+    total_loss = 0.0
+    total_phone = 0.0
+    total_prosody = 0.0
+    n = 0
+    for batch in val_loader:
+        src = batch["src"].to(device)
+        phones = batch["phones"].to(device)
+        prosody = batch["prosody"].to(device)
+        phones_in = phones[:, :-1]
+        phones_out = phones[:, 1:]
+        prosody_in = prosody[:, :-1]
+        prosody_out = prosody[:, 1:]
+
+        with torch.cuda.amp.autocast(enabled=use_amp):
+            phone_logits, prosody_logits = model(src, phones_in, prosody_in)
+            phone_loss = phone_loss_fn(
+                phone_logits.reshape(-1, phone_logits.size(-1)),
+                phones_out.reshape(-1),
+            )
+            prosody_loss = prosody_loss_fn(
+                prosody_logits.reshape(-1, prosody_logits.size(-1)),
+                prosody_out.reshape(-1),
+            )
+            loss = w_phone * phone_loss + w_prosody * prosody_loss
+
+        total_loss += loss.item()
+        total_phone += phone_loss.item()
+        total_prosody += prosody_loss.item()
+        n += 1
+
+    if n == 0:
+        return 0.0, 0.0, 0.0
+    return total_loss / n, total_phone / n, total_prosody / n
 
 
 def main() -> None:
@@ -102,6 +163,19 @@ def main() -> None:
         collate_fn=collate_fn,
     )
 
+    # Validation loader
+    val_loader = None
+    dev_tsv = data_cfg.get("dev_tsv")
+    if dev_tsv and os.path.exists(dev_tsv):
+        val_dataset = G2PDataset(dev_tsv, lang=lang, max_samples=max_samples)
+        val_loader = DataLoader(
+            val_dataset,
+            batch_size=batch_size,
+            shuffle=False,
+            num_workers=num_workers,
+            collate_fn=collate_fn,
+        )
+
     model = G2PModel(
         src_vocab,
         phone_vocab,
@@ -145,9 +219,19 @@ def main() -> None:
     if log_every <= 0:
         log_every = 1
 
+    # LR scheduler
+    scheduler = _build_scheduler(optimizer, train_cfg, len(loader), epochs)
+
     save_dir = Path(train_cfg.get("save_dir", "checkpoints"))
     save_name = train_cfg.get("save_name", "model.pt")
     save_dir.mkdir(parents=True, exist_ok=True)
+
+    # Early stopping config
+    es_cfg = train_cfg.get("early_stopping", {})
+    es_patience = int(es_cfg.get("patience", 0))
+    es_min_delta = float(es_cfg.get("min_delta", 0.0))
+    es_counter = 0
+    best_val_loss = float("inf")
 
     use_wandb = False
     wandb_run = None
@@ -215,6 +299,8 @@ def main() -> None:
                 nn.utils.clip_grad_norm_(model.parameters(), grad_clip)
             scaler.step(optimizer)
             scaler.update()
+            if scheduler is not None:
+                scheduler.step()
 
             loss_val = loss.item()
             phone_val = phone_loss.item()
@@ -261,17 +347,47 @@ def main() -> None:
         epoch_prosody_sum = reduce_sum(epoch_prosody, device)
         epoch_batches = reduce_sum(float(num_batches), device)
 
-        if is_main_process(rank):
-            ckpt_path = save_dir / save_name
-            state_dict = model.module.state_dict() if dist_enabled else model.state_dict()
-            torch.save(
-                {
-                    "model_state": state_dict,
-                    "config": config,
-                },
-                ckpt_path,
+        # Validation
+        val_loss = None
+        if val_loader is not None and is_main_process(rank):
+            eval_model = model.module if dist_enabled else model
+            val_loss, val_phone, val_prosody = _validate(
+                eval_model, val_loader, phone_loss_fn, prosody_loss_fn,
+                w_phone, w_prosody, device, use_amp,
             )
+            print(
+                f"epoch {epoch} val_loss {val_loss:.4f} "
+                f"(phone {val_phone:.4f}, prosody {val_prosody:.4f})"
+            )
+            if use_wandb and wandb_run:
+                wandb_run.log(
+                    {
+                        "val/loss": val_loss,
+                        "val/loss_phone": val_phone,
+                        "val/loss_prosody": val_prosody,
+                        "train/epoch": epoch,
+                        "train/step": global_step,
+                    }
+                )
+
+        if is_main_process(rank):
+            state_dict = model.module.state_dict() if dist_enabled else model.state_dict()
+            ckpt_data = {"model_state": state_dict, "config": config}
+
+            # Save regular checkpoint
+            ckpt_path = save_dir / save_name
+            torch.save(ckpt_data, ckpt_path)
             print(f"Saved checkpoint to {ckpt_path}")
+
+            # Save best model
+            if val_loss is not None and val_loss < best_val_loss - es_min_delta:
+                best_val_loss = val_loss
+                es_counter = 0
+                best_path = save_dir / "best_model.pt"
+                torch.save(ckpt_data, best_path)
+                print(f"Saved best model to {best_path} (val_loss={val_loss:.4f})")
+            elif val_loss is not None:
+                es_counter += 1
 
             if use_wandb and wandb_run and epoch_batches:
                 wandb_run.log(
@@ -283,6 +399,12 @@ def main() -> None:
                         "train/step": global_step,
                     }
                 )
+
+        # Early stopping check
+        if es_patience > 0 and es_counter >= es_patience:
+            if is_main_process(rank):
+                print(f"Early stopping at epoch {epoch} (patience={es_patience})")
+            break
 
         if max_steps and global_step >= max_steps:
             break

@@ -5,6 +5,7 @@ import os
 import random
 import re
 import sys
+from multiprocessing import Pool
 from typing import Iterable, List, Set, Tuple
 
 from sudachipy import dictionary
@@ -63,6 +64,16 @@ def _make_entry(word: str, run_marine: bool) -> Tuple[str, str, str] | None:
     return word, " ".join(phones), " ".join(prosody)
 
 
+def _make_entry_wrapper(args: Tuple[str, str, bool]) -> Tuple[str, str, str, str] | None:
+    """Wrapper for multiprocessing: (word, cls, run_marine) -> row or None."""
+    word, cls, run_marine = args
+    entry = _make_entry(word, run_marine)
+    if entry is None:
+        return None
+    word, phones, prosody = entry
+    return ("ja", word, phones, prosody, "1" if cls == "oov" else "0")
+
+
 def _read_eval_vocab(paths: List[str]) -> Set[str]:
     vocab: Set[str] = set()
     for path in paths:
@@ -93,6 +104,8 @@ def main() -> None:
     ap.add_argument("--seed", type=int, default=13, help="Random seed")
     ap.add_argument("--min-length", type=int, default=1, help="Min length (chars)")
     ap.add_argument("--max-length", type=int, default=20, help="Max length (chars)")
+    ap.add_argument("--workers", type=int, default=80,
+                    help="Parallel workers for G2P (default: 80)")
     ap.add_argument(
         "--allow-multi-token-oov",
         action=argparse.BooleanOptionalAction,
@@ -128,7 +141,8 @@ def main() -> None:
 
     exclude = _read_eval_vocab(args.eval_files) if args.exclude_eval else set()
 
-    rows: List[Tuple[str, str, str, str, str]] = []
+    # Phase 1: fast filtering with Sudachi (single process)
+    filtered: List[Tuple[str, str]] = []  # (word, cls)
     seen: Set[str] = set()
     for word in candidates:
         if word in seen or word in exclude:
@@ -139,13 +153,24 @@ def main() -> None:
         cls = _classify_word(tokenizer_obj, mode, word, args.allow_multi_token_oov)
         if cls is None:
             continue
-        entry = _make_entry(word, args.run_marine)
-        if entry is None:
-            continue
-        word, phones, prosody = entry
-        rows.append(("ja", word, phones, prosody, "1" if cls == "oov" else "0"))
-        if args.max_words and len(rows) >= args.max_words:
+        filtered.append((word, cls))
+        # Over-collect to account for G2P failures
+        if args.max_words and len(filtered) >= args.max_words * 2:
             break
+
+    print(f"Filtered {len(filtered)} candidates, running G2P with multiprocessing...")
+
+    # Phase 2: parallel G2P conversion
+    num_workers = args.workers
+    work_items = [(word, cls, args.run_marine) for word, cls in filtered]
+
+    rows: List[Tuple[str, str, str, str, str]] = []
+    with Pool(processes=num_workers) as pool:
+        for result in pool.imap(_make_entry_wrapper, work_items, chunksize=64):
+            if result is not None:
+                rows.append(result)
+                if args.max_words and len(rows) >= args.max_words:
+                    break
 
     _write_tsv(args.out, rows)
     print(f"Wrote {len(rows)} rows to {args.out}")

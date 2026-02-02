@@ -1,0 +1,54 @@
+seed: 13
+device: auto
+
+lang: ja
+
+data:
+  train_tsv: data/train/ja_train.tsv
+  dev_tsv: data/eval/ja_dev.tsv
+  test_tsv: data/eval/ja_test.tsv
+  max_samples: 0
+  num_workers: 4
+  shuffle: true
+
+vocab:
+  grapheme: configs/vocab/ja_grapheme.txt
+  phones: configs/vocab/ja_phones.txt
+  prosody_or_stress: configs/vocab/ja_prosody_or_stress.txt
+
+model:
+  d_model: 384
+  nhead: 6
+  num_encoder_layers: 6
+  num_decoder_layers: 6
+  dim_feedforward: 1536
+  dropout: 0.1
+
+train:
+  batch_size: 1024
+  epochs: 10
+  lr: 1.6e-3
+  weight_decay: 0.01
+  label_smoothing: 0.1
+  grad_clip: 1.0
+  max_steps: 0
+  amp: true
+  loss_weights:
+    phones: 1.0
+    prosody_or_stress: 1.0
+  log_every: 50
+  save_dir: checkpoints/ja_medium
+  save_name: model.pt
+  scheduler:
+    warmup_steps: 100
+    min_lr: 1.0e-6
+  early_stopping:
+    patience: 3
+    min_delta: 0.0
+  wandb:
+    enabled: false
+    project: nn-g2p
+    name: ja_medium_4gpu
+
+decode:
+  max_len: 128

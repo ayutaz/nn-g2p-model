@@ -38,6 +38,12 @@ train:
   log_every: 100
   save_dir: checkpoints/ja_small
   save_name: model.pt
+  scheduler:
+    warmup_steps: 500
+    min_lr: 1.0e-6
+  early_stopping:
+    patience: 3
+    min_delta: 0.0
   wandb:
     enabled: true
     project: nn-g2p
