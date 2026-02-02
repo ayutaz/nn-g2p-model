@@ -1,0 +1,8 @@
+[project]
+name = "nn-g2p-model"
+version = "0.1.0"
+description = "G2P research utilities"
+requires-python = ">=3.13"
+dependencies = [
+    "pyopenjtalk-plus>=0.4.1.post7",
+]
