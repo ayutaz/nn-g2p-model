@@ -36,26 +36,24 @@
 ## 2. 日本語（JA）
 
 ### 2.1 既知語セット（5,000）
-- **ソース候補**:
-  - Sudachi辞書 / UniDic / IPADic 由来語彙
+- **ソース**: `wordfreq` の日本語トップ語彙
 - **条件**:
-  - ひらがな/カタカナ/漢字の一般語彙
-  - 長すぎる複合語は除外
+  - ひらがな/カタカナ/漢字（`々`/長音記号含む）
+  - Sudachiで **is_oov=False** の単語のみ採用
+  - 長すぎる複合語は除外（長さ上限を設定）
 
 ### 2.2 OOVセット（1,000）
-- **ソース候補**:
-  - 固有名詞（地名/人名/製品名）
-  - 外来語（カタカナ語）
-  - 新語・略語
+- **ソース**: `wordfreq` の日本語トップ語彙
 - **条件**:
-  - 形態素辞書に存在しない語だけを採用
+  - Sudachiで **is_oov=True** の単語のみ採用
+  - 追加で「複数トークンに分割される語」をOOV扱いにできる（速度確保用）
+  - ひらがな/カタカナ/漢字の語彙に限定
 
 ### 2.3 生成フロー（案）
-1. 日本語語彙リストを用意（辞書由来）
-2. 既知語5,000を抽出
-3. OOV候補リストを用意して辞書非存在を確認
-4. `pyopenjtalk` で音素列 + プロソディ記号列を生成
-5. `data/eval/ja_dev.tsv` / `data/eval/ja_test.tsv` を作成
+1. `wordfreq` の語彙を取得
+2. Sudachiで is_oov を判定し、既知語/OOV を抽出
+3. `pyopenjtalk` で音素列 + プロソディ記号列を生成
+4. `data/eval/ja_dev.tsv` / `data/eval/ja_test.tsv` を作成
 
 ---
 
@@ -76,7 +74,7 @@ ja	こんにちは。	k o N n i ch i w a	^ k o [ N n i ch i w a $	0
 
 ## 4. 実装候補（スクリプト）
 - `scripts/build_eval_dataset_en.py`（CMUdict抽出）
-- `scripts/build_eval_dataset_ja.py`（辞書語彙＋pyopenjtalk）
+- `scripts/build_eval_dataset_ja.py`（wordfreq＋Sudachi＋pyopenjtalk）
 - 既存の評価スクリプト:
   - `scripts/eval_per.py`
   - `scripts/eval_prosody.py`
@@ -85,6 +83,4 @@ ja	こんにちは。	k o N n i ch i w a	^ k o [ N n i ch i w a $	0
 
 ## 5. 未決定事項
 - 英語OOVの語彙ソース
-- 日本語OOVの語彙ソース
 - 既知語/OOVの最終比率（必要なら調整）
-
