@@ -16,10 +16,12 @@ from g2p_utils import (  # noqa: E402
     G2PDataset,
     G2PModel,
     Vocab,
+    cleanup_distributed,
     compute_per,
     compute_prosody_f1,
     compute_stress_accuracy,
     greedy_decode,
+    init_distributed,
     load_env,
     make_collate_fn,
     resolve_device,
@@ -89,6 +91,13 @@ def main() -> None:
     loader = DataLoader(dataset, batch_size=batch_size, shuffle=False, collate_fn=collate_fn)
 
     device = resolve_device(config.get("device", "auto"))
+    dist_enabled, rank, world_size, local_rank = init_distributed(device)
+    if dist_enabled and device.type == "cuda":
+        torch.cuda.set_device(local_rank)
+        device = torch.device("cuda", local_rank)
+    if dist_enabled and rank != 0:
+        cleanup_distributed()
+        return
 
     model = G2PModel(
         src_vocab,
@@ -201,6 +210,8 @@ def main() -> None:
 
     if use_wandb and wandb_run:
         wandb_run.finish()
+
+    cleanup_distributed()
 
 
 if __name__ == "__main__":

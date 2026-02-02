@@ -9,6 +9,7 @@ import torch
 import yaml
 from torch import nn
 from torch.utils.data import DataLoader
+from torch.utils.data.distributed import DistributedSampler
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 sys.path.append(SCRIPT_DIR)
@@ -17,8 +18,12 @@ from g2p_utils import (  # noqa: E402
     G2PDataset,
     G2PModel,
     Vocab,
+    cleanup_distributed,
+    init_distributed,
+    is_main_process,
     load_env,
     make_collate_fn,
+    reduce_sum,
     resolve_device,
     set_seed,
 )
@@ -55,6 +60,10 @@ def main() -> None:
     set_seed(seed)
 
     device = resolve_device(config.get("device", "auto"))
+    dist_enabled, rank, world_size, local_rank = init_distributed(device)
+    if dist_enabled and device.type == "cuda":
+        torch.cuda.set_device(local_rank)
+        device = torch.device("cuda", local_rank)
 
     lang = config["lang"]
     data_cfg = config["data"]
@@ -75,10 +84,15 @@ def main() -> None:
     num_workers = int(data_cfg.get("num_workers", 0))
 
     collate_fn = make_collate_fn(src_vocab, phone_vocab, prosody_vocab)
+    sampler = None
+    if dist_enabled:
+        sampler = DistributedSampler(dataset, num_replicas=world_size, rank=rank, shuffle=shuffle)
+        shuffle = False
     loader = DataLoader(
         dataset,
         batch_size=batch_size,
         shuffle=shuffle,
+        sampler=sampler,
         num_workers=num_workers,
         collate_fn=collate_fn,
     )
@@ -94,6 +108,12 @@ def main() -> None:
         dim_feedforward=int(model_cfg.get("dim_feedforward", 1024)),
         dropout=float(model_cfg.get("dropout", 0.1)),
     ).to(device)
+    if dist_enabled:
+        model = torch.nn.parallel.DistributedDataParallel(
+            model,
+            device_ids=[local_rank] if device.type == "cuda" else None,
+            output_device=local_rank if device.type == "cuda" else None,
+        )
 
     label_smoothing = float(train_cfg.get("label_smoothing", 0.0))
     phone_loss_fn = nn.CrossEntropyLoss(
@@ -127,7 +147,7 @@ def main() -> None:
     use_wandb = False
     wandb_run = None
     wandb_cfg = train_cfg.get("wandb", {})
-    if wandb_cfg.get("enabled"):
+    if wandb_cfg.get("enabled") and is_main_process(rank):
         try:
             import wandb
 
@@ -140,9 +160,19 @@ def main() -> None:
         except Exception as exc:
             print(f"wandb disabled: {exc}")
 
+    amp_cfg = train_cfg.get("amp", None)
+    use_amp = (
+        bool(amp_cfg) and device.type == "cuda"
+        if amp_cfg is not None
+        else (device.type == "cuda")
+    )
+    scaler = torch.cuda.amp.GradScaler(enabled=use_amp)
+
     global_step = 0
     for epoch in range(1, epochs + 1):
         model.train()
+        if sampler is not None:
+            sampler.set_epoch(epoch)
         running_loss = 0.0
         running_phone = 0.0
         running_prosody = 0.0
@@ -160,24 +190,27 @@ def main() -> None:
             prosody_in = prosody[:, :-1]
             prosody_out = prosody[:, 1:]
 
-            phone_logits, prosody_logits = model(src, phones_in, prosody_in)
-
-            phone_loss = phone_loss_fn(
-                phone_logits.reshape(-1, phone_logits.size(-1)),
-                phones_out.reshape(-1),
-            )
-            prosody_loss = prosody_loss_fn(
-                prosody_logits.reshape(-1, prosody_logits.size(-1)),
-                prosody_out.reshape(-1),
-            )
-
-            loss = w_phone * phone_loss + w_prosody * prosody_loss
-
             optimizer.zero_grad(set_to_none=True)
-            loss.backward()
+            with torch.cuda.amp.autocast(enabled=use_amp):
+                phone_logits, prosody_logits = model(src, phones_in, prosody_in)
+
+                phone_loss = phone_loss_fn(
+                    phone_logits.reshape(-1, phone_logits.size(-1)),
+                    phones_out.reshape(-1),
+                )
+                prosody_loss = prosody_loss_fn(
+                    prosody_logits.reshape(-1, prosody_logits.size(-1)),
+                    prosody_out.reshape(-1),
+                )
+
+                loss = w_phone * phone_loss + w_prosody * prosody_loss
+
+            scaler.scale(loss).backward()
             if grad_clip > 0:
+                scaler.unscale_(optimizer)
                 nn.utils.clip_grad_norm_(model.parameters(), grad_clip)
-            optimizer.step()
+            scaler.step(optimizer)
+            scaler.update()
 
             loss_val = loss.item()
             phone_val = phone_loss.item()
@@ -190,7 +223,7 @@ def main() -> None:
             epoch_prosody += prosody_val
             global_step += 1
 
-            if step % log_every == 0 or step == num_batches:
+            if (step % log_every == 0 or step == num_batches) and is_main_process(rank):
                 denom = log_every if step % log_every == 0 else (step % log_every)
                 denom = denom or log_every or 1
                 avg_loss = running_loss / denom
@@ -219,32 +252,41 @@ def main() -> None:
             if max_steps and global_step >= max_steps:
                 break
 
-        ckpt_path = save_dir / save_name
-        torch.save(
-            {
-                "model_state": model.state_dict(),
-                "config": config,
-            },
-            ckpt_path,
-        )
-        print(f"Saved checkpoint to {ckpt_path}")
+        epoch_loss_sum = reduce_sum(epoch_loss, device)
+        epoch_phone_sum = reduce_sum(epoch_phone, device)
+        epoch_prosody_sum = reduce_sum(epoch_prosody, device)
+        epoch_batches = reduce_sum(float(num_batches), device)
 
-        if use_wandb and wandb_run and num_batches:
-            wandb_run.log(
+        if is_main_process(rank):
+            ckpt_path = save_dir / save_name
+            state_dict = model.module.state_dict() if dist_enabled else model.state_dict()
+            torch.save(
                 {
-                    "train/epoch_loss": epoch_loss / num_batches,
-                    "train/epoch_loss_phone": epoch_phone / num_batches,
-                    "train/epoch_loss_prosody": epoch_prosody / num_batches,
-                    "train/epoch": epoch,
-                    "train/step": global_step,
-                }
+                    "model_state": state_dict,
+                    "config": config,
+                },
+                ckpt_path,
             )
+            print(f"Saved checkpoint to {ckpt_path}")
+
+            if use_wandb and wandb_run and epoch_batches:
+                wandb_run.log(
+                    {
+                        "train/epoch_loss": epoch_loss_sum / epoch_batches,
+                        "train/epoch_loss_phone": epoch_phone_sum / epoch_batches,
+                        "train/epoch_loss_prosody": epoch_prosody_sum / epoch_batches,
+                        "train/epoch": epoch,
+                        "train/step": global_step,
+                    }
+                )
 
         if max_steps and global_step >= max_steps:
             break
 
     if use_wandb and wandb_run:
         wandb_run.finish()
+
+    cleanup_distributed()
 
 
 if __name__ == "__main__":

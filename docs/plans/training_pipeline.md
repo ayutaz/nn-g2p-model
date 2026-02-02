@@ -91,6 +91,22 @@
 
 ---
 
+## 5.1 マルチGPU（DDP）実行
+- `torchrun` で 4GPU を使用（T4×4想定）
+- 学習は DDP 対応済み、評価は **単一GPU（rank0）で実行**を推奨
+
+例（英語）:
+```
+torchrun --nproc_per_node=4 scripts/train/train_g2p.py --config configs/train/en_small.yaml --device cuda
+```
+
+例（日本語）:
+```
+torchrun --nproc_per_node=4 scripts/train/train_g2p.py --config configs/train/ja_small.yaml --device cuda
+```
+
+---
+
 ## 6. 具体スクリプト
 - `scripts/train/build_train_dataset_en.py`
   - 評価データ（`data/eval/en_*`）はデフォルトで除外
