@@ -1,6 +1,7 @@
 # 評価スクリプト仕様
 
 作成日: 2026-01-30
+更新日: 2026-02-02
 
 ## 1. eval_per.py
 
@@ -14,6 +15,11 @@
 ### 使い方
 ```
 python scripts/eval_per.py --ref data/eval/en_test.tsv --hyp data/eval/en_hyp.tsv
+```
+
+uv利用時:
+```
+uv run python scripts/eval_per.py --ref data/eval/en_test.tsv --hyp data/eval/en_hyp.tsv
 ```
 
 ### オプション
@@ -35,6 +41,11 @@ python scripts/eval_per.py --ref data/eval/en_test.tsv --hyp data/eval/en_hyp.ts
 python scripts/eval_prosody.py --ref data/eval/ja_test.tsv --hyp data/eval/ja_hyp.tsv
 ```
 
+uv利用時:
+```
+uv run python scripts/eval_prosody.py --ref data/eval/ja_test.tsv --hyp data/eval/ja_hyp.tsv
+```
+
 ### オプション
 - `--ref-col` / `--hyp-col`: 列名指定
 - `--symbols`: 記号セット（デフォルト: `^$?_#[]`）
@@ -53,6 +64,11 @@ python scripts/eval_prosody.py --ref data/eval/ja_test.tsv --hyp data/eval/ja_hy
 ### 使い方
 ```
 python scripts/eval_stress.py --ref data/eval/en_test.tsv --hyp data/eval/en_hyp.tsv
+```
+
+uv利用時:
+```
+uv run python scripts/eval_stress.py --ref data/eval/en_test.tsv --hyp data/eval/en_hyp.tsv
 ```
 
 ### オプション
@@ -81,6 +97,11 @@ lang	grapheme	phones	prosody_or_stress	is_oov
 python scripts/run_baseline_eval.py
 ```
 
+uv利用時:
+```
+uv run python scripts/run_baseline_eval.py
+```
+
 ### 出力
 - `docs/eval/baseline_results.md`
 
@@ -94,6 +115,11 @@ python scripts/run_baseline_eval.py
 ### 使い方
 ```
 python scripts/run_neural_baseline_eval.py
+```
+
+uv利用時:
+```
+uv run python scripts/run_neural_baseline_eval.py
 ```
 
 ### 出力
