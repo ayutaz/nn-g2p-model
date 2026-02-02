@@ -18,17 +18,19 @@
   - 頻出語優先でランダム抽出
 
 ### 1.2 OOVセット（1,000）
-- **ソース**: CMUdict（hold-out運用）
+- **ソース候補**:
+  - **MFA English US ARPA dictionary**（CC BY 4.0）
+  - 代替: CMUdict（hold-out運用）
 - **条件**:
   - 既知語と **語彙を重複させない**
-  - 初期は **辞書内語彙をOOV扱いで評価**（高速に進めるため）
-  - 後続で真のOOV（辞書外）を追加予定
+  - **真のOOV**は「MFA辞書にあるがCMUdictにない語」
+  - 速度優先の場合は **CMUdict hold-out** を採用
 
 ### 1.3 生成フロー（案）
 1. CMUdictの語彙を取得
 2. `wordfreq` の英語語彙を使って頻出語を優先抽出
 3. 既知語5,000を抽出
-4. OOV 1,000は **既知語から除外した hold-out**
+4. OOV 1,000は **MFA辞書から抽出（CMUdict非掲載語）** または hold-out
 5. ARPAbet→IPA変換 & ストレス分離
 6. `data/eval/en_dev.tsv` / `data/eval/en_test.tsv` を作成
 
