@@ -910,8 +910,10 @@ dependencies = [
     { name = "g2p-en" },
     { name = "openphonemizer" },
     { name = "pyopenjtalk-plus", extra = ["marine"] },
+    { name = "pyyaml" },
     { name = "sudachidict-core" },
     { name = "sudachipy" },
+    { name = "torch" },
     { name = "wandb" },
     { name = "wordfreq" },
 ]
@@ -921,8 +923,10 @@ requires-dist = [
     { name = "g2p-en", specifier = ">=2.1.0" },
     { name = "openphonemizer", specifier = ">=0.1.2" },
     { name = "pyopenjtalk-plus", extras = ["marine"], specifier = ">=0.4.1.post7" },
+    { name = "pyyaml", specifier = ">=6.0.3" },
     { name = "sudachidict-core", specifier = ">=20260116" },
     { name = "sudachipy", specifier = ">=0.6.10" },
+    { name = "torch", specifier = ">=2.10.0" },
     { name = "wandb", specifier = ">=0.24.1" },
     { name = "wordfreq", specifier = ">=3.1.1" },
 ]

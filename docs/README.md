@@ -19,6 +19,7 @@
 - `docs/eval/baseline_results.md` ベースライン評価結果
 - `docs/eval/neural_baseline_results.md` ニューラルベースライン評価結果
 - `docs/eval/marine_failures.tsv` marine失敗語の一覧
+- `docs/eval/nn_train_results.md` 学習モデルの初期評価結果
 
 ## 5. Plans
 - `docs/plans/next_steps.md` 次の具体タスク

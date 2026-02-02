@@ -1,0 +1,47 @@
+seed: 13
+device: auto
+
+lang: en
+
+data:
+  train_tsv: data/train/en_train.tsv
+  dev_tsv: data/eval/en_dev.tsv
+  test_tsv: data/eval/en_test.tsv
+  max_samples: 0
+  num_workers: 0
+  shuffle: true
+
+vocab:
+  grapheme: configs/vocab/en_grapheme.txt
+  phones: configs/vocab/en_phones.txt
+  prosody_or_stress: configs/vocab/en_prosody_or_stress.txt
+
+model:
+  d_model: 256
+  nhead: 4
+  num_encoder_layers: 4
+  num_decoder_layers: 4
+  dim_feedforward: 1024
+  dropout: 0.1
+
+train:
+  batch_size: 64
+  epochs: 5
+  lr: 3.0e-4
+  weight_decay: 0.01
+  label_smoothing: 0.1
+  grad_clip: 1.0
+  max_steps: 0
+  loss_weights:
+    phones: 1.0
+    prosody_or_stress: 1.0
+  log_every: 100
+  save_dir: checkpoints/en_small
+  save_name: model.pt
+  wandb:
+    enabled: true
+    project: nn-g2p
+    name: en_small
+
+decode:
+  max_len: 128

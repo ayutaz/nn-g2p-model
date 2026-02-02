@@ -7,8 +7,10 @@ dependencies = [
     "g2p-en>=2.1.0",
     "openphonemizer>=0.1.2",
     "pyopenjtalk-plus[marine]>=0.4.1.post7",
+    "pyyaml>=6.0.3",
     "sudachidict-core>=20260116",
     "sudachipy>=0.6.10",
+    "torch>=2.10.0",
     "wandb>=0.24.1",
     "wordfreq>=3.1.1",
 ]

@@ -99,13 +99,14 @@
   - 出力: `data/train/ja_train.tsv`
 - `scripts/train/build_vocab.py`
   - 出力: `configs/vocab/*.txt`
-- `scripts/train/train_g2p.py`（これから）
-- `scripts/train/eval_g2p.py`（これから）
+- `scripts/train/train_g2p.py`（実装済み: wandbログ対応）
+- `scripts/train/eval_g2p.py`（実装済み: PER/Stress/Prosody）
+- `configs/train/en_small.yaml`
+- `configs/train/ja_small.yaml`
 
 ---
 
 ## 7. 次の具体タスク
-1. 学習用 config（YAML）を整備
-2. `train_g2p.py` / `eval_g2p.py` の実装
-3. 小規模学習 + wandb ログでパイプライン確認
-4. 日本語データの拡張（必要なら）
+1. 小規模学習 + wandb ログでパイプライン確認
+2. 日本語データの拡張（必要なら）
+3. 学習結果の評価値を `docs/eval/` に記録

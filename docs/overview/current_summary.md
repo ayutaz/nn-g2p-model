@@ -52,12 +52,22 @@
 - **vocab**: `configs/vocab/*` 生成済み
 - **注記**: 日本語は速度優先で 20k に制限。必要なら拡大可能。
 
-## 7. 次の短期タスク
-1) 学習用config（YAML）と実行スクリプト整備
-2) 学習ログ（wandb）を有効化した小規模学習の実行
+## 7. 学習パイプライン（実装済み）
+- **config**: `configs/train/en_small.yaml` / `configs/train/ja_small.yaml`
+- **train**: `scripts/train/train_g2p.py`（wandbログ対応）
+- **eval**: `scripts/train/eval_g2p.py`（PER/Stress/Prosody）
+
+## 8. 初期学習結果（sanity check）
+- **英語**: PER 3.7699 / Stress Acc 0.6375（dev 200件）
+- **日本語**: PER 7.0793 / Prosody F1 0.4481（dev 200件）
+詳細: `docs/eval/nn_train_results.md`
+
+## 9. 次の短期タスク
+1) 学習データ拡張 + epoch増加で精度改善
+2) 評価結果の継続記録（`docs/eval/` へ追記）
 3) 日本語データ規模の拡大（必要なら）
 
-## 8. 最新ベースライン結果（2026-02-02）
+## 10. 最新ベースライン結果（2026-02-02）
 - **英語 g2p_en**: PER 0.0349 / Stress Acc 0.9486
 - **英語 OpenPhonemizer**: PER 0.3058 / Stress Acc 0.6012
 - **日本語 marine**: Prosody F1 0.9575（失敗 0）

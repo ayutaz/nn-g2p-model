@@ -1,0 +1,207 @@
+#!/usr/bin/env python3
+import argparse
+import os
+import sys
+from pathlib import Path
+from typing import Any, Dict, List
+
+import torch
+import yaml
+from torch.utils.data import DataLoader
+
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+sys.path.append(SCRIPT_DIR)
+
+from g2p_utils import (  # noqa: E402
+    G2PDataset,
+    G2PModel,
+    Vocab,
+    compute_per,
+    compute_prosody_f1,
+    compute_stress_accuracy,
+    greedy_decode,
+    load_env,
+    make_collate_fn,
+    resolve_device,
+)
+
+
+def _load_config(path: str) -> Dict[str, Any]:
+    with open(path, "r", encoding="utf-8") as f:
+        return yaml.safe_load(f)
+
+
+def _select_split(config: Dict[str, Any], split: str) -> str:
+    data_cfg = config["data"]
+    if split == "dev":
+        return data_cfg["dev_tsv"]
+    if split == "test":
+        return data_cfg["test_tsv"]
+    raise ValueError("split must be dev or test")
+
+
+def _write_hyp(path: str, rows: List[Dict[str, str]]) -> None:
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8", newline="") as f:
+        f.write("lang\tgrapheme\tphones\tprosody_or_stress\tis_oov\n")
+        for row in rows:
+            f.write(
+                f"{row['lang']}\t{row['grapheme']}\t{row['phones']}\t"
+                f"{row['prosody_or_stress']}\t{row['is_oov']}\n"
+            )
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description="Evaluate G2P model")
+    ap.add_argument("--config", required=True, help="YAML config path")
+    ap.add_argument("--checkpoint", required=True, help="Checkpoint path")
+    ap.add_argument("--split", default="dev", help="dev or test")
+    ap.add_argument("--tsv", default="", help="Override TSV path")
+    ap.add_argument("--out", default="", help="Output hyp TSV path")
+    ap.add_argument("--max-samples", type=int, default=0, help="Limit samples")
+    ap.add_argument("--batch-size", type=int, default=0, help="Batch size override")
+    ap.add_argument("--device", default="", help="Override device (cpu/cuda/mps)")
+    ap.add_argument("--wandb", action="store_true", help="Log metrics to wandb")
+    args = ap.parse_args()
+
+    config = _load_config(args.config)
+    if args.device:
+        config["device"] = args.device
+
+    load_env()
+
+    lang = config["lang"]
+    data_cfg = config["data"]
+    vocab_cfg = config["vocab"]
+    model_cfg = config["model"]
+    decode_cfg = config.get("decode", {})
+
+    src_vocab = Vocab.from_file(vocab_cfg["grapheme"])
+    phone_vocab = Vocab.from_file(vocab_cfg["phones"])
+    prosody_vocab = Vocab.from_file(vocab_cfg["prosody_or_stress"])
+
+    tsv_path = args.tsv or _select_split(config, args.split)
+    max_samples = int(args.max_samples or 0)
+    dataset = G2PDataset(tsv_path, lang=lang, max_samples=max_samples)
+
+    batch_size = int(args.batch_size or config.get("train", {}).get("batch_size", 1))
+    collate_fn = make_collate_fn(src_vocab, phone_vocab, prosody_vocab)
+    loader = DataLoader(dataset, batch_size=batch_size, shuffle=False, collate_fn=collate_fn)
+
+    device = resolve_device(config.get("device", "auto"))
+
+    model = G2PModel(
+        src_vocab,
+        phone_vocab,
+        prosody_vocab,
+        d_model=int(model_cfg.get("d_model", 256)),
+        nhead=int(model_cfg.get("nhead", 4)),
+        num_encoder_layers=int(model_cfg.get("num_encoder_layers", 4)),
+        num_decoder_layers=int(model_cfg.get("num_decoder_layers", 4)),
+        dim_feedforward=int(model_cfg.get("dim_feedforward", 1024)),
+        dropout=float(model_cfg.get("dropout", 0.1)),
+    ).to(device)
+
+    ckpt = torch.load(args.checkpoint, map_location=device)
+    model.load_state_dict(ckpt["model_state"])
+    model.eval()
+
+    max_len = int(decode_cfg.get("max_len", 128))
+
+    use_wandb = False
+    wandb_run = None
+    if args.wandb:
+        try:
+            import wandb
+
+            use_wandb = True
+            wandb_run = wandb.init(
+                project=f"nn-g2p-eval",
+                name=f"{lang}_{args.split}",
+                config={"config": config, "split": args.split},
+            )
+        except Exception as exc:
+            print(f"wandb disabled: {exc}")
+
+    ref_phones: List[List[str]] = []
+    hyp_phones: List[List[str]] = []
+    ref_prosody: List[List[str]] = []
+    hyp_prosody: List[List[str]] = []
+    hyp_rows: List[Dict[str, str]] = []
+
+    with torch.no_grad():
+        for batch in loader:
+            src = batch["src"].to(device)
+            src_key_padding_mask = src == src_vocab.pad_id
+
+            phone_pred_ids = greedy_decode(
+                model,
+                src,
+                src_key_padding_mask,
+                phone_vocab.bos_id,
+                phone_vocab.eos_id,
+                max_len,
+                stream="phones",
+            )
+            prosody_pred_ids = greedy_decode(
+                model,
+                src,
+                src_key_padding_mask,
+                prosody_vocab.bos_id,
+                prosody_vocab.eos_id,
+                max_len,
+                stream="prosody",
+            )
+
+            for i in range(src.size(0)):
+                phone_tokens = phone_vocab.decode(phone_pred_ids[i].tolist())
+                prosody_tokens = prosody_vocab.decode(prosody_pred_ids[i].tolist())
+
+                ref_phone_tokens = batch["phones"][i].tolist()
+                ref_phone_tokens = phone_vocab.decode(ref_phone_tokens)
+                ref_prosody_tokens = batch["prosody"][i].tolist()
+                ref_prosody_tokens = prosody_vocab.decode(ref_prosody_tokens)
+
+                ref_phones.append(ref_phone_tokens)
+                hyp_phones.append(phone_tokens)
+                ref_prosody.append(ref_prosody_tokens)
+                hyp_prosody.append(prosody_tokens)
+
+                hyp_rows.append(
+                    {
+                        "lang": lang,
+                        "grapheme": batch["grapheme"][i],
+                        "phones": " ".join(phone_tokens),
+                        "prosody_or_stress": " ".join(prosody_tokens),
+                        "is_oov": batch["is_oov"][i],
+                    }
+                )
+
+    per, per_dist, per_len = compute_per(ref_phones, hyp_phones)
+    print(f"PER: {per:.6f} ({per_dist}/{per_len})")
+
+    if lang == "en":
+        ser, acc = compute_stress_accuracy(ref_prosody, hyp_prosody)
+        print(f"Stress Error Rate: {ser:.6f}")
+        print(f"Stress Accuracy: {acc:.6f}")
+        if use_wandb and wandb_run:
+            wandb_run.log({"per": per, "stress_acc": acc, "stress_ser": ser})
+    else:
+        f1, precision, recall = compute_prosody_f1(ref_prosody, hyp_prosody)
+        print(f"Prosody F1: {f1:.6f} (P={precision:.6f}, R={recall:.6f})")
+        if use_wandb and wandb_run:
+            wandb_run.log({"per": per, "prosody_f1": f1, "precision": precision, "recall": recall})
+
+    if args.out:
+        out_path = args.out
+    else:
+        out_path = os.path.join("outputs", f"{lang}_hyp_{args.split}.tsv")
+    _write_hyp(out_path, hyp_rows)
+    print(f"Wrote hypotheses to {out_path}")
+
+    if use_wandb and wandb_run:
+        wandb_run.finish()
+
+
+if __name__ == "__main__":
+    main()
