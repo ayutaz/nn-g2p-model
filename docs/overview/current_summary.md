@@ -58,8 +58,8 @@
 - **eval**: `scripts/train/eval_g2p.py`（PER/Stress/Prosody）
 
 ## 8. 初期学習結果（sanity check）
-- **英語**: PER 3.7699 / Stress Acc 0.6375（dev 200件）
-- **日本語**: PER 7.0793 / Prosody F1 0.4481（dev 200件）
+- **英語**: PER 0.3687 / Stress Acc 0.6812（dev 500件, 5k/2epoch）
+- **日本語**: PER 1.1086 / Prosody F1 0.4478（dev 500件, 5k/2epoch）
 詳細: `docs/eval/nn_train_results.md`
 
 ## 9. 次の短期タスク
