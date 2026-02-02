@@ -117,6 +117,8 @@ def main() -> None:
     epochs = int(train_cfg.get("epochs", 1))
     max_steps = int(train_cfg.get("max_steps", 0))
     log_every = int(train_cfg.get("log_every", 100))
+    if log_every <= 0:
+        log_every = 1
 
     save_dir = Path(train_cfg.get("save_dir", "checkpoints"))
     save_name = train_cfg.get("save_name", "model.pt")
@@ -142,6 +144,12 @@ def main() -> None:
     for epoch in range(1, epochs + 1):
         model.train()
         running_loss = 0.0
+        running_phone = 0.0
+        running_prosody = 0.0
+        epoch_loss = 0.0
+        epoch_phone = 0.0
+        epoch_prosody = 0.0
+        num_batches = len(loader)
         for step, batch in enumerate(loader, start=1):
             src = batch["src"].to(device)
             phones = batch["phones"].to(device)
@@ -171,26 +179,42 @@ def main() -> None:
                 nn.utils.clip_grad_norm_(model.parameters(), grad_clip)
             optimizer.step()
 
-            running_loss += loss.item()
+            loss_val = loss.item()
+            phone_val = phone_loss.item()
+            prosody_val = prosody_loss.item()
+            running_loss += loss_val
+            running_phone += phone_val
+            running_prosody += prosody_val
+            epoch_loss += loss_val
+            epoch_phone += phone_val
+            epoch_prosody += prosody_val
             global_step += 1
 
-            if step % log_every == 0:
-                avg_loss = running_loss / log_every
+            if step % log_every == 0 or step == num_batches:
+                denom = log_every if step % log_every == 0 else (step % log_every)
+                denom = denom or log_every or 1
+                avg_loss = running_loss / denom
+                avg_phone = running_phone / denom
+                avg_prosody = running_prosody / denom
+                lr = optimizer.param_groups[0]["lr"]
                 print(
                     f"epoch {epoch} step {step} loss {avg_loss:.4f} "
-                    f"(phone {phone_loss.item():.4f}, prosody {prosody_loss.item():.4f})"
+                    f"(phone {avg_phone:.4f}, prosody {avg_prosody:.4f})"
                 )
                 if use_wandb and wandb_run:
                     wandb_run.log(
                         {
-                            "loss": avg_loss,
-                            "loss_phone": phone_loss.item(),
-                            "loss_prosody": prosody_loss.item(),
-                            "epoch": epoch,
-                            "step": global_step,
+                            "train/loss": avg_loss,
+                            "train/loss_phone": avg_phone,
+                            "train/loss_prosody": avg_prosody,
+                            "train/epoch": epoch,
+                            "train/step": global_step,
+                            "train/lr": lr,
                         }
                     )
                 running_loss = 0.0
+                running_phone = 0.0
+                running_prosody = 0.0
 
             if max_steps and global_step >= max_steps:
                 break
@@ -204,6 +228,17 @@ def main() -> None:
             ckpt_path,
         )
         print(f"Saved checkpoint to {ckpt_path}")
+
+        if use_wandb and wandb_run and num_batches:
+            wandb_run.log(
+                {
+                    "train/epoch_loss": epoch_loss / num_batches,
+                    "train/epoch_loss_phone": epoch_phone / num_batches,
+                    "train/epoch_loss_prosody": epoch_prosody / num_batches,
+                    "train/epoch": epoch,
+                    "train/step": global_step,
+                }
+            )
 
         if max_steps and global_step >= max_steps:
             break
