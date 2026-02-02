@@ -41,8 +41,10 @@ def _load_arpabet_dict(
     word_re = WORD_APOS_RE if allow_apostrophe else WORD_RE
     for line in lines:
         line = line.strip()
-        if not line or line.startswith(";;;"):
+        if not line or line.startswith(";;;") or line.startswith("#"):
             continue
+        if " #" in line:
+            line = re.sub(r"\s+#.*$", "", line)
         parts = line.split()
         if len(parts) < 2:
             continue

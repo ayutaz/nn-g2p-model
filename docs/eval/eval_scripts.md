@@ -41,7 +41,26 @@ python scripts/eval_prosody.py --ref data/eval/ja_test.tsv --hyp data/eval/ja_hy
 
 ---
 
-## 3. 入力TSV共通仕様
+## 3. eval_stress.py
+
+### 用途
+- 英語ストレス列の誤り率を計算する。
+
+### 入力
+- TSV（ヘッダ付き）
+- デフォルト列: `prosody_or_stress`
+
+### 使い方
+```
+python scripts/eval_stress.py --ref data/eval/en_test.tsv --hyp data/eval/en_hyp.tsv
+```
+
+### オプション
+- `--ref-col` / `--hyp-col`: 列名指定
+
+---
+
+## 4. 入力TSV共通仕様
 ```
 lang	grapheme	phones	prosody_or_stress	is_oov
 ```
@@ -50,3 +69,17 @@ lang	grapheme	phones	prosody_or_stress	is_oov
 - `prosody_or_stress`: 空白区切りトークン
 - `is_oov`: `0` or `1`
 
+---
+
+## 5. ベースライン一括実行
+
+### 用途
+- 辞書/pyopenjtalk準拠のベースライン評価をまとめて実行する。
+
+### 使い方
+```
+python scripts/run_baseline_eval.py
+```
+
+### 出力
+- `docs/eval/baseline_results.md`
