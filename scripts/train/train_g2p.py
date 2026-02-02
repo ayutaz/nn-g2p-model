@@ -70,6 +70,11 @@ def main() -> None:
     vocab_cfg = config["vocab"]
     model_cfg = config["model"]
     train_cfg = config["train"]
+    wandb_cfg = train_cfg.get("wandb", {})
+    if wandb_cfg.get("enabled") and not os.environ.get("WANDB_API_KEY"):
+        raise SystemExit(
+            "WANDB_API_KEY is not set. Set it in the environment or .env before training."
+        )
 
     src_vocab = Vocab.from_file(vocab_cfg["grapheme"])
     phone_vocab = Vocab.from_file(vocab_cfg["phones"])
@@ -146,7 +151,6 @@ def main() -> None:
 
     use_wandb = False
     wandb_run = None
-    wandb_cfg = train_cfg.get("wandb", {})
     if wandb_cfg.get("enabled") and is_main_process(rank):
         try:
             import wandb
