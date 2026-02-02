@@ -17,6 +17,8 @@
 - 精度優先の短縮リストと評価計画: `docs/shortlist_and_eval.md`
 - 全体調査まとめ: `docs/g2p_research.md`
 - 次の具体タスク: `docs/next_steps.md`
+- 評価データ計画: `docs/eval_dataset_plan.md`
+- 評価スクリプト仕様: `docs/eval_scripts.md`
 
 ## 3. 出力仕様（確定）
 - **内部標準**: IPA音素列 + プロソディ記号

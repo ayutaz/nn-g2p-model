@@ -1,0 +1,52 @@
+# 評価スクリプト仕様
+
+作成日: 2026-01-30
+
+## 1. eval_per.py
+
+### 用途
+- PER（Phoneme Error Rate）を計算する。
+
+### 入力
+- TSV（ヘッダ付き）
+- デフォルト列: `phones`
+
+### 使い方
+```
+python scripts/eval_per.py --ref data/eval/en_test.tsv --hyp data/eval/en_hyp.tsv
+```
+
+### オプション
+- `--ref-col` / `--hyp-col`: 列名指定
+
+---
+
+## 2. eval_prosody.py
+
+### 用途
+- プロソディ記号のF1を計算する。
+
+### 入力
+- TSV（ヘッダ付き）
+- デフォルト列: `prosody_or_stress`
+
+### 使い方
+```
+python scripts/eval_prosody.py --ref data/eval/ja_test.tsv --hyp data/eval/ja_hyp.tsv
+```
+
+### オプション
+- `--ref-col` / `--hyp-col`: 列名指定
+- `--symbols`: 記号セット（デフォルト: `^$?_#[]`）
+
+---
+
+## 3. 入力TSV共通仕様
+```
+lang	grapheme	phones	prosody_or_stress	is_oov
+```
+
+- `phones`: 空白区切りトークン
+- `prosody_or_stress`: 空白区切りトークン
+- `is_oov`: `0` or `1`
+
