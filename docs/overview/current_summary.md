@@ -13,12 +13,12 @@
 - **多言語**: 1モデル統合は可能だが、精度優先なら言語別で詰めてから統合が安全。
 
 参照:
-- 既存モデル調査: `docs/existing_models.md`
-- 精度優先の短縮リストと評価計画: `docs/shortlist_and_eval.md`
-- 全体調査まとめ: `docs/g2p_research.md`
-- 次の具体タスク: `docs/next_steps.md`
-- 評価データ計画: `docs/eval_dataset_plan.md`
-- 評価スクリプト仕様: `docs/eval_scripts.md`
+- 既存モデル調査: `docs/research/existing_models.md`
+- 精度優先の短縮リストと評価計画: `docs/research/shortlist_and_eval.md`
+- 全体調査まとめ: `docs/research/g2p_research.md`
+- 次の具体タスク: `docs/plans/next_steps.md`
+- 評価データ計画: `docs/eval/eval_dataset_plan.md`
+- 評価スクリプト仕様: `docs/eval/eval_scripts.md`
 
 ## 3. 出力仕様（確定）
 - **内部標準**: IPA音素列 + プロソディ記号
@@ -26,7 +26,7 @@
 - **日本語**: pyopenjtalk の g2p / full-context を基準とし、
   **アクセント評価は ESPnet 準拠（pyopenjtalk_prosody）**で行う
 
-詳細: `docs/requirements.md`
+詳細: `docs/specs/requirements.md`
 
 ## 4. 評価方針（確定）
 - **基本指標**: PER（Phoneme Error Rate）
@@ -35,7 +35,7 @@
 - **データ分割**: 既知語 vs OOV を分離評価
 - **初期評価規模**: 各言語 既知語 5,000 / OOV 1,000
 
-詳細: `docs/requirements.md`
+詳細: `docs/specs/requirements.md`
 
 ## 5. 開発方針（確定）
 - **機械学習ベースで精度を向上**させる。

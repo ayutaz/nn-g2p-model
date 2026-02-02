@@ -1,0 +1,21 @@
+# ドキュメント構成
+
+## 1. Overview
+- `docs/overview/current_summary.md` 調査結果と要件のサマリー
+
+## 2. Specs
+- `docs/specs/requirements.md` 要件定義
+- `docs/specs/arpabet_mapping_notes.md` ARPAbet→IPAの設計メモ
+- `docs/specs/arpabet_mapping_report.md` ARPAbet→IPAの検証レポート
+
+## 3. Research
+- `docs/research/g2p_research.md` 既存調査のまとめ
+- `docs/research/existing_models.md` 既存モデル調査
+- `docs/research/shortlist_and_eval.md` 精度優先の短縮リストと評価計画
+
+## 4. Eval
+- `docs/eval/eval_dataset_plan.md` 評価データ作成計画
+- `docs/eval/eval_scripts.md` 評価スクリプト仕様
+
+## 5. Plans
+- `docs/plans/next_steps.md` 次の具体タスク

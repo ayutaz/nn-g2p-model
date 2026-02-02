@@ -2,7 +2,7 @@
 
 作成日: 2026-01-29
 
-関連ドキュメント: `docs/current_summary.md`
+関連ドキュメント: `docs/overview/current_summary.md`
 
 ## 1. 目的
 - 日本語・英語のG2P（grapheme-to-phoneme）を精度優先で実現する。
@@ -80,4 +80,3 @@
   https://speech-lab-iitm.github.io/espnet-2/_gen/espnet2.text.html
 - OpenPhonemizerはIPA phonemizerとして公開されている。 
   https://github.com/NeuralVox/OpenPhonemizer
-

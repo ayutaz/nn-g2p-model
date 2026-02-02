@@ -2,7 +2,7 @@
 
 調査日: 2026-01-23
 
-関連ドキュメント: `docs/shortlist_and_eval.md`
+関連ドキュメント: `docs/research/shortlist_and_eval.md`
 
 ## 目的
 日本語・英語対応のG2Pモデル候補を把握するため、既存の公開モデル／ライブラリを整理する。
