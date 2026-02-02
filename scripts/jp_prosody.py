@@ -14,14 +14,16 @@ def _numeric_feature_by_regex(regex: str, s: str) -> int:
     return int(match.group(1))
 
 
-def _extract_fullcontext_label(text: str):
+def _extract_fullcontext_label(text: str, run_marine: bool = False):
     if hasattr(pyopenjtalk, "make_label"):
-        return pyopenjtalk.make_label(pyopenjtalk.run_frontend(text))
-    return pyopenjtalk.run_frontend(text)[1]
+        return pyopenjtalk.make_label(pyopenjtalk.run_frontend(text, run_marine=run_marine))
+    return pyopenjtalk.run_frontend(text, run_marine=run_marine)[1]
 
 
-def pyopenjtalk_g2p_prosody(text: str, drop_unvoiced_vowels: bool = True) -> List[str]:
-    labels = _extract_fullcontext_label(text)
+def pyopenjtalk_g2p_prosody(
+    text: str, drop_unvoiced_vowels: bool = True, run_marine: bool = False
+) -> List[str]:
+    labels = _extract_fullcontext_label(text, run_marine=run_marine)
     n_labels = len(labels)
 
     phones: List[str] = []

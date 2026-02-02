@@ -17,6 +17,7 @@
 - `docs/eval/eval_dataset_plan.md` 評価データ作成計画
 - `docs/eval/eval_scripts.md` 評価スクリプト仕様
 - `docs/eval/baseline_results.md` ベースライン評価結果
+- `docs/eval/neural_baseline_results.md` ニューラルベースライン評価結果
 
 ## 5. Plans
 - `docs/plans/next_steps.md` 次の具体タスク

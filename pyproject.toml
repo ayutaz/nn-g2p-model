@@ -4,7 +4,9 @@ version = "0.1.0"
 description = "G2P research utilities"
 requires-python = ">=3.13"
 dependencies = [
-    "pyopenjtalk-plus>=0.4.1.post7",
+    "g2p-en>=2.1.0",
+    "openphonemizer>=0.1.2",
+    "pyopenjtalk-plus[marine]>=0.4.1.post7",
     "sudachidict-core>=20260116",
     "sudachipy>=0.6.10",
     "wordfreq>=3.1.1",

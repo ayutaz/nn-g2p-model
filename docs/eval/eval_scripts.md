@@ -83,3 +83,18 @@ python scripts/run_baseline_eval.py
 
 ### 出力
 - `docs/eval/baseline_results.md`
+
+---
+
+## 6. ニューラルベースライン一括実行
+
+### 用途
+- g2p_en / OpenPhonemizer / marine を使ったベースライン評価を実行する。
+
+### 使い方
+```
+python scripts/run_neural_baseline_eval.py
+```
+
+### 出力
+- `docs/eval/neural_baseline_results.md`
