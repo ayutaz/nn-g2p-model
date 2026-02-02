@@ -2,6 +2,8 @@
 
 調査日: 2026-01-23
 
+関連ドキュメント: `docs/shortlist_and_eval.md`
+
 ## 目的
 日本語・英語対応のG2Pモデル候補を把握するため、既存の公開モデル／ライブラリを整理する。
 
@@ -17,7 +19,7 @@
 - **Source**: https://github.com/Kyubyong/g2p
 
 ### G2P with Stress (NikiPshg)
-- **方式**: CMU辞書参照 → 2段Transformer（音素生成→ストレス付与）
+- **方式**: CMU辞書参照 → 2段モデル（音素生成→ストレス付与）
 - **出力**: ARPAbet
 - **Source**: https://huggingface.co/NikiPshg/g2p_with_stress
 
