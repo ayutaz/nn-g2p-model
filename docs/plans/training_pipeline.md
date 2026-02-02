@@ -51,8 +51,12 @@
   - 入力: 文字単位
   - 出力: IPA/記号のトークン単位
 - vocab保存:
-  - `configs/vocab_en.txt`
-  - `configs/vocab_ja.txt`
+  - `configs/vocab/en_grapheme.txt`
+  - `configs/vocab/en_phones.txt`
+  - `configs/vocab/en_prosody_or_stress.txt`
+  - `configs/vocab/ja_grapheme.txt`
+  - `configs/vocab/ja_phones.txt`
+  - `configs/vocab/ja_prosody_or_stress.txt`
 
 ---
 
@@ -82,15 +86,21 @@
 
 ---
 
-## 6. 具体スクリプト（設計案）
+## 6. 具体スクリプト
 - `scripts/train/build_train_dataset_en.py`
+  - 評価データ（`data/eval/en_*`）はデフォルトで除外
+  - 出力: `data/train/en_train.tsv`
 - `scripts/train/build_train_dataset_ja.py`
-- `scripts/train/train_g2p.py`
-- `scripts/train/eval_g2p.py`
+  - 評価データ（`data/eval/ja_*`）はデフォルトで除外
+  - 出力: `data/train/ja_train.tsv`
+- `scripts/train/build_vocab.py`
+  - 出力: `configs/vocab/*.txt`
+- `scripts/train/train_g2p.py`（これから）
+- `scripts/train/eval_g2p.py`（これから）
 
 ---
 
 ## 7. 次の具体タスク
-1. 学習データ生成スクリプトを実装
-2. vocab生成の仕様確定
+1. 学習データ生成スクリプトを実行（英/日）
+2. vocab生成を実行し、語彙サイズを確定
 3. 学習用 config（YAML）を整備
