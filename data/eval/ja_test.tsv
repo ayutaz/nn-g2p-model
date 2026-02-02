@@ -1,5 +1,5 @@
 lang	grapheme	phones	prosody_or_stress	is_oov
-ja	やるせない	y a r u s e n a i	^ y a [ r u s e n a ] i $	1
+ja	いっか	i cl k a	^ i ] cl k a $	1
 ja	時枝	t o k i e d a	^ t o [ k i ] e d a $	0
 ja	チャンピオンズ	ch a N p i o N z u	^ ch a ] N p i o N z u $	0
 ja	だいす	d a i s u	^ d a ] i s u $	1
@@ -8,7 +8,7 @@ ja	淳	a ts u sh i	^ a ] ts u sh i $	0
 ja	ネェ	n e e	^ n e ] e $	0
 ja	こわ	k o w a	^ k o [ w a $	0
 ja	よう子	y o o k o	^ y o ] o k o $	0
-ja	ヒャダイン	hy a d a i N	^ hy a # d a ] i N $	1
+ja	だからこそ	d a k a r a k o s o	^ d a ] k a r a k o s o $	1
 ja	ユニフォーム	y u n i f o o m u	^ y u [ n i f o ] o m u $	0
 ja	ハーデス	h a a d e s u	^ h a ] a d e s u $	0
 ja	悼ん	i t a N	^ i [ t a ] N $	0
@@ -22,14 +22,14 @@ ja	瞬時	sh u N j i	^ sh u ] N j i $	0
 ja	多分	t a b u N	^ t a ] b u N $	0
 ja	途切れる	t o g i r e r u	^ t o [ g i r e ] r u $	0
 ja	金縛り	k a n a sh i b a r i	^ k a [ n a sh i b a r i $	0
-ja	つも	ts u m o	^ ts u [ m o $	1
+ja	なんとなく	n a N t o n a k u	^ n a ] N t o # n a ] k u $	1
 ja	筆者	h i cl sh a	^ h i ] cl sh a $	0
-ja	二人称	n i n i N sh o o	^ n i [ n i ] N sh o o $	1
+ja	矧	h a g i	^ h a [ g i $	1
 ja	小娘	k o m u s u m e	^ k o [ m u ] s u m e $	0
-ja	何やら	n a n i y a r a	^ n a ] n i y a r a $	1
+ja	法華経	h o k e ky o o	^ h o [ k e ky o o $	1
 ja	慎	m a k i	^ m a ] k i $	0
-ja	レ・ミゼラブル	r e m i z e r a b u r u	^ r e ] m i z e r a b u r u $	1
-ja	遊記	y u u k i	^ y u ] u k i $	1
+ja	思わせぶり	o m o w a s e b u r i	^ o [ m o w a s e b u r i $	1
+ja	出遅れ	d e o k u r e	^ d e [ o k u r e $	1
 ja	杏	a N z u	^ a [ N z u $	0
 ja	エンスト	e N s u t o	^ e [ N s u t o $	0
 ja	戻せ	m o d o s e	^ m o [ d o s e $	0
@@ -44,7 +44,7 @@ ja	細長い	h o s o n a g a i	^ h o [ s o n a g a ] i $	0
 ja	すくっ	s u k u cl	^ s u [ k u ] cl $	0
 ja	倦怠	k e N t a i	^ k e [ N t a i $	0
 ja	励まさ	h a g e m a s a	^ h a [ g e m a ] s a $	0
-ja	見つけ出せ	m i ts u k e d a s e	^ m i [ ts u k e d a s e $	1
+ja	御徒	o k a ch i	^ o [ k a ] ch i $	1
 ja	省エネルギー	sh o o e n e r u g i i	^ sh o [ o e n e ] r u g i i $	0
 ja	小木	o g i	^ o [ g i $	0
 ja	前澤	m a e s a w a	^ m a [ e s a w a $	0
@@ -55,7 +55,7 @@ ja	宙返り	ch u u g a e r i	^ ch u [ u g a ] e r i $	0
 ja	新日本	sh i N n i h o N	^ sh i [ N n i h o ] N $	0
 ja	航	k o o	^ k o [ o $	0
 ja	ワンオペ	w a N o p e	^ w a [ N o ] p e $	0
-ja	宝島社	t a k a r a j i m a sh a	^ t a [ k a r a j i m a ] sh a $	1
+ja	行き渡っ	i k i w a t a cl	^ i [ k i w a t a ] cl $	1
 ja	蔵出し	k u r a d a sh i	^ k u [ r a d a sh i $	0
 ja	メロ	m e r o	^ m e ] r o $	0
 ja	張り巡らせ	h a r i m e g u r a s e	^ h a [ r i m e g u r a s e $	0
@@ -68,17 +68,17 @@ ja	デオドラント	d e o d o r a N t o	^ d e [ o ] d o r a N t o $	0
 ja	来よ	k i y o	^ k i ] y o $	0
 ja	杉山	s u g i y a m a	^ s u [ g i y a m a $	0
 ja	単体	t a N t a i	^ t a [ N t a i $	0
-ja	ダクネス	d a k u n e s u	^ d a # k u # n e ] s u $	1
+ja	ヘパリーゼ	e p a r i i z e	^ e # p a ] r i i z e $	1
 ja	もやい	m o y a i	^ m o [ y a i $	0
 ja	ビフィズス	b i f i z u s u	^ b i ] f i z u s u $	0
-ja	テヘペロ	t e e p e r o	^ t e ] e # p e ] r o $	1
+ja	考え抜い	k a N g a e n u i	^ k a [ N g a e n u ] i $	1
 ja	大樹	d a i k i	^ d a ] i k i $	0
 ja	モバゲー	m o b a g e e	^ m o [ b a g e e $	0
 ja	関心	k a N sh i N	^ k a [ N sh i N $	0
 ja	有り難く	a r i g a t a k u	^ a [ r i g a t a ] k u $	0
 ja	保証書	h o sh o o sh o	^ h o [ sh o o sh o $	0
 ja	凌い	sh i n o i	^ sh i [ n o ] i $	0
-ja	アンダーアーマー	a N d a a a a m a a	^ a [ N d a a a ] a m a a $	1
+ja	飲も	n o m o	^ n o ] m o $	1
 ja	腋	w a k i	^ w a [ k i $	0
 ja	アヤ	a y a	^ a [ y a $	0
 ja	年貢	n e N g u	^ n e [ N g u $	0
@@ -90,8 +90,8 @@ ja	クレムリン	k u r e m u r i N	^ k u [ r e ] m u r i N $	0
 ja	太一	t a i ch i	^ t a ] i ch i $	0
 ja	会話	k a i w a	^ k a [ i w a $	0
 ja	被	h i	^ h i $	0
-ja	むや	m u y a	^ m u [ y a $	1
-ja	鳥取砂丘	t o cl t o r i s a ky u u	^ t o [ cl t o r i s a ] ky u u $	1
+ja	お目にかかり	o m e n i k a k a r i	^ o [ m e n i k a k a ] r i $	1
+ja	ッッ	cl cl	^ cl [ cl $	1
 ja	抗議	k o o g i	^ k o ] o g i $	0
 ja	有り余る	a r i a m a r u	^ a [ r i a m a ] r u $	0
 ja	書架	sh o k a	^ sh o ] k a $	0
@@ -101,7 +101,7 @@ ja	富谷	t o m i y a	^ t o [ m i y a $	0
 ja	高級	k o o ky u u	^ k o [ o ky u u $	0
 ja	作中	s a k u ch u u	^ s a [ k u ch u u $	0
 ja	エッチング	e cl ch i N g u	^ e [ cl ch i N g u $	0
-ja	どういたしまして	d o o i t a sh i m a sh i t e	^ d o ] o # i [ t a sh i m a ] sh i t e $	1
+ja	いつの間にか	i ts u n o m a n i k a	^ i [ ts u n o m a n i k a $	1
 ja	オーロラ	o o r o r a	^ o [ o r o r a $	0
 ja	甦り	y o m i g a e r i	^ y o [ m i g a ] e r i $	0
 ja	突き刺し	ts u k i s a sh i	^ ts u [ k i s a ] sh i $	0
@@ -116,7 +116,7 @@ ja	カレンダー	k a r e N d a a	^ k a [ r e ] N d a a $	0
 ja	でん	d e N	^ d e ] N $	0
 ja	塵	ch i r i	^ ch i [ r i $	0
 ja	エンタープライズ	e N t a a p u r a i z u	^ e [ N t a a p u r a ] i z u $	0
-ja	もしかして	m o sh i k a sh i t e	^ m o ] sh i k a sh i t e $	1
+ja	ピィ	p i i	^ p i ] i $	1
 ja	日程	n i cl t e e	^ n i [ cl t e e $	0
 ja	決闘	k e cl t o o	^ k e [ cl t o o $	0
 ja	風味	f u u m i	^ f u ] u m i $	0
@@ -124,7 +124,7 @@ ja	羽ばたく	h a b a t a k u	^ h a [ b a t a ] k u $	0
 ja	サクヤ	s a k u y a	^ s a ] k u y a $	0
 ja	度重なる	t a b i k a s a n a r u	^ t a [ b i k a s a n a ] r u $	0
 ja	芹澤	s e r i z a w a	^ s e [ r i z a w a $	0
-ja	つまらない	ts u m a r a n a i	^ ts u [ m a r a ] n a i $	1
+ja	日本赤十字社	n i h o N s e k i j u u j i sh a	^ n i [ h o N s e k i j u u j i ] sh a $	1
 ja	片手間	k a t a t e m a	^ k a [ t a t e m a $	0
 ja	吸い込み	s u i k o m i	^ s u [ i k o m i $	0
 ja	淳子	j u N k o	^ j u ] N k o $	0
@@ -134,34 +134,34 @@ ja	狩る	k a r u	^ k a ] r u $	0
 ja	ピエロ	p i e r o	^ p i ] e r o $	0
 ja	客	ky a k u	^ ky a [ k u $	0
 ja	下期	sh i m o k i	^ sh i [ m o ] k i $	0
-ja	コレジャナイ	k o r e j a n a i	^ k o [ r e # j a ] n a i $	1
+ja	毎日新聞社	m a i n i ch i sh i N b u N sh a	^ m a [ i n i ch i sh i N ] b u N sh a $	1
 ja	バザー	b a z a a	^ b a ] z a a $	0
 ja	ビア	b i a	^ b i ] a $	0
 ja	所在地	sh o z a i ch i	^ sh o [ z a ] i ch i $	0
-ja	それ程	s o r e h o d o	^ s o [ r e h o d o $	1
+ja	ミギー	m i g i i	^ m i ] g i i $	1
 ja	うるさかっ	u r u s a k a cl	^ u [ r u s a ] k a cl $	0
-ja	陰ながら	k a g e n a g a r a	^ k a [ g e n a ] g a r a $	1
+ja	お伝え	o ts u t a e	^ o [ ts u t a e $	1
 ja	ななめ	n a n a m e	^ n a [ n a ] m e $	0
 ja	通称	ts u u sh o o	^ ts u [ u sh o o $	0
-ja	ぱない	p a n a i	^ p a [ n a ] i $	1
+ja	暴か	a b a k a	^ a [ b a ] k a $	1
 ja	国外	k o k u g a i	^ k o [ k u ] g a i $	0
 ja	名護	n a g o	^ n a ] g o $	0
 ja	飲物	n o m i m o n o	^ n o [ m i ] m o n o $	0
 ja	いわゆる	i w a y u r u	^ i [ w a y u ] r u $	0
-ja	もうそ	m o o s o	^ m o ] o s o $	1
+ja	新東名	sh i N t o o n a	^ sh i [ N t o ] o n a $	1
 ja	創出	s o o sh u ts u	^ s o [ o sh u ts u $	0
-ja	ザー	z a a	^ z a ] a $	1
-ja	隔	h e d a t a	^ h e [ d a t a $	1
+ja	とともに	t o t o m o n i	^ t o # t o [ m o n i $	1
+ja	ぇり	e r i	^ e ] r i $	1
 ja	ポケット	p o k e cl t o	^ p o [ k e ] cl t o $	0
 ja	勘当	k a N d o o	^ k a [ N d o o $	0
 ja	ピッチ	p i cl ch i	^ p i ] cl ch i $	0
-ja	にあたって	n i a t a cl t e	^ n i # a [ t a cl t e $	1
+ja	おしおき	o sh i o k i	^ o [ sh i o k i $	1
 ja	藤岡	f u j i o k a	^ f u [ j i o k a $	0
 ja	中卒	ch u u s o ts u	^ ch u [ u s o ts u $	0
 ja	勝元	k a ts u m o t o	^ k a [ ts u m o t o $	0
 ja	顆粒	k a ry u u	^ k a [ ry u u $	0
 ja	オロナミン	o r o n a m i N	^ o [ r o n a m i N $	0
-ja	大法	t a i h o o	^ t a [ i h o o $	1
+ja	キター	k i t a a	^ k i ] t a a $	1
 ja	秦野	h a t a n o	^ h a ] t a n o $	0
 ja	勝ち取っ	k a ch i t o cl	^ k a [ ch i t o ] cl $	0
 ja	かんし	k a N sh i	^ k a [ N sh i $	0
@@ -175,7 +175,7 @@ ja	冨樫	t o g a sh i	^ t o ] g a sh i $	0
 ja	済む	s u m u	^ s u ] m u $	0
 ja	右肩	m i g i k a t a	^ m i [ g i k a t a $	0
 ja	異名	i my o o	^ i [ my o o $	0
-ja	ぺい	p e i	^ p e ] i $	1
+ja	いちど	i ch i d o	^ i [ ch i ] d o $	1
 ja	国防	k o k u b o o	^ k o [ k u b o o $	0
 ja	囁き	s a s a y a k i	^ s a [ s a y a k i $	0
 ja	狭量	ky o o ry o o	^ ky o [ o ry o o $	0
@@ -214,17 +214,17 @@ ja	リツイート	r i ts u i i t o	^ r i [ ts u i ] i t o $	0
 ja	緩	n a r u	^ n a ] r u $	0
 ja	チリ	ch i r i	^ ch i ] r i $	0
 ja	おにぎり	o n i g i r i	^ o [ n i ] g i r i $	0
-ja	セッ	s e cl	^ s e ] cl $	1
+ja	お互い	o t a g a i	^ o [ t a g a i $	1
 ja	天皇	t e N n o o	^ t e [ N n o ] o $	0
-ja	パイレーツ・オブ・カリビアン	p a i r e e ts u o b u k a r i b i a N	^ p a [ i r e ] e ts u _ o [ b u _ k a [ r i ] b i a N $	1
+ja	引っ	h i cl	^ h i [ cl $	1
 ja	映る	u ts u r u	^ u [ ts u ] r u $	0
 ja	こづかい	k o z u k a i	^ k o ] z u k a i $	0
 ja	保持	h o j i	^ h o ] j i $	0
 ja	碇	i k a r i	^ i [ k a r i $	0
 ja	アンジャッシュ	a N j a cl sh u	^ a [ N j a ] cl sh u $	0
-ja	大河ドラマ	t a i g a d o r a m a	^ t a [ i g a d o ] r a m a $	1
+ja	やるせない	y a r u s e n a i	^ y a [ r u s e n a ] i $	1
 ja	デザイン	d e z a i N	^ d e [ z a ] i N $	0
-ja	なので	n a n o d e	^ n a [ n o d e $	1
+ja	にあたって	n i a t a cl t e	^ n i # a [ t a cl t e $	1
 ja	軍属	g u N z o k u	^ g u ] N z o k u $	0
 ja	ナポリ	n a p o r i	^ n a ] p o r i $	0
 ja	追認	ts u i n i N	^ ts u [ i n i N $	0
@@ -233,7 +233,7 @@ ja	騒々しい	s o o z o o sh i i	^ s o [ o z o o sh i ] i $	0
 ja	溜池	t a m e i k e	^ t a [ m e i k e $	0
 ja	武装	b u s o o	^ b u [ s o o $	0
 ja	火遊び	h i a s o b i	^ h i [ a ] s o b i $	0
-ja	ネトウヨ	n e t o o y o	^ n e # t o ] o y o $	1
+ja	いたたまれない	i t a t a m a r e n a i	^ i [ t a t a m a r e ] n a i $	1
 ja	都会人	t o k a i j i N	^ t o [ k a i j i N $	0
 ja	由里子	y u r i k o	^ y u ] r i k o $	0
 ja	サラウンド	s a r a u N d o	^ s a [ r a ] u N d o $	0
@@ -247,7 +247,7 @@ ja	ペナン	p e n a N	^ p e ] n a N $	0
 ja	ツレ	ts u r e	^ ts u [ r e $	0
 ja	人道	j i N d o o	^ j i [ N d o o $	0
 ja	ボイジャー	b o i j a a	^ b o ] i j a a $	0
-ja	星野リゾート	h o sh i n o r i z o o t o	^ h o [ sh i n o r i z o ] o t o $	1
+ja	お断り	o k o t o w a r i	^ o [ k o t o w a r i $	1
 ja	参列	s a N r e ts u	^ s a [ N r e ts u $	0
 ja	スクウェア	s u k u w e a	^ s u [ k u w e ] a $	0
 ja	巻け	m a k e	^ m a [ k e $	0
@@ -285,32 +285,32 @@ ja	共食い	t o m o g u i	^ t o [ m o g u i $	0
 ja	入院	ny u u i N	^ ny u [ u i N $	0
 ja	煙管	k i s e r u	^ k i [ s e r u $	0
 ja	ロケハン	r o k e h a N	^ r o [ k e h a N $	0
-ja	コンプティーク	k o N p u t i i k u	^ k o [ N p u t i ] i k u $	1
-ja	したっ	sh i t a cl	^ sh i [ t a cl $	1
+ja	飽き飽きし	a k i a k i sh i	^ a [ k i a ] k i sh i $	1
+ja	まもなく	m a m o n a k u	^ m a [ m o ] n a k u $	1
 ja	もの	m o n o	^ m o [ n o $	0
 ja	きい	k i i	^ k i ] i $	0
-ja	ラグナロクオンライン	r a g u n a r o k u o N r a i N	^ r a ] g u n a # r o [ k u o N r a ] i N $	1
+ja	トランスジェンダー	t o r a N s u j e N d a a	^ t o [ r a N s u j e ] N d a a $	1
 ja	相当	s o o t o o	^ s o [ o t o o $	0
 ja	吹き抜け	f u k i n u k e	^ f u [ k i n u k e $	0
 ja	合間	a i m a	^ a [ i m a $	0
 ja	マシューズ	m a sh u u z u	^ m a [ sh u ] u z u $	0
-ja	ポル・ポト	p o r u p o t o	^ p o [ r u p o t o $	1
+ja	しね	sh i n e	^ sh i [ n e $	1
 ja	井上	i n o u e	^ i [ n o u e $	0
-ja	字形	j i k e e	^ j i [ k e e $	1
+ja	を通して	o t o o sh i t e	^ o # t o ] o sh i t e $	1
 ja	旨い	u m a i	^ u [ m a ] i $	0
-ja	尖閣諸島	s e N k a k u sh o t o o	^ s e [ N k a k u sh o ] t o o $	1
+ja	なおのこと	n a o n o k o t o	^ n a ] o n o k o t o $	1
 ja	相乗	s o o j o o	^ s o [ o j o o $	0
 ja	スキル	s u k i r u	^ s u [ k i ] r u $	0
 ja	返還	h e N k a N	^ h e [ N k a N $	0
 ja	上方	k a m i g a t a	^ k a [ m i g a t a $	0
-ja	巨尻	ky o sh i r i	^ ky o ] sh i r i $	1
+ja	輝ける	k a g a y a k e r u	^ k a [ g a y a k e ] r u $	1
 ja	空き缶	a k i k a N	^ a [ k i k a N $	0
 ja	秋晴れ	a k i b a r e	^ a [ k i b a r e $	0
 ja	塾	j u k u	^ j u ] k u $	0
 ja	ロケッツ	r o k e cl ts u	^ r o [ k e ] cl ts u $	0
 ja	手押し	t e o sh i	^ t e [ o sh i $	0
 ja	ポーズ	p o o z u	^ p o ] o z u $	0
-ja	神出鬼没	sh i N sh u ts u k i b o ts u	^ sh i [ N sh u ts u k i b o ts u $	1
+ja	ご愁傷さま	g o sh u u sh o o s a m a	^ g o [ sh u u sh o o s a m a $	1
 ja	壊さ	k o w a s a	^ k o [ w a ] s a $	0
 ja	ヶ月	k a g e ts u	^ k a ] g e ts u $	0
 ja	池沼	ch i sh o o	^ ch i [ sh o o $	0
@@ -325,8 +325,8 @@ ja	症候群	sh o o k o o g u N	^ sh o [ o k o ] o g u N $	0
 ja	トル	t o r u	^ t o ] r u $	0
 ja	利い	k i i	^ k i [ i $	0
 ja	さつま	s a ts u m a	^ s a ] ts u m a $	0
-ja	出過ぎ	d e s u g i	^ d e [ s u g i $	1
-ja	えぐら	e g u r a	^ e # g u [ r a $	1
+ja	ファッ	f a cl	^ f a ] cl $	1
+ja	ナショジオ	n a sh o j i o	^ n a # sh o # j i ] o $	1
 ja	ぐち	g u ch i	^ g u ] ch i $	0
 ja	介入	k a i ny u u	^ k a [ i ny u u $	0
 ja	へんてこ	h e N t e k o	^ h e [ N t e k o $	0
@@ -338,20 +338,20 @@ ja	撫子	n a d e sh i k o	^ n a [ d e ] sh i k o $	0
 ja	始点	sh i t e N	^ sh i [ t e N $	0
 ja	ビッグバン	b i cl g u b a N	^ b i [ cl g u b a ] N $	0
 ja	ちんぷんかんぷん	ch i N p u N k a N p u N	^ ch i [ N p u N k a ] N p u N $	0
-ja	いえいえ	i e i e	^ i ] e # i ] e $	1
+ja	バンダイナムコ	b a N d a i n a m u k o	^ b a [ N d a i n a ] m u k o $	1
 ja	沖縄	o k i n a w a	^ o [ k i n a w a $	0
-ja	拾わ	h i r o w a	^ h i [ r o w a $	1
+ja	あまっ	a m a cl	^ a [ m a ] cl $	1
 ja	ヶ所	k a sh o	^ k a ] sh o $	0
 ja	大将軍	d a i sh o o g u N	^ d a [ i sh o ] o g u N $	0
 ja	ダミー	d a m i i	^ d a ] m i i $	0
 ja	正門	s e e m o N	^ s e [ e m o N $	0
 ja	冷蔵	r e e z o o	^ r e [ e z o o $	0
-ja	じつは	j i ts u w a	^ j i [ ts u ] w a $	1
+ja	二束三文	n i s o k u s a N m o N	^ n i [ s o k u s a ] N m o N $	1
 ja	秀一	h i d e k a z u	^ h i [ d e ] k a z u $	0
-ja	津軽海峡	ts u g a r u k a i ky o o	^ ts u [ g a r u k a ] i ky o o $	1
+ja	アダルトビデオ	a d a r u t o b i d e o	^ a [ d a r u t o b i ] d e o $	1
 ja	ベーキングパウダー	b e e k i N g u p a u d a a	^ b e [ e k i N g u p a ] u d a a $	0
 ja	高尾	t a k a o	^ t a [ k a o $	0
-ja	はお	h a o	^ h a ] o $	1
+ja	年取っ	t o sh i t o cl	^ t o [ sh i t o ] cl $	1
 ja	シェリー	sh e r i i	^ sh e ] r i i $	0
 ja	ララ	r a r a	^ r a ] r a $	0
 ja	かばっ	k a b a cl	^ k a [ b a ] cl $	0
@@ -363,7 +363,7 @@ ja	緋色	h i i r o	^ h i [ i r o $	0
 ja	需要	j u y o o	^ j u [ y o o $	0
 ja	仲間	n a k a m a	^ n a [ k a m a $	0
 ja	エディ	e d i	^ e ] d i $	0
-ja	爆速	b a k u h a y a	^ b a ] k u h a y a $	1
+ja	またせ	m a t a s e	^ m a [ t a ] s e $	1
 ja	鯵	a j i	^ a ] j i $	0
 ja	捕縛	h o b a k u	^ h o [ b a k u $	0
 ja	減算	g e N z a N	^ g e [ N z a N $	0
@@ -371,15 +371,15 @@ ja	オーストラリア	o o s u t o r a r i a	^ o [ o s u t o r a ] r i a $	0
 ja	絵心	e g o k o r o	^ e [ g o ] k o r o $	0
 ja	コントラバス	k o N t o r a b a s u	^ k o [ N t o r a b a ] s u $	0
 ja	シグナル	sh i g u n a r u	^ sh i ] g u n a r u $	0
-ja	またせ	m a t a s e	^ m a [ t a ] s e $	1
+ja	らいさん	r a i s a N	^ r a [ i s a N $	1
 ja	知床	sh i r e t o k o	^ sh i [ r e t o k o $	0
 ja	手駒	t e g o m a	^ t e [ g o m a $	0
 ja	絶品	z e cl p i N	^ z e [ cl p i N $	0
-ja	ッッ	cl cl	^ cl [ cl $	1
+ja	づみ	z u m i	^ z u ] m i $	1
 ja	ずんずん	z u N z u N	^ z u ] N z u N $	0
 ja	くわしい	k u w a sh i i	^ k u [ w a sh i ] i $	0
 ja	忙しい	i s o g a sh i i	^ i [ s o g a sh i ] i $	0
-ja	せつな	s e ts u n a	^ s e ] ts u n a $	1
+ja	帰	k i	^ k i $	1
 ja	移さ	u ts u s a	^ u [ ts u ] s a $	0
 ja	孔子	k o o sh i	^ k o [ o sh i $	0
 ja	ノルン	n o r u N	^ n o # r u ] N $	0
@@ -400,7 +400,7 @@ ja	メモリー	m e m o r i i	^ m e ] m o r i i $	0
 ja	レストラン	r e s u t o r a N	^ r e ] s u t o r a N $	0
 ja	微細	b i s a i	^ b i [ s a i $	0
 ja	引き締める	h i k i sh i m e r u	^ h i [ k i sh i m e ] r u $	0
-ja	ノラガミ	n o r a g a m i	^ n o [ r a ] g a m i $	1
+ja	騒ぎ出す	s a w a g i d a s u	^ s a [ w a g i d a ] s u $	1
 ja	パリ	p a r i	^ p a ] r i $	0
 ja	深部	sh i N b u	^ sh i ] N b u $	0
 ja	知花	ch i b a n a	^ ch i ] b a n a $	0
@@ -408,9 +408,9 @@ ja	物件	b u cl k e N	^ b u [ cl k e N $	0
 ja	超党派	ch o o t o o h a	^ ch o [ o t o ] o h a $	0
 ja	久し振り	h i s a sh i b u r i	^ h i [ s a sh i b u r i $	0
 ja	恐喝	ky o o k a ts u	^ ky o [ o k a ts u $	0
-ja	アベマ	a b e m a	^ a [ b e ] m a $	1
+ja	かぐら	k a g u r a	^ k a ] g u r a $	1
 ja	無限	m u g e N	^ m u [ g e N $	0
-ja	ゅか	y u k a	^ y u ] k a $	1
+ja	現代新書	g e N d a i sh i N sh o	^ g e [ N d a i sh i ] N sh o $	1
 ja	組合	k u m i a i	^ k u [ m i a i $	0
 ja	駿府	s u N p u	^ s u ] N p u $	0
 ja	初診	sh o sh i N	^ sh o [ sh i N $	0
@@ -419,18 +419,18 @@ ja	アカメ	a k a m e	^ a [ k a m e $	0
 ja	ニンテンドースイッチ	n i N t e N d o o s u i cl ch i	^ n i [ N t e N d o o s u i ] cl ch i $	0
 ja	囲っ	k a k o cl	^ k a [ k o cl $	0
 ja	同年	d o o n e N	^ d o [ o n e N $	0
-ja	いつの	i ts u n o	^ i ] ts u n o $	1
+ja	ベストアンサー	b e s u t o a N s a a	^ b e ] s u t o # a [ N # s a ] a $	1
 ja	微笑ましかっ	h o h o e m a sh i k a cl	^ h o [ h o e m a sh i ] k a cl $	0
 ja	フクロウ	f u k u r o o	^ f u [ k u ] r o o $	0
 ja	荻窪	o g i k u b o	^ o [ g i k u b o $	0
 ja	瑠璃	r u r i	^ r u [ r i $	0
 ja	精霊	s e e r e e	^ s e [ e r e e $	0
-ja	ファイルサイズ	f a i r u s a i z u	^ f a [ i r u s a ] i z u $	1
+ja	お飾り	o k a z a r i	^ o [ k a ] z a r i $	1
 ja	はしたない	h a sh i t a n a i	^ h a [ sh i t a n a ] i $	0
-ja	そのうえで	s o n o u e d e	^ s o [ n o u e ] d e $	1
+ja	ロングヘアー	r o N g u h e a a	^ r o [ N g u h e ] a a $	1
 ja	ビール瓶	b i i r u b i N	^ b i [ i r u ] b i N $	0
 ja	梶	k a j i	^ k a ] j i $	0
-ja	伊勢湾	i s e w a N	^ i [ s e ] w a N $	1
+ja	ほた	h o t a	^ h o [ t a $	1
 ja	たいそう	t a i s o o	^ t a ] i s o o $	0
 ja	喜平	k i h e e	^ k i ] h e e $	0
 ja	フィボナッチ	f i b o n a cl ch i	^ f i [ b o n a ] cl ch i $	0
@@ -449,7 +449,7 @@ ja	縛りつけ	sh i b a r i ts u k e	^ sh i [ b a r i ts u k e $	0
 ja	機長	k i ch o o	^ k i ] ch o o $	0
 ja	俗説	z o k u s e ts u	^ z o [ k u s e ts u $	0
 ja	謳わ	u t a w a	^ u [ t a w a $	0
-ja	ワインセラー	w a i N s e r a a	^ w a [ i N s e ] r a a $	1
+ja	だけど	d a k e d o	^ d a ] k e d o $	1
 ja	黒鉛	k o k u e N	^ k o [ k u e N $	0
 ja	挟み	h a s a m i	^ h a [ s a ] m i $	0
 ja	綾香	a y a k a	^ a ] y a k a $	0
@@ -460,11 +460,11 @@ ja	ファイル	f a i r u	^ f a ] i r u $	0
 ja	一心	i cl sh i N	^ i [ cl sh i ] N $	0
 ja	ブリタニア	b u r i t a n i a	^ b u [ r i t a n i a $	0
 ja	尻拭い	sh i r i n u g u i	^ sh i [ r i n u ] g u i $	0
-ja	ガッツポーズ	g a cl ts u p o o z u	^ g a [ cl ts u p o ] o z u $	1
+ja	さぞや	s a z o y a	^ s a ] z o y a $	1
 ja	アクセサリー	a k u s e s a r i i	^ a ] k u s e s a r i i $	0
 ja	俵	t a w a r a	^ t a [ w a r a $	0
-ja	思う存分	o m o u z o N b u N	^ o [ m o ] u z o N b u N $	1
-ja	ニューモデル	ny u u m o d e r u	^ ny u [ u m o ] d e r u $	1
+ja	陰ながら	k a g e n a g a r a	^ k a [ g e n a ] g a r a $	1
+ja	咲か	s a k i k a	^ s a ] k i k a $	1
 ja	欲しけりゃ	h o sh i k e ry a	^ h o [ sh i ] k e ry a $	0
 ja	即日	s o k u j i ts u	^ s o [ k u j i ts u $	0
 ja	混ぜる	m a z e r u	^ m a [ z e ] r u $	0
@@ -472,14 +472,14 @@ ja	イースト	i i s u t o	^ i [ i s u t o $	0
 ja	プチトマト	p u ch i t o m a t o	^ p u [ ch i t o ] m a t o $	0
 ja	牡丹	b o t a N	^ b o ] t a N $	0
 ja	レディース	r e d i i s u	^ r e ] d i i s u $	0
-ja	クロムハーツ	k u r o m u h a a ts u	^ k u [ r o m u h a ] a ts u $	1
+ja	ふんだんに	f u N d a N n i	^ f u [ N d a N n i $	1
 ja	ひと休み	h i t o y a s u m i	^ h i [ t o ] y a s u m i $	0
 ja	餌	e s a	^ e [ s a $	0
 ja	黛	m a y u z u m i	^ m a [ y u ] z u m i $	0
 ja	待合	m a ch i a i	^ m a [ ch i a i $	0
 ja	いつ	i ts u	^ i ] ts u $	0
 ja	バーンスタイン	b a a N s u t a i N	^ b a [ a N s u t a ] i N $	0
-ja	実に	j i ts u n i	^ j i [ ts u ] n i $	1
+ja	ゴエモン	g o e m o N	^ g o ] e # m o ] N $	1
 ja	老人	r o o j i N	^ r o [ o j i N $	0
 ja	葉子	y o o k o	^ y o [ o k o $	0
 ja	縁日	e N n i ch i	^ e ] N n i ch i $	0
@@ -531,7 +531,7 @@ ja	奥の手	o k u n o t e	^ o [ k u n o ] t e $	0
 ja	入り込ん	h a i r i k o N	^ h a [ i r i k o ] N $	0
 ja	耕	k o o	^ k o [ o $	0
 ja	春節	sh u N s e ts u	^ sh u [ N s e ts u $	0
-ja	上水内	k a m i m i n o ch i	^ k a [ m i m i n o ch i $	1
+ja	ぐらんぷり	g u r a N p u r i	^ g u [ r a ] N # p u [ r i $	1
 ja	悪ふざけ	w a r u f u z a k e	^ w a [ r u f u ] z a k e $	0
 ja	甲	k i n o e	^ k i [ n o e $	0
 ja	屈辱	k u ts u j o k u	^ k u [ ts u j o k u $	0
@@ -539,17 +539,17 @@ ja	あのー	a n o o	^ a [ n o o $	0
 ja	著述	ch o j u ts u	^ ch o [ j u ts u $	0
 ja	フェラ	f e r a	^ f e ] r a $	0
 ja	競馬	k e e b a	^ k e [ e b a $	0
-ja	ありま	a r i m a	^ a ] r i m a $	1
+ja	ついて行き	ts u i t e i k i	^ ts u ] i t e i k i $	1
 ja	評し	hy o o sh i	^ hy o ] o sh i $	0
 ja	ヘロヘロ	h e r o h e r o	^ h e ] r o h e r o $	0
 ja	信じ	sh i N j i	^ sh i [ N j i $	0
-ja	程なく	h o d o n a k u	^ h o [ d o ] n a k u $	1
+ja	ざまあみろ	z a m a a m i r o	^ z a [ m a ] a m i r o $	1
 ja	エッグ	e cl g u	^ e ] cl g u $	0
 ja	アングル	a N g u r u	^ a ] N g u r u $	0
-ja	スギィ	s u g i i	^ s u [ g i i $	1
+ja	あがら	a g a r a	^ a [ g a r a $	1
 ja	マスク	m a s u k u	^ m a ] s u k u $	0
 ja	不毛	f u m o o	^ f u [ m o o $	0
-ja	くだらない	k u d a r a n a i	^ k u [ d a r a n a i $	1
+ja	わさん	w a s a N	^ w a [ s a N $	1
 ja	窺っ	u k a g a cl	^ u [ k a g a cl $	0
 ja	押し切っ	o sh i k i cl	^ o [ sh i k i ] cl $	0
 ja	ソレイユ	s o r e i y u	^ s o [ r e ] i y u $	0
@@ -570,8 +570,8 @@ ja	身代金	m i n o sh i r o k i N	^ m i [ n o sh i r o k i N $	0
 ja	菅田	s u g e t a	^ s u [ g e t a $	0
 ja	置こ	o k o	^ o [ k o $	0
 ja	即刻	s o cl k o k u	^ s o [ cl k o k u $	0
-ja	劇団四季	g e k i d a N sh i k i	^ g e [ k i d a N sh i ] k i $	1
-ja	トッキュウジャー	t o cl ky u u j a a	^ t o [ cl # ky u ] u j a a $	1
+ja	コレジャナイ	k o r e j a n a i	^ k o [ r e # j a ] n a i $	1
+ja	だから	d a k a r a	^ d a ] k a r a $	1
 ja	晴一	s e e i ch i	^ s e ] e i ch i $	0
 ja	夜戦	y a s e N	^ y a [ s e N $	0
 ja	守	m o r i	^ m o ] r i $	0
@@ -591,16 +591,16 @@ ja	対抗	t a i k o o	^ t a [ i k o o $	0
 ja	更け	f u k e	^ f u [ k e $	0
 ja	身の上	m i n o u e	^ m i [ n o u e $	0
 ja	防止	b o o sh i	^ b o [ o sh i $	0
-ja	おこっ	o k o cl	^ o [ k o ] cl $	1
+ja	おいちゃん	o i ch a N	^ o [ i ch a N $	1
 ja	起き上がり	o k i a g a r i	^ o [ k i a g a r i $	0
-ja	見にくく	m i n i k u k u	^ m i [ n i k u ] k u $	1
+ja	試さ	k o k o r o m i s a	^ k o [ k o r o ] m i s a $	1
 ja	空調	k u u ch o o	^ k u [ u ch o o $	0
 ja	もがく	m o g a k u	^ m o [ g a ] k u $	0
 ja	カラ	k a r a	^ k a [ r a $	0
 ja	バイセクシャル	b a i s e k u sh a r u	^ b a ] i # s e ] k u sh a r u $	0
-ja	わさん	w a s a N	^ w a [ s a N $	1
+ja	男らし	o t o k o r a sh i	^ o [ t o k o r a sh i $	1
 ja	シヴァ	sh i b a	^ sh i ] b a $	0
-ja	スーパーファミコン	s u u p a a f a m i k o N	^ s u [ u p a a f a ] m i k o N $	1
+ja	セッ	s e cl	^ s e ] cl $	1
 ja	神主	k a N n u sh i	^ k a ] N n u sh i $	0
 ja	マーブル	m a a b u r u	^ m a ] a b u r u $	0
 ja	紋様	m o N y o o	^ m o [ N y o o $	0
@@ -612,9 +612,9 @@ ja	歴然	r e k i z e N	^ r e [ k i z e N $	0
 ja	威張っ	i b a cl	^ i [ b a ] cl $	0
 ja	疫学	e k i g a k u	^ e [ k i ] g a k u $	0
 ja	買取り	k a i t o r i	^ k a [ i t o ] r i $	0
-ja	赤ずきん	a k a z u k i N	^ a [ k a z u ] k i N $	1
+ja	嫌わ	k i r a w a	^ k i [ r a w a $	1
 ja	リキュール	r i ky u u r u	^ r i [ ky u ] u r u $	0
-ja	飲も	n o m o	^ n o ] m o $	1
+ja	屈	k o g o m e	^ k o [ g o m e $	1
 ja	スザンヌ	s u z a N n u	^ s u [ z a ] N n u $	0
 ja	ふしぎ	f u sh i g i	^ f u [ sh i g i $	0
 ja	吸気	ky u u k i	^ ky u ] u k i $	0
@@ -623,14 +623,14 @@ ja	紅玉	k o o gy o k u	^ k o [ o gy o k u $	0
 ja	スズキ	s u z u k i	^ s u [ z u k i $	0
 ja	オカリナ	o k a r i n a	^ o [ k a r i n a $	0
 ja	みそ汁	m i s o sh i r u	^ m i [ s o sh i ] r u $	0
-ja	アミノ酸	a m i n o s a N	^ a [ m i n o s a N $	1
-ja	大和証券	d a i w a sh o o k e N	^ d a [ i w a sh o ] o k e N $	1
+ja	呈	t e e	^ t e ] e $	1
+ja	ふつー	f u ts u u	^ f u [ ts u u $	1
 ja	上陸	j o o r i k u	^ j o [ o r i k u $	0
 ja	トラクタ	t o r a k u t a	^ t o [ r a ] k u t a $	0
 ja	ミラノ	m i r a n o	^ m i ] r a n o $	0
 ja	侵入	sh i N ny u u	^ sh i [ N ny u u $	0
-ja	ソフトテニス	s o f u t o t e n i s u	^ s o [ f u t o t e ] n i s u $	1
-ja	お昼	o h i r u	^ o [ h i ] r u $	1
+ja	大阪桐蔭	o o s a k a t o o i N	^ o [ o s a k a t o ] o i N $	1
+ja	実に	j i ts u n i	^ j i [ ts u ] n i $	1
 ja	前売り	m a e u r i	^ m a [ e u r i $	0
 ja	ブレーメン	b u r e e m e N	^ b u [ r e ] e m e N $	0
 ja	道徳心	d o o t o k u sh i N	^ d o [ o t o k u ] sh i N $	0
@@ -641,7 +641,7 @@ ja	定職	t e e sh o k u	^ t e [ e sh o k u $	0
 ja	アスクル	a s u k u r u	^ a ] s u k u r u $	0
 ja	秋分	sh u u b u N	^ sh u [ u b u N $	0
 ja	持ち直し	m o ch i n a o sh i	^ m o [ ch i n a o ] sh i $	0
-ja	トレンディエンジェル	t o r e N d i e N j e r u	^ t o [ r e ] N d i # e ] N j e r u $	1
+ja	扮	f u N	^ f u [ N $	1
 ja	股関節	k o k a N s e ts u	^ k o [ k a ] N s e ts u $	0
 ja	部位	b u i	^ b u ] i $	0
 ja	青山学院大学	a o y a m a g a k u i N d a i g a k u	^ a [ o y a m a g a k u i N d a ] i g a k u $	0
@@ -668,7 +668,7 @@ ja	試供	sh i ky o o	^ sh i [ ky o o $	0
 ja	宝探し	t a k a r a s a g a sh i	^ t a [ k a r a s a ] g a sh i $	0
 ja	クラブハウス	k u r a b u h a u s u	^ k u [ r a b u h a ] u s u $	0
 ja	魔王	m a o o	^ m a [ o ] o $	0
-ja	プリザーブドフラワー	p u r i z a a b u d o f u r a w a a	^ p u [ r i z a a b u d o f u r a ] w a a $	1
+ja	くだらない	k u d a r a n a i	^ k u [ d a r a n a i $	1
 ja	溶接	y o o s e ts u	^ y o [ o s e ts u $	0
 ja	年下	t o sh i sh i t a	^ t o [ sh i sh i t a $	0
 ja	償っ	ts u g u n a cl	^ ts u [ g u n a ] cl $	0
@@ -678,10 +678,10 @@ ja	大きめ	o o k i m e	^ o [ o k i m e $	0
 ja	こまち	k o m a ch i	^ k o [ m a ch i $	0
 ja	敵同士	k a t a k i d o o sh i	^ k a [ t a k i d o ] o sh i $	0
 ja	等	h i t o sh i	^ h i ] t o sh i $	0
-ja	八	h a ch i	^ h a [ ch i $	1
-ja	こういう	k o o y u u	^ k o [ o y u u $	1
+ja	市区	sh i k u	^ sh i [ k u $	1
+ja	崩	k u z u sh i	^ k u [ z u sh i $	1
 ja	家族	k a z o k u	^ k a ] z o k u $	0
-ja	ブルーハーツ	b u r u u h a a ts u	^ b u [ r u u h a ] a ts u $	1
+ja	ポキ	p o k i	^ p o ] k i $	1
 ja	つご	ts u g o	^ ts u [ g o $	0
 ja	ワォ	w a o	^ w a # o $	1
 ja	珍獣	ch i N j u u	^ ch i [ N j u u $	0
@@ -697,10 +697,10 @@ ja	ざん	z a N	^ z a ] N $	0
 ja	キャサリン	ky a s a r i N	^ ky a ] s a r i N $	0
 ja	はす	h a s u	^ h a [ s u $	0
 ja	革命	k a k u m e e	^ k a [ k u m e e $	0
-ja	ぉぉ	o o	^ o ] o $	1
-ja	公益社	k o o e k i sh a	^ k o [ o e ] k i sh a $	1
+ja	シンデレラガールズ	sh i N d e r e r a g a a r u z u	^ sh i [ N d e ] r e r a g a a r u z u $	1
+ja	粒状	ry u u j o o	^ ry u [ u j o o $	1
 ja	専務	s e N m u	^ s e ] N m u $	0
-ja	お達し	o t a cl sh i	^ o [ t a cl sh i $	1
+ja	上様	u e s a m a	^ u ] e s a m a $	1
 ja	遼	ry o o	^ ry o ] o $	0
 ja	カラチ	k a r a ch i	^ k a ] r a ch i $	0
 ja	僕	b o k u	^ b o ] k u $	0
@@ -709,26 +709,26 @@ ja	彼ら	k a r e r a	^ k a ] r e r a $	1
 ja	ワーイ	w a a i	^ w a [ a # i $	0
 ja	ドンピシャ	d o N p i sh a	^ d o [ N p i sh a $	0
 ja	りう	r i u	^ r i ] u $	0
-ja	履	k u ts u	^ k u [ ts u $	1
+ja	随	z u i	^ z u ] i $	1
 ja	酔いどれ	y o i d o r e	^ y o [ i d o r e $	0
 ja	終演	sh u u e N	^ sh u [ u e N $	0
 ja	根性	k o N j o o	^ k o ] N j o o $	0
 ja	塚	z u k a	^ z u [ k a $	0
 ja	鋼板	k o o h a N	^ k o [ o h a N $	0
-ja	つまんな	ts u m a N n a	^ ts u [ m a ] N n a $	1
-ja	リトルバスターズ	r i t o r u b a s u t a a z u	^ r i [ t o r u b a ] s u t a a z u $	1
+ja	ぁす	a s u	^ a ] s u $	1
+ja	とば	t o b a	^ t o [ b a $	1
 ja	ニベア	n i b e a	^ n i ] b e a $	0
 ja	理想郷	r i s o o ky o o	^ r i [ s o o ky o o $	0
 ja	ふわ	f u w a	^ f u [ w a $	0
 ja	汁	sh i r u	^ sh i ] r u $	0
 ja	染みる	sh i m i r u	^ sh i [ m i r u $	0
-ja	パリピ	p a r i p i	^ p a [ r i ] p i $	1
+ja	正露丸	s e e r o g a N	^ s e [ e r o g a N $	1
 ja	ことし	k o t o sh i	^ k o [ t o sh i $	0
 ja	アコム	a k o m u	^ a ] k o m u $	0
-ja	ライ麦	r a i m u g i	^ r a [ i m u ] g i $	1
+ja	トラックボール	t o r a cl k u b o o r u	^ t o [ r a cl k u b o ] o r u $	1
 ja	セビージャ	s e b i i j a	^ s e [ b i ] i j a $	0
 ja	他社	t a sh a	^ t a ] sh a $	0
-ja	言い出し	i i d a sh i	^ i [ i d a ] sh i $	1
+ja	グレネードランチャー	g u r e n e e d o r a N ch a a	^ g u [ r e n e e d o r a ] N ch a a $	1
 ja	倦怠期	k e N t a i k i	^ k e [ N t a ] i k i $	0
 ja	拓哉	t a k u y a	^ t a ] k u y a $	0
 ja	吹く	f u k u	^ f u ] k u $	0
@@ -742,36 +742,36 @@ ja	抑圧	y o k u a ts u	^ y o [ k u a ts u $	0
 ja	夙川	sh u k u g a w a	^ sh u [ k u g a w a $	0
 ja	オッス	o cl s u	^ o [ cl # s u $	0
 ja	動転	d o o t e N	^ d o [ o t e N $	0
-ja	ひとつ	h i t o ts u	^ h i [ t o ] ts u $	1
+ja	文明開化	b u N m e e k a i k a	^ b u [ N m e e k a ] i k a $	1
 ja	病弱	by o o j a k u	^ by o [ o j a k u $	0
 ja	降り注い	o r i ch u u i	^ o ] r i # ch u ] u i $	0
 ja	英霊	e e r e e	^ e [ e r e e $	0
 ja	ムーラン	m u u r a N	^ m u ] u r a N $	0
 ja	博し	h a k u sh i	^ h a [ k u ] sh i $	0
 ja	定義	t e e g i	^ t e ] e g i $	0
-ja	ボーカロイド	b o o k a r o i d o	^ b o [ o k a r o ] i d o $	1
+ja	書類作成	sh o r u i s a k u s e e	^ sh o [ r u i s a ] k u s e e $	1
 ja	抑揚	y o k u y o o	^ y o [ k u y o o $	0
-ja	持たさ	m o t a s a	^ m o [ t a ] s a $	1
+ja	天王星	t e N o o s e e	^ t e [ N o o s e e $	1
 ja	引い	h i i	^ h i [ i $	0
 ja	各回	k a k u k a i	^ k a [ k u k a i $	0
-ja	ゆえに	y u e n i	^ y u ] e n i $	1
-ja	関東大震災	k a N t o o d a i sh i N s a i	^ k a [ N t o o d a i sh i ] N s a i $	1
+ja	閑古鳥	k a N k o d o r i	^ k a [ N k o ] d o r i $	1
+ja	サンリオピューロランド	s a N r i o py u u r o r a N d o	^ s a [ N r i o py u u r o r a N d o $	1
 ja	尉	j o o	^ j o ] o $	0
 ja	サウル	s a u r u	^ s a ] u r u $	0
 ja	岐阜	g i f u	^ g i [ f u $	0
 ja	どれ	d o r e	^ d o ] r e $	0
 ja	便乗	b i N j o o	^ b i [ N j o o $	0
-ja	ウィル・スミス	w i r u s u m i s u	^ w i ] r u _ s u ] m i s u $	1
+ja	ょく	y o k u	^ y o ] k u $	1
 ja	食らい	k u r a i	^ k u [ r a i $	0
 ja	誤訳	g o y a k u	^ g o [ y a k u $	0
 ja	教授	ky o o j u	^ ky o [ o j u $	0
 ja	ポピュリズム	p o py u r i z u m u	^ p o [ py u r i ] z u m u $	0
 ja	国々	k u n i g u n i	^ k u [ n i ] g u n i $	0
-ja	ひろか	h i r o k a	^ h i ] r o k a $	1
+ja	間もなく	m a m o n a k u	^ m a [ m o ] n a k u $	1
 ja	ハイドン	h a i d o N	^ h a ] i d o N $	0
 ja	無事	b u j i	^ b u [ j i $	0
-ja	保と	h o t o	^ h o [ t o $	1
-ja	平然と	h e e z e N t o	^ h e [ e z e N t o $	1
+ja	南シナ海	m i n a m i sh i n a k a i	^ m i [ n a m i sh i n a ] k a i $	1
+ja	胡散臭	u s a N k u s a	^ u [ s a N k u s a $	1
 ja	渡島	t o t o o	^ t o [ t o o $	0
 ja	消え去っ	k i e s a cl	^ k i [ e s a ] cl $	0
 ja	メラメラ	m e r a m e r a	^ m e ] r a m e r a $	0
@@ -783,7 +783,7 @@ ja	ボンベイ	b o N b e i	^ b o ] N b e i $	0
 ja	小金	k o g a n e	^ k o [ g a n e $	0
 ja	由紀子	y u k i k o	^ y u ] k i k o $	0
 ja	河	k a w a	^ k a [ w a $	0
-ja	うえの	u e n o	^ u ] e n o $	1
+ja	コミコミ	k o m i k o m i	^ k o [ m i k o m i $	1
 ja	汁物	sh i r u m o n o	^ sh i [ r u ] m o n o $	0
 ja	居る	i r u	^ i [ r u $	0
 ja	狭め	s e b a m e	^ s e [ b a m e $	0
@@ -797,11 +797,11 @@ ja	和物	a e m o n o	^ a [ e ] m o n o $	0
 ja	松沢	m a ts u z a w a	^ m a [ ts u z a w a $	0
 ja	発話	h a ts u w a	^ h a [ ts u w a $	0
 ja	キックオフ	k i cl k u o f u	^ k i [ cl k u o ] f u $	0
-ja	グランブルーファンタジー	g u r a N b u r u u f a N t a j i i	^ g u [ r a N b u r u u f a ] N t a j i i $	1
+ja	テザリング	t e z a r i N g u	^ t e # z a ] r i N g u $	1
 ja	生花	s e e k a	^ s e ] e k a $	0
-ja	閑古鳥	k a N k o d o r i	^ k a [ N k o ] d o r i $	1
+ja	遮	s a m o	^ s a ] m o $	1
 ja	コレステロール	k o r e s u t e r o o r u	^ k o [ r e s u t e r o ] o r u $	0
-ja	ぉぉぉぉ	o o o o	^ o ] o o o $	1
+ja	もうそ	m o o s o	^ m o ] o s o $	1
 ja	いつも	i ts u m o	^ i ] ts u m o $	0
 ja	直立	ch o k u r i ts u	^ ch o [ k u r i ts u $	0
 ja	ファンク	f a N k u	^ f a ] N k u $	0
@@ -815,7 +815,7 @@ ja	裏切り	u r a g i r i	^ u [ r a g i r i $	0
 ja	かまえ	k a m a e	^ k a [ m a e $	0
 ja	ぷるるん	p u r u r u N	^ p u [ r u r u ] N $	0
 ja	当り前	a t a r i m a e	^ a [ t a r i m a ] e $	0
-ja	ルキア	r u k i a	^ r u # k i [ a $	1
+ja	ルド	r u d o	^ r u ] d o $	1
 ja	ハルカス	h a r u k a s u	^ h a [ r u ] k a s u $	0
 ja	プディング	p u d i N g u	^ p u ] d i N g u $	0
 ja	巾着	k i N ch a k u	^ k i [ N ch a ] k u $	0
@@ -824,7 +824,7 @@ ja	悪辣	a k u r a ts u	^ a [ k u r a ts u $	0
 ja	日取り	h i d o r i	^ h i [ d o r i $	0
 ja	刻々	k o cl k o k u	^ k o [ cl k o k u $	0
 ja	新橋	sh i N b a sh i	^ sh i ] N b a sh i $	0
-ja	ナショジオ	n a sh o j i o	^ n a # sh o # j i ] o $	1
+ja	見かね	m i k a n e	^ m i [ k a n e $	1
 ja	雲海	u N k a i	^ u [ N k a i $	0
 ja	生糸	k i i t o	^ k i ] i t o $	0
 ja	巣立っ	s u d a cl	^ s u [ d a ] cl $	0
@@ -837,7 +837,7 @@ ja	尾崎	o z a k i	^ o ] z a k i $	0
 ja	諸氏	sh o sh i	^ sh o ] sh i $	0
 ja	くろい	k u r o i	^ k u [ r o ] i $	0
 ja	マツ	m a ts u	^ m a ] ts u $	0
-ja	してや	sh i t e y a	^ sh i [ t e y a $	1
+ja	お立ち台	o t a ch i d a i	^ o [ t a ch i d a i $	1
 ja	昇降	sh o o k o o	^ sh o [ o k o o $	0
 ja	捨てろ	s u t e r o	^ s u [ t e r o $	0
 ja	監視	k a N sh i	^ k a [ N sh i $	0
@@ -845,19 +845,19 @@ ja	座席	z a s e k i	^ z a [ s e k i $	0
 ja	告げ口	ts u g e g u ch i	^ ts u [ g e g u ch i $	0
 ja	扮装	f u N s o o	^ f u [ N s o o $	0
 ja	碧眼	h e k i g a N	^ h e [ k i g a N $	0
-ja	我と	w a r e t o	^ w a ] r e t o $	1
+ja	莉栖	r i i s u m i k a	^ r i [ i s u ] m i k a $	1
 ja	酒場	s a k a b a	^ s a [ k a b a $	0
 ja	花王	k a o o	^ k a [ o o $	0
-ja	ピィ	p i i	^ p i ] i $	1
+ja	そこら	s o k o r a	^ s o [ k o ] r a $	1
 ja	ため	t a m e	^ t a [ m e $	0
 ja	穢	k e g a r e	^ k e [ g a r e $	0
 ja	晴嵐	s e e r a N	^ s e [ e r a N $	0
-ja	気に入り	k i n i i r i	^ k i [ n i i ] r i $	1
+ja	おわび	o w a b i	^ o [ w a b i $	1
 ja	引き出さ	h i k i d a s a	^ h i [ k i d a ] s a $	0
 ja	頻発	h i N p a ts u	^ h i [ N p a ts u $	0
 ja	見習え	m i n a r a e	^ m i [ n a r a e $	0
 ja	へた	h e t a	^ h e [ t a $	0
-ja	ベッドタウン	b e cl d o t a u N	^ b e [ cl d o t a ] u N $	1
+ja	ウォ	w o	^ w o $	1
 ja	ディアス	d i a s u	^ d i ] a s u $	0
 ja	真っ向	m a cl k o o	^ m a [ cl k o ] o $	0
 ja	底上げ	s o k o a g e	^ s o [ k o a g e $	0
@@ -878,7 +878,7 @@ ja	母港	b o k o o	^ b o ] k o o $	0
 ja	雇	y a t o i	^ y a [ t o ] i $	0
 ja	本数	h o N s u u	^ h o [ N s u ] u $	0
 ja	確立	k a k u r i ts u	^ k a [ k u r i ts u $	0
-ja	とともに	t o t o m o n i	^ t o # t o [ m o n i $	1
+ja	変わり果て	k a w a r i h a t e	^ k a [ w a r i h a t e $	1
 ja	ウトウト	u t o u t o	^ u ] t o u t o $	0
 ja	真由美	m a y u m i	^ m a [ y u m i $	0
 ja	伊勢丹	i s e t a N	^ i [ s e t a N $	0
@@ -886,21 +886,21 @@ ja	移っ	u ts u cl	^ u [ ts u ] cl $	0
 ja	ニューイングランド	ny u u i N g u r a N d o	^ ny u [ u i ] N g u r a N d o $	0
 ja	カンザス	k a N z a s u	^ k a ] N z a s u $	0
 ja	えりか	e r i k a	^ e [ r i ] k a $	0
-ja	いつの間にか	i ts u n o m a n i k a	^ i [ ts u n o m a n i k a $	1
+ja	どっか	d o cl k a	^ d o ] cl k a $	1
 ja	ズブ	z u b u	^ z u ] b u $	0
 ja	お早う	o h a y o o	^ o [ h a y o o $	0
-ja	しとっ	sh i t o cl	^ sh i [ t o cl $	1
+ja	プレイガイド	p u r e i g a i d o	^ p u [ r e i g a ] i d o $	1
 ja	註	ch u u	^ ch u [ u $	0
 ja	呵責	k a sh a k u	^ k a [ sh a k u $	0
 ja	そで	s o d e	^ s o [ d e $	0
 ja	少し	s u k o sh i	^ s u [ k o ] sh i $	0
 ja	スギ	s u g i	^ s u [ g i $	0
-ja	騒ぎ出す	s a w a g i d a s u	^ s a [ w a g i d a ] s u $	1
+ja	インセプション	i N s e p u sh o N	^ i ] N s e p u # sh o ] N $	1
 ja	ぶち込み	b u ch i k o m i	^ b u [ ch i k o ] m i $	0
 ja	砂漠	s a b a k u	^ s a [ b a k u $	0
 ja	出合い	d e a i	^ d e [ a i $	0
 ja	多香子	t a k a k o	^ t a ] k a k o $	0
-ja	北大西洋	k i t a t a i s e e y o o	^ k i [ t a t a i s e ] e y o o $	1
+ja	おこっ	o k o cl	^ o [ k o ] cl $	1
 ja	電球	d e N ky u u	^ d e [ N ky u u $	0
 ja	ぶっ	b u cl	^ b u [ cl $	0
 ja	獲得	k a k u t o k u	^ k a [ k u t o k u $	0
@@ -919,19 +919,19 @@ ja	顕示	k e N j i	^ k e ] N j i $	0
 ja	ぷいぷい	p u i p u i	^ p u ] i # p u ] i $	1
 ja	イクラ	i k u r a	^ i [ k u r a $	0
 ja	広角	k o o k a k u	^ k o [ o k a k u $	0
-ja	宝塚歌劇団	t a k a r a z u k a k a g e k i d a N	^ t a [ k a r a z u k a k a g e k i ] d a N $	1
+ja	あざと	a z a t o	^ a [ z a t o $	1
 ja	ボウズ	b o o z u	^ b o ] o z u $	0
-ja	キュウレンジャー	ky u u r e N j a a	^ ky u ] u # r e ] N j a a $	1
+ja	大人げ	o t o n a g e	^ o [ t o n a g e $	1
 ja	体系	t a i k e e	^ t a [ i k e e $	0
 ja	ぐせ	g u s e	^ g u [ s e $	0
 ja	家紋	k a m o N	^ k a [ m o N $	0
 ja	チャイ	ch a i	^ ch a ] i $	0
 ja	信夫	sh i n o b u	^ sh i [ n o b u $	0
 ja	気圧	k i a ts u	^ k i [ a ts u $	0
-ja	雪月花	s e ts u g e cl k a	^ s e [ ts u g e ] cl k a $	1
+ja	お呼ばれ	o y o b a r e	^ o [ y o ] b a r e $	1
 ja	バンビ	b a N b i	^ b a ] N b i $	0
 ja	む	m u	^ m u $	0
-ja	使い切り	ts u k a i k i r i	^ ts u [ k a i k i ] r i $	1
+ja	カラオケボックス	k a r a o k e b o cl k u s u	^ k a [ r a o k e b o ] cl k u s u $	1
 ja	おおらか	o o r a k a	^ o [ o ] r a k a $	0
 ja	たまげ	t a m a g e	^ t a [ m a g e $	0
 ja	デモクラシー	d e m o k u r a sh i i	^ d e [ m o k u r a ] sh i i $	0
@@ -941,7 +941,7 @@ ja	リット	r i cl t o	^ r i ] cl t o $	0
 ja	刺	t o g e	^ t o [ g e $	0
 ja	ビーバー	b i i b a a	^ b i ] i b a a $	0
 ja	ウェンディ	w e N d i	^ w e ] N d i $	0
-ja	ゃり	y a r i	^ y a ] r i $	1
+ja	お隣	o t o n a r i	^ o [ t o n a r i $	1
 ja	花冠	k a k a N	^ k a [ k a N $	0
 ja	パス	p a s u	^ p a ] s u $	0
 ja	ハス	h a s u	^ h a [ s u $	0
@@ -954,7 +954,7 @@ ja	生身	n a m a m i	^ n a [ m a ] m i $	0
 ja	問わ	t o w a	^ t o ] w a $	0
 ja	アクティブ	a k u t i b u	^ a ] k u t i b u $	0
 ja	グラバー	g u r a b a a	^ g u ] r a b a a $	0
-ja	スキマスイッチ	s u k i m a s u i cl ch i	^ s u [ k i m a s u i ] cl ch i $	1
+ja	うたっ	u t a cl	^ u [ t a cl $	1
 ja	技量	g i ry o o	^ g i ] ry o o $	0
 ja	鉱業	k o o gy o o	^ k o ] o gy o o $	0
 ja	オムツ	o m u ts u	^ o [ m u ] ts u $	0
@@ -962,9 +962,9 @@ ja	垣根	k a k i n e	^ k a [ k i ] n e $	0
 ja	関西本線	k a N s a i h o N s e N	^ k a [ N s a i h o ] N s e N $	1
 ja	苛立ち	i r a d a ch i	^ i [ r a d a ch i $	0
 ja	関西	k a N s a i	^ k a ] N s a i $	0
-ja	藹	sh i g e r u	^ sh i [ g e r u $	1
+ja	なおも	n a o m o	^ n a ] o m o $	1
 ja	広島東洋カープ	h i r o sh i m a t o o y o o k a a p u	^ h i [ r o sh i m a t o o y o o k a ] a p u $	0
-ja	スガシカオ	s u g a sh i k a o	^ s u [ g a ] sh i # k a ] o $	1
+ja	ローマ法王	r o o m a h o o o o	^ r o [ o m a h o o o ] o $	1
 ja	巡	m e g u	^ m e [ g u $	0
 ja	搾り取っ	sh i b o r i t o cl	^ sh i [ b o r i t o ] cl $	0
 ja	振る舞う	f u r u m a u	^ f u [ r u m a ] u $	0
@@ -976,7 +976,7 @@ ja	買わ	k a w a	^ k a [ w a $	0
 ja	ましょ	m a sh o	^ m a [ sh o $	0
 ja	けいれん	k e i r e N	^ k e [ i r e N $	0
 ja	田尻	t a j i r i	^ t a [ j i r i $	0
-ja	明治維新	m e e j i i sh i N	^ m e [ e j i i ] sh i N $	1
+ja	抱か	k a k a e k a	^ k a ] k a e k a $	1
 ja	ギルティギア	g i r u t i g i a	^ g i ] r u t i # g i ] a $	0
 ja	凡そ	o y o s o	^ o [ y o s o $	0
 ja	マラカス	m a r a k a s u	^ m a [ r a k a s u $	0
@@ -985,8 +985,8 @@ ja	単線	t a N s e N	^ t a [ N s e N $	0
 ja	見識	k e N sh i k i	^ k e [ N sh i k i $	0
 ja	吐か	h a k a	^ h a ] k a $	0
 ja	修道院	sh u u d o o i N	^ sh u [ u d o ] o i N $	0
-ja	いしょ	i sh o	^ i ] sh o $	1
-ja	サンリオピューロランド	s a N r i o py u u r o r a N d o	^ s a [ N r i o py u u r o r a N d o $	1
+ja	東名高速道路	t o o m e e k o o s o k u d o o r o	^ t o [ o m e e k o o s o k u d o ] o r o $	1
+ja	ぺい	p e i	^ p e ] i $	1
 ja	一触即発	i cl sh o k u s o k u h a ts u	^ i [ cl sh o k u s o k u h a ts u $	0
 ja	雫	sh i z u k u	^ sh i [ z u k u $	0
 ja	開き	h i r a k i	^ h i [ r a k i $	0
@@ -999,9 +999,9 @@ ja	駿台	s u N d a i	^ s u ] N d a i $	0
 ja	買出し	k a i d a sh i	^ k a [ i d a sh i $	0
 ja	細野	h o s o n o	^ h o [ s o n o $	0
 ja	たちばな	t a ch i b a n a	^ t a [ ch i ] b a n a $	0
-ja	またの名	m a t a n o n a	^ m a [ t a ] n o n a $	1
+ja	ページビュー	p e e j i by u u	^ p e [ e j i # by u ] u $	1
 ja	飛ん	t o N	^ t o [ N $	0
-ja	ズ	z u	^ z u $	1
+ja	然るべき	sh i k a r u b e k i	^ sh i [ k a r u b e ] k i $	1
 ja	大人び	o t o n a b i	^ o [ t o n a b i $	0
 ja	取り分	t o r i b u N	^ t o [ r i ] b u N $	0
 ja	夏至	g e sh i	^ g e [ sh i $	0
@@ -1020,18 +1020,18 @@ ja	バルバドス	b a r u b a d o s u	^ b a [ r u b a ] d o s u $	0
 ja	ルーク	r u u k u	^ r u ] u k u $	0
 ja	フラペチーノ	f u r a p e ch i i n o	^ f u [ r a p e ch i ] i n o $	0
 ja	枕	m a k u r a	^ m a ] k u r a $	0
-ja	キティちゃん	k i t i ch a N	^ k i ] t i ch a N $	1
+ja	府県	f u k e N	^ f u ] k e N $	1
 ja	さとり	s a t o r i	^ s a [ t o r i $	0
 ja	脱却	d a cl ky a k u	^ d a [ cl ky a k u $	0
-ja	ふむふむ	f u m u f u m u	^ f u ] m u f u m u $	1
-ja	ゴエモン	g o e m o N	^ g o ] e # m o ] N $	1
+ja	法案	h o o a N	^ h o [ o a N $	1
+ja	のに	n o n i	^ n o ] n i $	1
 ja	榎	e n o k i	^ e [ n o k i $	0
 ja	源平	g e N p e e	^ g e [ N p e e $	0
 ja	裏金	u r a g a n e	^ u [ r a g a n e $	0
 ja	如何なる	i k a n a r u	^ i [ k a ] n a r u $	0
 ja	によって	n i y o cl t e	^ n i [ y o cl t e $	1
 ja	お母さん	o k a a s a N	^ o [ k a ] a s a N $	0
-ja	ゅご	y u g o	^ y u # g o $	1
+ja	人間らしく	n i N g e N r a sh i k u	^ n i [ N g e N r a ] sh i k u $	1
 ja	村落	s o N r a k u	^ s o ] N r a k u $	0
 ja	整復	s e e f u k u	^ s e [ e f u k u $	0
 ja	公社	k o o sh a	^ k o ] o sh a $	0
@@ -1039,7 +1039,7 @@ ja	ルイズ	r u i z u	^ r u ] i z u $	0
 ja	マグナム	m a g u n a m u	^ m a ] g u n a m u $	0
 ja	結び付け	m u s u b i ts u k e	^ m u [ s u b i ts u k e $	0
 ja	情けない	n a s a k e n a i	^ n a [ s a k e n a ] i $	0
-ja	ゴッドイーター	g o cl d o i i t a a	^ g o [ cl d o i ] i t a a $	1
+ja	なので	n a n o d e	^ n a [ n o d e $	1
 ja	からく	k a r a k u	^ k a [ r a ] k u $	0
 ja	見直す	m i n a o s u	^ m i [ n a o s u $	0
 ja	レーク	r e e k u	^ r e ] e k u $	0
@@ -1049,14 +1049,14 @@ ja	頭巾	z u k i N	^ z u [ k i ] N $	0
 ja	もの凄い	m o n o s u g o i	^ m o [ n o s u g o ] i $	0
 ja	破廉恥	h a r e N ch i	^ h a [ r e ] N ch i $	0
 ja	オンチ	o N ch i	^ o ] N ch i $	0
-ja	しとら	sh i t o r a	^ sh i [ t o r a $	1
+ja	ーッ	cl	^ cl $	1
 ja	山伏	y a m a b u sh i	^ y a [ m a ] b u sh i $	0
 ja	言の葉	k o t o n o h a	^ k o [ t o n o ] h a $	0
-ja	キャットフード	ky a cl t o f u u d o	^ ky a [ cl t o f u ] u d o $	1
+ja	ぶっこ	b u cl k o	^ b u ] cl k o $	1
 ja	つつ	ts u ts u	^ ts u ] ts u $	0
 ja	赤らめ	a k a r a m e	^ a [ k a r a m e $	0
-ja	物足りなく	m o n o t a r i n a k u	^ m o [ n o t a r i n a k u $	1
-ja	咲か	s a k i k a	^ s a ] k i k a $	1
+ja	千葉大	ch i b a d a i	^ ch i [ b a d a i $	1
+ja	その他	s o n o t a	^ s o [ n o ] t a $	1
 ja	心頭	sh i N t o o	^ sh i [ N t o o $	0
 ja	浅葱	a s a ts u k i	^ a [ s a ] ts u k i $	0
 ja	火垂る	h o t a r u	^ h o ] t a r u $	0
@@ -1067,10 +1067,10 @@ ja	帰り	k a e r i	^ k a [ e r i $	0
 ja	デービス	d e e b i s u	^ d e ] e b i s u $	0
 ja	芸名	g e e m e e	^ g e [ e m e e $	0
 ja	ロビンソン	r o b i N s o N	^ r o [ b i ] N s o N $	0
-ja	なんとなく	n a N t o n a k u	^ n a ] N t o # n a ] k u $	1
-ja	紡が	ts u m u g a	^ ts u [ m u ] g a $	1
+ja	見つから	m i ts u k a r a	^ m i [ ts u k a r a $	1
+ja	取り続け	t o r i ts u z u k e	^ t o [ r i ts u z u k e $	1
 ja	トロッコ	t o r o cl k o	^ t o ] r o cl k o $	0
-ja	激	g e k i	^ g e [ k i $	1
+ja	ヱ	e	^ e $	1
 ja	蕾	ts u b o m i	^ ts u [ b o m i $	0
 ja	ふう	f u u	^ f u ] u $	0
 ja	きろ	k i r o	^ k i ] r o $	0
@@ -1084,26 +1084,26 @@ ja	注ぐ	s o s o g u	^ s o [ s o g u $	0
 ja	エキサイト	e k i s a i t o	^ e [ k i s a ] i t o $	0
 ja	ペッパー	p e cl p a a	^ p e ] cl p a a $	0
 ja	続々	z o k u z o k u	^ z o [ k u z o k u $	0
-ja	祓魔	h a r a i m a	^ h a [ r a i ] m a $	1
+ja	神様	k a m i s a m a	^ k a ] m i s a m a $	1
 ja	割け	s a k e	^ s a [ k e $	0
 ja	崖っぷち	g a k e cl p u ch i	^ g a [ k e cl p u ch i $	0
 ja	匂わ	n i o w a	^ n i [ o ] w a $	0
 ja	ぱっちり	p a cl ch i r i	^ p a [ cl ch i ] r i $	0
-ja	グリード	g u r i i d o	^ g u [ r i ] i d o $	1
+ja	もうこ	m o o k o	^ m o ] o # k o $	1
 ja	マイ	m a i	^ m a ] i $	0
 ja	見掛け	m i k a k e	^ m i [ k a k e $	0
 ja	波打ち際	n a m i u ch i g i w a	^ n a [ m i u ch i g i w a $	0
 ja	プリッツ	p u r i cl ts u	^ p u ] r i cl ts u $	0
 ja	西内	n i sh i u ch i	^ n i [ sh i ] u ch i $	0
-ja	遊矢	y u u y a	^ y u ] u y a $	1
-ja	どんちゃん騒ぎ	d o N ch a N s a w a g i	^ d o [ N ch a N s a ] w a g i $	1
+ja	ならば	n a r a b a	^ n a ] r a b a $	1
+ja	うなる	u n a r u	^ u [ n a ] r u $	1
 ja	納付	n o o f u	^ n o [ o f u $	0
 ja	セーフ	s e e f u	^ s e ] e f u $	0
-ja	ツア	ts u a	^ ts u ] a $	1
+ja	いえいえ	i e i e	^ i ] e # i ] e $	1
 ja	おかず	o k a z u	^ o [ k a z u $	0
 ja	おもに	o m o n i	^ o ] m o n i $	0
 ja	最北端	s a i h o k u t a N	^ s a [ i h o ] k u t a N $	0
-ja	ファ	f a	^ f a $	1
+ja	キュウレンジャー	ky u u r e N j a a	^ ky u ] u # r e ] N j a a $	1
 ja	新月	sh i N g e ts u	^ sh i ] N g e ts u $	0
 ja	パント	p a N t o	^ p a ] N t o $	0
 ja	夏野	n a ts u n o	^ n a [ ts u n o $	0
@@ -1131,8 +1131,8 @@ ja	ホウ	h o u	^ h o ] u $	0
 ja	神経質	sh i N k e e sh i ts u	^ sh i [ N k e ] e sh i ts u $	0
 ja	アイドル	a i d o r u	^ a ] i d o r u $	0
 ja	スーパーコンピューター	s u u p a a k o N py u u t a a	^ s u [ u p a a k o N py u ] u t a a $	0
-ja	何一つ	n a n i h i t o ts u	^ n a ] n i h i t o ts u $	1
-ja	ついて行き	ts u i t e i k i	^ ts u ] i t e i k i $	1
+ja	そういった	s o o i cl t a	^ s o [ o i cl t a $	1
+ja	拾わ	h i r o w a	^ h i [ r o w a $	1
 ja	三省堂	s a N s e e d o o	^ s a [ N s e e d o o $	0
 ja	聡	s a t o sh i	^ s a ] t o sh i $	0
 ja	飯田橋	i i d a b a sh i	^ i [ i d a ] b a sh i $	0
@@ -1140,7 +1140,7 @@ ja	犠牲	g i s e e	^ g i [ s e e $	0
 ja	ケアンズ	k e a N z u	^ k e ] a N z u $	0
 ja	もやし	m o y a sh i	^ m o [ y a sh i $	0
 ja	聖徳太子	sh o o t o k u t a i sh i	^ sh o [ o t o k u t a i sh i $	0
-ja	クロネコヤマト	k u r o n e k o y a m a t o	^ k u [ r o ] n e k o # y a ] m a t o $	1
+ja	ジェルネイル	j e r u n e i r u	^ j e [ r u n e ] i r u $	1
 ja	イノシシ	i n o sh i sh i	^ i [ n o sh i ] sh i $	0
 ja	それなのに	s o r e n a n o n i	^ s o [ r e n a ] n o n i $	1
 ja	にぎやか	n i g i y a k a	^ n i [ g i ] y a k a $	0
@@ -1156,30 +1156,30 @@ ja	ハング	h a N g u	^ h a ] N g u $	0
 ja	帰国	k i k o k u	^ k i [ k o k u $	0
 ja	ヒスイ	h i s u i	^ h i [ s u i $	0
 ja	終わっ	o w a cl	^ o [ w a cl $	0
-ja	コミコン	k o m i k o N	^ k o [ m i ] k o N $	1
+ja	スタンディングオベーション	s u t a N d i N g u o b e e sh o N	^ s u [ t a N d i N g u o b e ] e sh o N $	1
 ja	並ぶ	n a r a b u	^ n a [ r a b u $	0
 ja	マール	m a a r u	^ m a ] a r u $	0
 ja	ぼーっと	b o o cl t o	^ b o [ o cl t o $	0
-ja	あぶり	a b u r i	^ a [ b u ] r i $	1
+ja	あつき	a ts u k i	^ a [ ts u ] k i $	1
 ja	冷える	h i e r u	^ h i [ e ] r u $	0
-ja	間もなく	m a m o n a k u	^ m a [ m o ] n a k u $	1
+ja	プ	p u	^ p u $	1
 ja	カタン	k a t a N	^ k a ] t a N $	0
-ja	憐	a w a r e	^ a ] w a r e $	1
+ja	波乱万丈	h a r a N b a N j o o	^ h a ] r a N b a N j o o $	1
 ja	問屋	t o N y a	^ t o [ N y a $	0
 ja	形態	k e e t a i	^ k e [ e t a i $	0
 ja	いし	i sh i	^ i ] sh i $	0
-ja	取りつかれ	t o r i ts u k a r e	^ t o [ r i ts u k a r e $	1
+ja	お達し	o t a cl sh i	^ o [ t a cl sh i $	1
 ja	痔	j i	^ j i $	0
 ja	もり	m o r i	^ m o [ r i $	0
-ja	お宝	o t a k a r a	^ o [ t a k a r a $	1
-ja	平等院	by o o d o o i N	^ by o [ o d o ] o i N $	1
+ja	スターライトステージ	s u t a a r a i t o s u t e e j i	^ s u [ t a a r a i t o s u t e ] e j i $	1
+ja	またし	m a t a sh i	^ m a [ t a sh i $	1
 ja	民主党	m i N sh u t o o	^ m i [ N sh u t o o $	0
 ja	同士	d o o sh i	^ d o ] o sh i $	0
 ja	馬鹿騒ぎ	b a k a s a w a g i	^ b a [ k a s a ] w a g i $	0
-ja	うさん	u s a N	^ u [ s a N $	1
+ja	張ら	h a r a	^ h a [ r a $	1
 ja	浴びせる	a b i s e r u	^ a [ b i s e r u $	0
 ja	リッツ	r i cl ts u	^ r i ] cl ts u $	0
-ja	ってな	cl t e n a	^ cl [ t e n a $	1
+ja	いいかげん	i i k a g e N	^ i [ i k a g e N $	1
 ja	あい	a i	^ a ] i $	0
 ja	ゆい	y u i	^ y u [ i $	0
 ja	物品	b u cl p i N	^ b u [ cl p i N $	0
@@ -1196,14 +1196,14 @@ ja	足	a sh i	^ a [ sh i $	0
 ja	各種	k a k u sh u	^ k a ] k u sh u $	0
 ja	地中	ch i ch u u	^ ch i [ ch u u $	0
 ja	目立つ	m e d a ts u	^ m e [ d a ] ts u $	0
-ja	ほた	h o t a	^ h o [ t a $	1
+ja	なんにも	n a N n i m o	^ n a [ N n i m o $	1
 ja	警視総監	k e e sh i s o o k a N	^ k e [ e sh i s o ] o k a N $	0
 ja	義援金	g i e N k i N	^ g i [ e N k i N $	0
 ja	ツギ	ts u g i	^ ts u ] g i $	0
 ja	忌まわしい	i m a w a sh i i	^ i [ m a w a sh i ] i $	0
 ja	輪郭	r i N k a k u	^ r i [ N k a k u $	0
-ja	茶目っ気	ch a m e cl k e	^ ch a [ m e cl k e $	1
-ja	契	ch i g i r i	^ ch i [ g i r i $	1
+ja	ブルーハーツ	b u r u u h a a ts u	^ b u [ r u u h a ] a ts u $	1
+ja	ガッツポーズ	g a cl ts u p o o z u	^ g a [ cl ts u p o ] o z u $	1
 ja	奪回	d a cl k a i	^ d a [ cl k a i $	0
 ja	法務省	h o o m u sh o o	^ h o [ o m u ] sh o o $	0
 ja	カネ	k a n e	^ k a [ n e $	0
@@ -1211,18 +1211,18 @@ ja	回文	k a i b u N	^ k a [ i b u N $	0
 ja	腫瘍	sh u y o o	^ sh u [ y o o $	0
 ja	緑地公園	ry o k u ch i k o o e N	^ ry o [ k u ch i k o ] o e N $	1
 ja	こびりつい	k o b i r i ts u i	^ k o [ b i r i ts u ] i $	0
-ja	独立記念日	d o k u r i ts u k i n e N b i	^ d o [ k u r i ts u k i n e ] N b i $	1
-ja	貼	h a	^ h a $	1
+ja	ついては	ts u i t e w a	^ ts u ] i t e w a $	1
+ja	ドンキーコング	d o N k i i k o N g u	^ d o ] N k i i # k o ] N g u $	1
 ja	庫	k u r a	^ k u [ r a $	0
 ja	ヒカリ	h i k a r i	^ h i [ k a r i $	0
 ja	金	k i N	^ k i ] N $	0
 ja	神家	j i N k a	^ j i ] N k a $	0
 ja	作り出せ	ts u k u r i d a s e	^ ts u [ k u r i d a s e $	0
-ja	ホットペッパー	h o cl t o p e cl p a a	^ h o [ cl t o p e ] cl p a a $	1
+ja	しょうが	sh o o g a	^ sh o [ o g a $	1
 ja	潜り込み	m o g u r i k o m i	^ m o [ g u r i k o ] m i $	0
 ja	トリビア	t o r i b i a	^ t o [ r i ] b i a $	0
 ja	機転	k i t e N	^ k i [ t e N $	0
-ja	胡散臭	u s a N k u s a	^ u [ s a N k u s a $	1
+ja	五月	g o g a ts u	^ g o ] g a ts u $	1
 ja	ヒーリング	h i i r i N g u	^ h i [ i r i N g u $	0
 ja	村井	m u r a i	^ m u [ r a i $	0
 ja	屯	t a m u r o	^ t a [ m u r o $	0
@@ -1237,14 +1237,14 @@ ja	タミル	t a m i r u	^ t a ] m i r u $	0
 ja	信幸	n o b u y u k i	^ n o [ b u ] y u k i $	0
 ja	ボルボ	b o r u b o	^ b o ] r u b o $	0
 ja	サーモ	s a a m o	^ s a ] a m o $	0
-ja	天王星	t e N o o s e e	^ t e [ N o o s e e $	1
+ja	サイドバック	s a i d o b a cl k u	^ s a [ i d o b a ] cl k u $	1
 ja	薬学部	y a k u g a k u b u	^ y a [ k u g a ] k u b u $	0
 ja	シャンゼリゼ	sh a N z e r i z e	^ sh a [ N z e ] r i z e $	0
-ja	ほじ	h o j i	^ h o [ j i $	1
+ja	おもわず	o m o w a z u	^ o [ m o ] w a z u $	1
 ja	コネクト	k o n e k u t o	^ k o ] n e k u t o $	0
 ja	自己流	j i k o ry u u	^ j i [ k o ry u u $	0
 ja	音読	o N d o k u	^ o [ N d o k u $	0
-ja	ット	cl t o	^ cl [ t o $	1
+ja	いきすぎ	i k i s u g i	^ i [ k i s u g i $	1
 ja	難色	n a N sh o k u	^ n a [ N sh o k u $	0
 ja	ファム	f a m u	^ f a ] m u $	0
 ja	パスワード	p a s u w a a d o	^ p a [ s u w a ] a d o $	0
@@ -1267,7 +1267,7 @@ ja	米倉	y o n e k u r a	^ y o [ n e ] k u r a $	0
 ja	茸	t a k e	^ t a [ k e $	0
 ja	全農	z e N n o o	^ z e [ N n o o $	0
 ja	金谷	k a n a y a	^ k a [ n a y a $	0
-ja	優しき	y a s a sh i k i	^ y a [ s a sh i k i $	1
+ja	ともう	t o m o u	^ t o ] m o u $	1
 ja	付けろ	ts u k e r o	^ ts u [ k e ] r o $	0
 ja	大病	t a i by o o	^ t a ] i by o o $	0
 ja	サッパリ	s a cl p a r i	^ s a [ cl p a ] r i $	0
@@ -1277,7 +1277,7 @@ ja	ラララ	r a r a r a	^ r a [ r a r a $	0
 ja	笛吹	u s u i	^ u ] s u i $	0
 ja	追い込ま	o i k o m a	^ o [ i k o ] m a $	0
 ja	日産自動車	n i cl s a N j i d o o sh a	^ n i [ cl s a N j i d o ] o sh a $	0
-ja	上様	u e s a m a	^ u ] e s a m a $	1
+ja	共同通信社	ky o o d o o ts u u sh i N sh a	^ ky o [ o d o o ts u u sh i ] N sh a $	1
 ja	揃っ	s o r o cl	^ s o [ r o ] cl $	0
 ja	さらし	s a r a sh i	^ s a [ r a sh i $	0
 ja	上衣	u w a g i	^ u [ w a g i $	0
@@ -1293,9 +1293,9 @@ ja	人心	j i N sh i N	^ j i [ N sh i N $	0
 ja	戦火	s e N k a	^ s e ] N k a $	0
 ja	次ぐ	ts u g u	^ ts u [ g u $	0
 ja	素養	s o y o o	^ s o [ y o o $	0
-ja	ふらっと	f u r a cl t o	^ f u [ r a ] cl t o $	1
+ja	波瀾万丈	h a r a N b a N j o o	^ h a ] r a N b a N j o o $	1
 ja	ターゲット	t a a g e cl t o	^ t a ] a g e cl t o $	0
-ja	デク	d e k u	^ d e ] k u $	1
+ja	紀伊國屋書店	k i n o k u n i y a sh o t e N	^ k i [ n o k u n i y a sh o ] t e N $	1
 ja	ツアーズ	ts u a a z u	^ ts u ] a a z u $	0
 ja	おもろい	o m o r o i	^ o [ m o r o ] i $	0
 ja	デビルマン	d e b i r u m a N	^ d e [ b i r u ] m a N $	0
@@ -1303,7 +1303,7 @@ ja	邦人	h o o j i N	^ h o [ o j i N $	0
 ja	温泉	o N s e N	^ o [ N s e N $	0
 ja	パシリ	p a sh i r i	^ p a ] sh i r i $	0
 ja	ゼリー	z e r i i	^ z e ] r i i $	0
-ja	君たち	k i m i t a ch i	^ k i [ m i ] t a ch i $	1
+ja	どんちゃん騒ぎ	d o N ch a N s a w a g i	^ d o [ N ch a N s a ] w a g i $	1
 ja	嘲笑う	a z a w a r a u	^ a [ z a w a r a ] u $	0
 ja	バイタル	b a i t a r u	^ b a ] i t a r u $	0
 ja	悪女	a k u j o	^ a ] k u j o $	0
@@ -1311,10 +1311,10 @@ ja	捨て去る	s u t e s a r u	^ s u [ t e s a ] r u $	0
 ja	麻希	m a k i	^ m a ] k i $	0
 ja	リメイク	r i m e i k u	^ r i [ m e ] i k u $	0
 ja	寝込み	n e k o m i	^ n e [ k o m i $	0
-ja	セフ	s e f u	^ s e ] f u $	1
+ja	きせ	k i s e	^ k i [ s e $	1
 ja	アオイ	a o i	^ a [ o i $	0
 ja	ウミガメ	u m i g a m e	^ u [ m i g a m e $	0
-ja	ハリーポッター	h a r i i p o cl t a a	^ h a ] r i i p o cl t a a $	1
+ja	入れ忘れ	i r e w a s u r e	^ i [ r e w a s u r e $	1
 ja	ドーン	d o o N	^ d o [ o N $	0
 ja	うく	u k u	^ u ] k u $	0
 ja	軽度	k e e d o	^ k e ] e d o $	0
@@ -1326,10 +1326,10 @@ ja	由来	y u r a i	^ y u [ r a i $	0
 ja	スペル	s u p e r u	^ s u [ p e ] r u $	0
 ja	ゼネコン	z e n e k o N	^ z e [ n e k o N $	0
 ja	文脈	b u N my a k u	^ b u [ N my a k u $	0
-ja	たね	t a n e	^ t a ] n e $	1
-ja	ころさ	k o r o s a	^ k o [ r o s a $	1
-ja	ギラ	g i r a	^ g i [ r a $	1
-ja	お山	o y a m a	^ o [ y a m a $	1
+ja	してき	sh i t e k i	^ sh i [ t e k i $	1
+ja	南無妙法蓮華経	n a m u my o o h o o r e N g e ky o o	^ n a [ m u my o o h o o r e N g e ky o o $	1
+ja	契	ch i g i r i	^ ch i [ g i r i $	1
+ja	お座	o z a	^ o [ z a $	1
 ja	開けっ放し	a k e cl p a n a sh i	^ a [ k e cl p a n a sh i $	1
 ja	機会	k i k a i	^ k i ] k a i $	0
 ja	レイモンド	r e i m o N d o	^ r e ] i m o N d o $	0
@@ -1339,14 +1339,14 @@ ja	よしっ	y o sh i cl	^ y o ] sh i cl $	1
 ja	ズー	z u u	^ z u ] u $	0
 ja	アパラチア	a p a r a ch i a	^ a [ p a r a ] ch i a $	0
 ja	度合い	d o a i	^ d o [ a i $	0
-ja	蟲師	m u sh i sh i	^ m u [ sh i ] sh i $	1
+ja	そし	s o sh i	^ s o ] sh i $	1
 ja	巨峰	ky o h o o	^ ky o [ h o o $	0
 ja	背番号	s e b a N g o o	^ s e [ b a ] N g o o $	0
 ja	室戸	m u r o t o	^ m u [ r o t o $	0
 ja	スージー	s u u j i i	^ s u ] u j i i $	0
 ja	バスラ	b a s u r a	^ b a [ s u r a $	0
 ja	裏打ち	u r a u ch i	^ u [ r a u ch i $	0
-ja	着よ	k i y o	^ k i ] y o $	1
+ja	テカ	t e k a	^ t e # k a $	1
 ja	俊敏	sh u N b i N	^ sh u [ N b i N $	0
 ja	コンピレーション	k o N p i r e e sh o N	^ k o [ N p i r e ] e sh o N $	0
 ja	マングース	m a N g u u s u	^ m a [ N g u ] u s u $	0
@@ -1356,10 +1356,10 @@ ja	玲子	r e e k o	^ r e ] e k o $	0
 ja	臆面	o k u m e N	^ o [ k u m e N $	0
 ja	体力	t a i ry o k u	^ t a ] i ry o k u $	0
 ja	説明	s e ts u m e e	^ s e [ ts u m e e $	0
-ja	こざ	k o z a	^ k o ] z a $	1
+ja	出過ぎ	d e s u g i	^ d e [ s u g i $	1
 ja	入れ	i r e	^ i [ r e $	0
 ja	リコー	r i k o o	^ r i [ k o o $	0
-ja	無理心中	m u r i sh i N j u u	^ m u [ r i sh i ] N j u u $	1
+ja	それ程	s o r e h o d o	^ s o [ r e h o d o $	1
 ja	誘発	y u u h a ts u	^ y u [ u h a ts u $	0
 ja	染まる	s o m a r u	^ s o [ m a r u $	0
 ja	多用	t a y o o	^ t a [ y o o $	0
@@ -1369,22 +1369,22 @@ ja	思い出せる	o m o i d a s e r u	^ o [ m o i d a s e ] r u $	0
 ja	為政者	i s e e sh a	^ i [ s e ] e sh a $	0
 ja	えて	e t e	^ e ] t e $	1
 ja	ピクシー	p i k u sh i i	^ p i ] k u sh i i $	0
-ja	という	t o i u	^ t o [ i u $	1
+ja	泣か	n a k a	^ n a [ k a $	1
 ja	ストレッチ	s u t o r e cl ch i	^ s u [ t o r e ] cl ch i $	0
 ja	連名	r e N m e e	^ r e [ N m e e $	0
 ja	アヌス	a n u s u	^ a ] n u s u $	0
 ja	固まる	k a t a m a r u	^ k a [ t a m a r u $	0
 ja	ぽかっ	p o k a cl	^ p o [ k a ] cl $	0
-ja	男らしく	o t o k o r a sh i k u	^ o [ t o k o r a sh i ] k u $	1
-ja	じつに	j i ts u n i	^ j i [ ts u ] n i $	1
+ja	困	k o m a	^ k o [ m a $	1
+ja	ぇと	e t o	^ e ] t o $	1
 ja	多	o o	^ o ] o $	0
 ja	攘夷	j o o i	^ j o ] o i $	0
 ja	集まら	a ts u m a r a	^ a [ ts u m a ] r a $	0
 ja	気休め	k i y a s u m e	^ k i [ y a s u m e $	0
 ja	差押	s a sh i o s a e	^ s a [ sh i o s a e $	0
-ja	ツムツム	ts u m u ts u m u	^ ts u ] m u ts u m u $	1
+ja	下ら	k u d a r a	^ k u [ d a r a $	1
 ja	担い	n i n a i	^ n i [ n a ] i $	0
-ja	見てくれ	m i t e k u r e	^ m i [ t e k u r e $	1
+ja	プリザーブドフラワー	p u r i z a a b u d o f u r a w a a	^ p u [ r i z a a b u d o f u r a ] w a a $	1
 ja	各	k a k u	^ k a [ k u $	0
 ja	出店	sh u cl t e N	^ sh u [ cl t e N $	0
 ja	ルミネ	r u m i n e	^ r u ] m i n e $	0
@@ -1402,8 +1402,8 @@ ja	鳴らす	n a r a s u	^ n a [ r a s u $	0
 ja	妥協	d a ky o o	^ d a [ ky o o $	0
 ja	吸お	s u o	^ s u [ o $	0
 ja	対峙	t a i j i	^ t a ] i j i $	0
-ja	ウィキリークス	w i k i r i i k u s u	^ w i ] k i # r i ] i k u s u $	1
-ja	行き渡る	i k i w a t a r u	^ i [ k i w a t a ] r u $	1
+ja	怒ん	o k o N	^ o [ k o ] N $	1
+ja	クリーンアップ	k u r i i N a cl p u	^ k u [ r i i N a ] cl p u $	1
 ja	知る	sh i r u	^ sh i [ r u $	0
 ja	先払い	s a k i b a r a i	^ s a [ k i b a ] r a i $	0
 ja	ダンケルク	d a N k e r u k u	^ d a [ N k e ] r u k u $	0
@@ -1413,13 +1413,13 @@ ja	短期大学	t a N k i d a i g a k u	^ t a [ N k i d a ] i g a k u $	0
 ja	ワーホリ	w a a h o r i	^ w a [ a h o r i $	0
 ja	ヨークシャー	y o o k u sh a a	^ y o [ o k u ] sh a a $	0
 ja	如実	ny o j i ts u	^ ny o [ j i ts u $	0
-ja	入れ忘れ	i r e w a s u r e	^ i [ r e w a s u r e $	1
+ja	クレヨンしんちゃん	k u r e y o N sh i N ch a N	^ k u [ r e y o N sh i ] N ch a N $	1
 ja	換	k a w a	^ k a [ w a $	0
 ja	入っ	h a i cl	^ h a ] i cl $	0
 ja	幸之助	k o o n o s u k e	^ k o [ o n o s u k e $	0
 ja	ニグロ	n i g u r o	^ n i ] g u r o $	0
 ja	和らげ	y a w a r a g e	^ y a [ w a r a g e $	0
-ja	揺	y u r a	^ y u [ r a $	1
+ja	スプラ	s u p u r a	^ s u # p u ] r a $	1
 ja	どし	d o sh i	^ d o [ sh i $	0
 ja	ハネムーン	h a n e m u u N	^ h a [ n e m u ] u N $	0
 ja	運送	u N s o o	^ u [ N s o o $	0
@@ -1431,7 +1431,7 @@ ja	授かる	s a z u k a r u	^ s a [ z u k a ] r u $	0
 ja	博文	h i r o b u m i	^ h i [ r o ] b u m i $	0
 ja	ほざく	h o z a k u	^ h o [ z a ] k u $	0
 ja	テキ	t e k i	^ t e ] k i $	0
-ja	こんち	k o N ch i	^ k o ] N ch i $	1
+ja	防弾チョッキ	b o o d a N ch o cl k i	^ b o [ o d a N ch o ] cl k i $	1
 ja	縦走	j u u s o o	^ j u [ u s o o $	0
 ja	極度	ky o k u d o	^ ky o ] k u d o $	0
 ja	喜多川	k i t a g a w a	^ k i [ t a g a w a $	0
@@ -1442,7 +1442,7 @@ ja	エリオット	e r i o cl t o	^ e [ r i o ] cl t o $	0
 ja	閉園	h e e e N	^ h e [ e e N $	0
 ja	ボックス	b o cl k u s u	^ b o ] cl k u s u $	0
 ja	和製	w a s e e	^ w a [ s e e $	0
-ja	スターライトステージ	s u t a a r a i t o s u t e e j i	^ s u [ t a a r a i t o s u t e ] e j i $	1
+ja	星野リゾート	h o sh i n o r i z o o t o	^ h o [ sh i n o r i z o ] o t o $	1
 ja	恩人	o N j i N	^ o [ N j i N $	0
 ja	けやき坂	k e y a k i z a k a	^ k e [ y a k i ] z a k a $	1
 ja	あさま	a s a m a	^ a [ s a m a $	0
@@ -1462,45 +1462,45 @@ ja	ほころび	h o k o r o b i	^ h o [ k o ] r o b i $	0
 ja	与沢	y o z a w a	^ y o [ z a w a $	0
 ja	懐柔	k a i j u u	^ k a [ i j u u $	0
 ja	阿見	a m i	^ a [ m i $	0
-ja	ぇと	e t o	^ e ] t o $	1
-ja	足ら	t a r a	^ t a [ r a $	1
+ja	次に	ts u g i n i	^ ts u [ g i ] n i $	1
+ja	かいしゃ	k a i sh a	^ k a ] i sh a $	1
 ja	仕送り	sh i o k u r i	^ sh i [ o k u r i $	0
-ja	バラク・オバマ	b a r a k u o b a m a	^ b a ] r a k u _ o ] b a m a $	1
-ja	クレヨンしんちゃん	k u r e y o N sh i N ch a N	^ k u [ r e y o N sh i ] N ch a N $	1
+ja	みなさん	m i n a s a N	^ m i [ n a ] s a N $	1
+ja	食い意地	k u i i j i	^ k u [ i i j i $	1
 ja	コーン	k o o N	^ k o ] o N $	0
 ja	どうぞ	d o o z o	^ d o ] o z o $	0
 ja	あがき	a g a k i	^ a [ g a k i $	0
-ja	ルフ	r u f u	^ r u ] f u $	1
+ja	日に日に	h i n i h i n i	^ h i [ n i h i n i $	1
 ja	安芸	a k i	^ a ] k i $	0
 ja	外し	h a z u sh i	^ h a [ z u sh i $	0
-ja	印象づける	i N sh o o z u k e r u	^ i [ N sh o o z u k e ] r u $	1
+ja	格好よく	k a cl k o o y o k u	^ k a [ cl k o o y o ] k u $	1
 ja	判断	h a N d a N	^ h a ] N d a N $	0
 ja	肉汁	n i k u j u u	^ n i [ k u j u u $	0
 ja	やむなし	y a m u n a sh i	^ y a [ m u n a ] sh i $	0
-ja	ついては	ts u i t e w a	^ ts u ] i t e w a $	1
+ja	異に	k o t o n i	^ k o ] t o n i $	1
 ja	宮廷	ky u u t e e	^ ky u [ u t e e $	0
 ja	沈	ch i N	^ ch i ] N $	0
 ja	ヒダ	h i d a	^ h i ] d a $	0
-ja	いっぺんに	i cl p e N n i	^ i [ cl p e ] N n i $	1
+ja	したがって	sh i t a g a cl t e	^ sh i [ t a g a cl t e $	1
 ja	付きまとっ	ts u k i m a t o cl	^ ts u [ k i m a t o ] cl $	0
 ja	萩	h a g i	^ h a ] g i $	0
-ja	つねに	ts u n e n i	^ ts u ] n e n i $	1
+ja	四つ	y o cl ts u	^ y o [ cl ts u $	1
 ja	抱え込ん	k a k a e k o N	^ k a [ k a e k o ] N $	0
 ja	かずき	k a z u k i	^ k a [ z u k i $	0
 ja	オフパコ	o f u p a k o	^ o ] f u # p a ] k o $	0
 ja	人	h i t o	^ h i [ t o $	0
 ja	ハヤカワ	h a y a k a w a	^ h a [ y a ] k a w a $	0
-ja	打つ手	u ts u t e	^ u ] ts u t e $	1
+ja	ししょう	sh i sh o o	^ sh i [ sh o o $	1
 ja	ケリー	k e r i i	^ k e ] r i i $	0
 ja	万々歳	b a N b a N z a i	^ b a [ N b a ] N z a i $	0
 ja	連帯	r e N t a i	^ r e [ N t a i $	0
 ja	カト	k a t o	^ k a ] t o $	0
 ja	翌々日	y o k u y o k u j i ts u	^ y o [ k u y o k u j i ts u $	0
 ja	一也	k a z u y a	^ k a ] z u y a $	0
-ja	なおも	n a o m o	^ n a ] o m o $	1
+ja	キャプ	ky a p u	^ ky a ] p u $	1
 ja	震	f u r u e	^ f u [ r u e $	0
 ja	濡れ衣	n u r e g i n u	^ n u [ r e g i n u $	0
-ja	あに	a n i	^ a ] n i $	1
+ja	知らせる	sh i r a s e r u	^ sh i [ r a s e r u $	1
 ja	つぶさ	ts u b u s a	^ ts u [ b u s a $	1
 ja	コン	k o N	^ k o ] N $	0
 ja	むしゃくしゃ	m u sh a k u sh a	^ m u ] sh a k u sh a $	0
@@ -1511,7 +1511,7 @@ ja	ジョブ	j o b u	^ j o ] b u $	0
 ja	発声	h a cl s e e	^ h a [ cl s e e $	0
 ja	斜里	sh a r i	^ sh a [ r i $	0
 ja	川内	k a w a u ch i	^ k a ] w a u ch i $	0
-ja	グレネードランチャー	g u r e n e e d o r a N ch a a	^ g u [ r e n e e d o r a ] N ch a a $	1
+ja	ラグナロクオンライン	r a g u n a r o k u o N r a i N	^ r a ] g u n a # r o [ k u o N r a ] i N $	1
 ja	教区	ky o o k u	^ ky o ] o k u $	0
 ja	公安調査庁	k o o a N ch o o s a ch o o	^ k o [ o a N ch o o s a ] ch o o $	0
 ja	マケイン	m a k e i N	^ m a [ k e ] i N $	0
@@ -1551,11 +1551,11 @@ ja	気付	k i ts u k e	^ k i [ ts u k e $	0
 ja	あら	a r a	^ a [ r a $	0
 ja	カール	k a a r u	^ k a ] a r u $	0
 ja	黒衣	k u r o g o	^ k u [ r o g o $	0
-ja	何かと	n a n i k a t o	^ n a [ n i k a t o $	1
+ja	あおる	a o r u	^ a [ o ] r u $	1
 ja	びっ	b i cl	^ b i ] cl $	0
 ja	ハマら	h a m a r a	^ h a [ m a r a $	0
-ja	バンダイナムコ	b a N d a i n a m u k o	^ b a [ N d a i n a ] m u k o $	1
-ja	プ	p u	^ p u $	1
+ja	ラサール石井	r a s a a r u i sh i i	^ r a [ s a ] a r u i sh i i $	1
+ja	気持ち良い	k i m o ch i y o i	^ k i [ m o ch i y o ] i $	1
 ja	ぁら	a r a	^ a ] r a $	1
 ja	分から	w a k a r a	^ w a [ k a r a $	1
 ja	名乗り出	n a n o r i d e	^ n a [ n o r i d e $	0
@@ -1563,8 +1563,8 @@ ja	危害	k i g a i	^ k i ] g a i $	0
 ja	よっ	y o cl	^ y o [ cl $	0
 ja	管理	k a N r i	^ k a ] N r i $	0
 ja	つ折り	ts u o r i	^ ts u ] o r i $	0
-ja	九	ky u u	^ ky u ] u $	1
-ja	てり	t e r i	^ t e ] r i $	1
+ja	事なき	k o t o n a k i	^ k o [ t o n a k i $	1
+ja	彼女ら	k a n o j o r a	^ k a ] n o j o r a $	1
 ja	ネモ	n e m o	^ n e ] m o $	0
 ja	バーチャロン	b a a ch a r o N	^ b a ] a ch a # r o ] N $	0
 ja	浄土宗	j o o d o sh u u	^ j o [ o d o ] sh u u $	0
@@ -1586,7 +1586,7 @@ ja	オリエンテーション	o r i e N t e e sh o N	^ o [ r i e N t e ] e sh o
 ja	西表島	i r i o m o t e j i m a	^ i [ r i o m o t e j i m a $	0
 ja	ロイズ	r o i z u	^ r o ] i z u $	0
 ja	高尚	k o o sh o o	^ k o [ o sh o o $	0
-ja	ゴメンナサイ	g o m e N n a s a i	^ g o [ m e N # n a # s a ] i $	1
+ja	つまんな	ts u m a N n a	^ ts u [ m a ] N n a $	1
 ja	ささげる	s a s a g e r u	^ s a [ s a g e r u $	0
 ja	コンビナート	k o N b i n a a t o	^ k o [ N b i n a ] a t o $	0
 ja	盆栽	b o N s a i	^ b o [ N s a i $	0
@@ -1608,8 +1608,8 @@ ja	ひとくち	h i t o k u ch i	^ h i [ t o ] k u ch i $	0
 ja	つまん	ts u m a N	^ ts u [ m a ] N $	0
 ja	上場	j o o j o o	^ j o [ o j o o $	0
 ja	アロマテラピー	a r o m a t e r a p i i	^ a [ r o m a t e ] r a p i i $	0
-ja	オリオンビール	o r i o N b i i r u	^ o [ r i o N b i ] i r u $	1
-ja	輝ける	k a g a y a k e r u	^ k a [ g a y a k e ] r u $	1
+ja	ボ	b o	^ b o $	1
+ja	一長一短	i cl ch o o i cl t a N	^ i [ cl ch o ] o # i [ cl t a ] N $	1
 ja	八つ	y a cl ts u	^ y a [ cl ts u $	1
 ja	尺	sh a k u	^ sh a [ k u $	0
 ja	トゥインクル	t u i N k u r u	^ t u [ i ] N k u r u $	0
@@ -1619,16 +1619,16 @@ ja	個数	k o s u u	^ k o [ s u ] u $	0
 ja	殉教者	j u N ky o o sh a	^ j u [ N ky o ] o sh a $	0
 ja	薫子	k a o r u k o	^ k a [ o r u ] k o $	0
 ja	点火	t e N k a	^ t e [ N k a $	0
-ja	ぇり	e r i	^ e ] r i $	1
-ja	あざと	a z a t o	^ a [ z a t o $	1
-ja	ニュータウン	ny u u t a u N	^ ny u [ u t a ] u N $	1
-ja	ちらりと	ch i r a r i t o	^ ch i [ r a ] r i t o $	1
+ja	ネトウヨ	n e t o o y o	^ n e # t o ] o y o $	1
+ja	打ち上げ花火	u ch i a g e h a n a b i	^ u [ ch i a g e h a ] n a b i $	1
+ja	すると	s u r u t o	^ s u [ r u t o $	1
+ja	たまらなかっ	t a m a r a n a k a cl	^ t a [ m a r a n a k a cl $	1
 ja	ピーターラビット	p i i t a a r a b i cl t o	^ p i [ i t a a r a ] b i cl t o $	1
 ja	シャルトル	sh a r u t o r u	^ sh a ] r u t o r u $	0
 ja	数字	s u u j i	^ s u [ u j i $	0
 ja	熾	o k i	^ o [ k i $	0
-ja	印象づけ	i N sh o o z u k e	^ i [ N sh o o z u k e $	1
-ja	ってか	cl t e k a	^ cl [ t e ] k a $	1
+ja	お送り	o o k u r i	^ o [ o k u r i $	1
+ja	ファ	f a	^ f a $	1
 ja	リライト	r i r a i t o	^ r i [ r a ] i t o $	0
 ja	取り外せ	t o r i h a z u s e	^ t o [ r i h a z u s e $	0
 ja	売上げ	u r i a g e	^ u [ r i a g e $	0
@@ -1642,15 +1642,15 @@ ja	交易	k o o e k i	^ k o [ o e k i $	0
 ja	予期	y o k i	^ y o ] k i $	0
 ja	死活	sh i k a ts u	^ sh i [ k a ts u $	0
 ja	凌辱	ry o o j o k u	^ ry o [ o j o k u $	0
-ja	おちゃめ	o ch a m e	^ o [ ch a ] m e $	1
+ja	働かせ	h a t a r a k a s e	^ h a [ t a r a k a s e $	1
 ja	ミヤマ	m i y a m a	^ m i [ y a m a $	0
 ja	サラダ	s a r a d a	^ s a ] r a d a $	0
 ja	長	n a g a	^ n a ] g a $	0
-ja	守銭奴	sh u s e N d o	^ sh u [ s e ] N d o $	1
+ja	二次会	n i j i k a i	^ n i [ j i k a i $	1
 ja	はじまり	h a j i m a r i	^ h a [ j i m a r i $	0
-ja	ライフハック	r a i f u h a cl k u	^ r a [ i f u h a ] cl k u $	1
-ja	執	t o	^ t o $	1
-ja	ーッ	cl	^ cl $	1
+ja	っていう	cl t e i u	^ cl [ t e # i [ u $	1
+ja	つも	ts u m o	^ ts u [ m o $	1
+ja	相まって	a i m a cl t e	^ a ] i m a cl t e $	1
 ja	横流し	y o k o n a g a sh i	^ y o [ k o n a g a sh i $	0
 ja	行き止まり	i k i d o m a r i	^ i [ k i d o m a r i $	0
 ja	ハードオフ	h a a d o o f u	^ h a [ a d o o ] f u $	0
@@ -1660,19 +1660,19 @@ ja	弔う	t o m u r a u	^ t o [ m u r a ] u $	0
 ja	ナビゲーター	n a b i g e e t a a	^ n a [ b i g e ] e t a a $	0
 ja	行	k o u	^ k o ] u $	0
 ja	トーンダウン	t o o N d a u N	^ t o [ o N d a ] u N $	0
-ja	余ら	a m a r a	^ a [ m a ] r a $	1
+ja	三拍子	s a N by o o sh i	^ s a [ N by o ] o sh i $	1
 ja	至近	sh i k i N	^ sh i [ k i N $	0
 ja	セルフ	s e r u f u	^ s e ] r u f u $	0
 ja	留まる	t o m a r u	^ t o [ m a r u $	0
 ja	もとめ	m o t o m e	^ m o [ t o ] m e $	0
 ja	定年	t e e n e N	^ t e [ e n e N $	0
 ja	果て	h a t e	^ h a [ t e $	0
-ja	あおる	a o r u	^ a [ o ] r u $	1
-ja	いかんせん	i k a N s e N	^ i [ k a ] N s e N $	1
+ja	おなじみ	o n a j i m i	^ o [ n a j i m i $	1
+ja	ど根性	d o k o N j o o	^ d o [ k o ] N j o o $	1
 ja	狛江	k o m a e	^ k o [ m a e $	0
 ja	見つかれ	m i ts u k a r e	^ m i [ ts u k a r e $	0
 ja	ナレーション	n a r e e sh o N	^ n a [ r e e sh o N $	0
-ja	お作り	o ts u k u r i	^ o [ ts u k u r i $	1
+ja	忘れっぽい	w a s u r e cl p o i	^ w a [ s u r e cl p o ] i $	1
 ja	肥前	k o e m a e	^ k o [ e m a ] e $	0
 ja	あずき	a z u k i	^ a [ z u k i $	0
 ja	建て替え	t a t e k a e	^ t a [ t e k a e $	0
@@ -1681,14 +1681,14 @@ ja	流儀	ry u u g i	^ ry u ] u g i $	0
 ja	もがい	m o g a i	^ m o [ g a ] i $	0
 ja	母親	h a h a o y a	^ h a [ h a o y a $	0
 ja	こもっ	k o m o cl	^ k o [ m o ] cl $	0
-ja	でなければ	d e n a k e r e b a	^ d e [ n a ] k e r e b a $	1
+ja	ウィキリークス	w i k i r i i k u s u	^ w i ] k i # r i ] i k u s u $	1
 ja	引ける	h i k e r u	^ h i [ k e r u $	0
 ja	りつ	r i ts u	^ r i ] ts u $	0
 ja	分け前	w a k e m a e	^ w a [ k e m a ] e $	0
 ja	停め	t o m e	^ t o [ m e $	0
 ja	さおり	s a o r i	^ s a [ o r i $	0
 ja	対数	t a i s u u	^ t a [ i s u ] u $	0
-ja	ししょう	sh i sh o o	^ sh i [ sh o o $	1
+ja	ワイドナショー	w a i d o n a sh o o	^ w a ] i # d o [ n a ] sh o o $	1
 ja	瀋陽	sh i N y o o	^ sh i ] N y o o $	0
 ja	ねる	n e r u	^ n e ] r u $	0
 ja	れい	r e i	^ r e [ i $	0
@@ -1697,7 +1697,7 @@ ja	生野	i k u n o	^ i [ k u n o $	0
 ja	恩賜	o N sh i	^ o ] N sh i $	0
 ja	年越し	t o sh i k o sh i	^ t o [ sh i k o sh i $	0
 ja	加速器	k a s o k u k i	^ k a [ s o k u ] k i $	0
-ja	うたっ	u t a cl	^ u [ t a cl $	1
+ja	勝ち抜い	k a ch i n u i	^ k a [ ch i n u i $	1
 ja	積載	s e k i s a i	^ s e [ k i s a i $	0
 ja	窮地	ky u u ch i	^ ky u ] u ch i $	0
 ja	雛形	h i n a g a t a	^ h i [ n a ] g a t a $	0
@@ -1717,18 +1717,18 @@ ja	オクラホマ	o k u r a h o m a	^ o [ k u r a ] h o m a $	0
 ja	セレクター	s e r e k u t a a	^ s e [ r e k u t a a $	0
 ja	略し	ry a k u sh i	^ ry a [ k u ] sh i $	0
 ja	由衣	y u i	^ y u ] i $	0
-ja	お便り	o t a y o r i	^ o [ t a ] y o r i $	1
-ja	突っ	ts u cl	^ ts u [ cl $	1
+ja	すたん	s u t a N	^ s u [ t a N $	1
+ja	したっ	sh i t a cl	^ sh i [ t a cl $	1
 ja	カービィ	k a a b i i	^ k a ] a b i i $	1
 ja	夕張	y u u b a r i	^ y u [ u b a r i $	0
 ja	大館	o o d a t e	^ o [ o d a t e $	0
 ja	パラ	p a r a	^ p a ] r a $	0
-ja	ぇえ	e e	^ e ] e $	1
-ja	さぞや	s a z o y a	^ s a ] z o y a $	1
+ja	オリオンビール	o r i o N b i i r u	^ o [ r i o N b i ] i r u $	1
+ja	出し切っ	d a sh i k i cl	^ d a [ sh i k i ] cl $	1
 ja	三菱地所	m i ts u b i sh i j i sh o	^ m i [ ts u b i sh i j i ] sh o $	0
 ja	行員	k o o i N	^ k o [ o i N $	0
 ja	成田空港	n a r i t a k u u k o o	^ n a [ r i t a k u ] u k o o $	0
-ja	注意深く	ch u u i b u k a k u	^ ch u [ u i b u k a ] k u $	1
+ja	アップダウン	a cl p u d a u N	^ a [ cl p u d a ] u N $	1
 ja	コミカル	k o m i k a r u	^ k o ] m i k a r u $	0
 ja	薫	k a o r u	^ k a [ o r u $	0
 ja	高砂	t a k a s a g o	^ t a [ k a s a g o $	0
@@ -1737,7 +1737,7 @@ ja	ジュリエッタ	j u r i e cl t a	^ j u [ r i e ] cl t a $	0
 ja	リジー	r i j i i	^ r i ] j i i $	0
 ja	ゃん	y a N	^ y a ] N $	1
 ja	空っぽ	k a r a cl p o	^ k a [ r a cl p o $	0
-ja	サンシャインシティ	s a N sh a i N sh i t i	^ s a [ N sh a i N sh i ] t i $	1
+ja	遅ればせながら	o k u r e b a s e n a g a r a	^ o [ k u r e b a s e n a ] g a r a $	1
 ja	鶴	ts u r u	^ ts u ] r u $	0
 ja	ソロ	s o r o	^ s o ] r o $	0
 ja	伐	k i	^ k i $	0
@@ -1751,11 +1751,11 @@ ja	限ら	k a g i r a	^ k a [ g i ] r a $	0
 ja	煮	n i	^ n i $	0
 ja	会派	k a i h a	^ k a ] i h a $	0
 ja	蹴	k e	^ k e $	1
-ja	奏で	s o o d e	^ s o ] o d e $	1
+ja	金メッキ	k i N m e cl k i	^ k i [ N m e ] cl k i $	1
 ja	ルス	r u s u	^ r u ] s u $	0
 ja	恵庭	e n i w a	^ e [ n i w a $	0
 ja	思い起こさ	o m o i o k o s a	^ o [ m o i o k o ] s a $	0
-ja	ゴールドシップ	g o o r u d o sh i cl p u	^ g o [ o r u d o sh i ] cl p u $	1
+ja	使い慣れ	ts u k a i n a r e	^ ts u [ k a i n a r e $	1
 ja	キムタク	k i m u t a k u	^ k i ] m u # t a ] k u $	0
 ja	施行	sh i k o o	^ sh i [ k o o $	0
 ja	アッツ	a cl ts u	^ a ] cl ts u $	0
@@ -1780,17 +1780,17 @@ ja	まくれ	m a k u r e	^ m a [ k u ] r e $	0
 ja	はげ	h a g e	^ h a ] g e $	0
 ja	たるん	t a r u N	^ t a [ r u N $	1
 ja	適合	t e k i g o o	^ t e [ k i g o o $	0
-ja	東大和	h i g a sh i y a m a t o	^ h i [ g a sh i y a ] m a t o $	1
+ja	印象づける	i N sh o o z u k e r u	^ i [ N sh o o z u k e ] r u $	1
 ja	サザン	s a z a N	^ s a ] z a N $	0
 ja	痛覚	ts u u k a k u	^ ts u [ u k a k u $	0
 ja	見せびらかす	m i s e b i r a k a s u	^ m i [ s e b i r a k a ] s u $	0
-ja	観音寺	k a N n o N j i	^ k a ] N n o N j i $	1
+ja	アミノ酸	a m i n o s a N	^ a [ m i n o s a N $	1
 ja	手相	t e s o o	^ t e [ s o ] o $	0
-ja	でかける	d e k a k e r u	^ d e [ k a k e r u $	1
+ja	そこで	s o k o d e	^ s o [ k o d e $	1
 ja	まとまる	m a t o m a r u	^ m a [ t o m a r u $	0
 ja	バウ	b a u	^ b a ] u $	0
 ja	ハルマゲドン	h a r u m a g e d o N	^ h a [ r u m a g e ] d o N $	0
-ja	だって	d a cl t e	^ d a ] cl t e $	1
+ja	なんとか	n a N t o k a	^ n a ] N t o k a $	1
 ja	乗合	n o r i a i	^ n o [ r i a i $	0
 ja	鉄塔	t e cl t o o	^ t e [ cl t o o $	0
 ja	富津	f u cl ts u	^ f u [ cl ts u $	0
@@ -1798,14 +1798,14 @@ ja	ケノン	k e n o N	^ k e [ n o N $	0
 ja	ライトセーバー	r a i t o s e e b a a	^ r a [ i t o s e ] e b a a $	1
 ja	しま	sh i m a	^ sh i [ m a $	0
 ja	義眼	g i g a N	^ g i [ g a N $	0
-ja	しょうが	sh o o g a	^ sh o [ o g a $	1
+ja	宝島社	t a k a r a j i m a sh a	^ t a [ k a r a j i m a ] sh a $	1
 ja	アラカルト	a r a k a r u t o	^ a [ r a k a ] r u t o $	0
 ja	イエティ	i e t i	^ i ] e t i $	0
 ja	ササッ	s a s a cl	^ s a [ s a ] cl $	0
 ja	税別	z e e b e ts u	^ z e [ e b e ts u $	0
 ja	記載	k i s a i	^ k i [ s a i $	0
-ja	お祈り	o i n o r i	^ o [ i n o r i $	1
-ja	あんなふうに	a N n a f u u n i	^ a [ N n a f u ] u n i $	1
+ja	いんす	i N s u	^ i ] N s u $	1
+ja	突っ	ts u cl	^ ts u [ cl $	1
 ja	ナイトクラブ	n a i t o k u r a b u	^ n a [ i t o k u ] r a b u $	0
 ja	ラディッシュ	r a d i cl sh u	^ r a ] d i cl sh u $	0
 ja	掴ま	ts u k a m a	^ ts u [ k a ] m a $	0
@@ -1815,14 +1815,14 @@ ja	前日	z e N j i ts u	^ z e [ N j i ts u $	0
 ja	生物	s e e b u ts u	^ s e ] e b u ts u $	0
 ja	侵さ	o k a s e s a	^ o [ k a ] s e s a $	0
 ja	散開	s a N k a i	^ s a [ N k a i $	0
-ja	じいさん	j i i s a N	^ j i ] i s a N $	1
+ja	シゴ	sh i g o	^ sh i [ g o $	1
 ja	初め	h a j i m e	^ h a [ j i m e $	0
 ja	ディテール	d i t e e r u	^ d i [ t e ] e r u $	0
 ja	雄基	y u u k i	^ y u ] u k i $	0
 ja	不可	f u k a	^ f u ] k a $	0
 ja	モーター	m o o t a a	^ m o ] o t a a $	0
-ja	お飾り	o k a z a r i	^ o [ k a ] z a r i $	1
-ja	けっきょ	k e cl ky o	^ k e ] cl ky o $	1
+ja	しとっ	sh i t o cl	^ sh i [ t o cl $	1
+ja	ロヒンギャ	r o h i N gy a	^ r o ] h i # N [ gy a $	1
 ja	チケ	ch i k e	^ ch i ] k e $	0
 ja	敏夫	t o sh i o	^ t o [ sh i o $	0
 ja	角砂糖	k a k u z a t o o	^ k a [ k u z a ] t o o $	0
@@ -1842,7 +1842,7 @@ ja	レーベル	r e e b e r u	^ r e [ e b e r u $	0
 ja	四方八方	sh i h o o h a cl p o o	^ sh i [ h o ] o h a cl p o o $	1
 ja	化	k a	^ k a $	0
 ja	ほのめかす	h o n o m e k a s u	^ h o [ n o m e k a ] s u $	0
-ja	小笠原諸島	o g a s a w a r a sh o t o o	^ o [ g a s a w a r a sh o ] t o o $	1
+ja	コンプティーク	k o N p u t i i k u	^ k o [ N p u t i ] i k u $	1
 ja	プリンストン大学	p u r i N s u t o N d a i g a k u	^ p u [ r i N s u t o N ] d a i g a k u $	0
 ja	ラブライバー	r a b u r a i b a a	^ r a [ b u r a i ] b a a $	1
 ja	アイギス	a i g i s u	^ a ] i g i s u $	0
@@ -1853,19 +1853,19 @@ ja	嗣永	ts u g u n a g a	^ ts u [ g u ] n a g a $	0
 ja	スーパースター	s u u p a a s u t a a	^ s u [ u p a a s u t a ] a $	0
 ja	たやすい	t a y a s u i	^ t a [ y a s u ] i $	0
 ja	合格者数	g o u k a k u sh a s u u	^ g o [ u k a k u sh a ] s u u $	0
-ja	ネキ	n e k i	^ n e # k i $	1
+ja	あぶり	a b u r i	^ a [ b u ] r i $	1
 ja	使節	sh i s e ts u	^ sh i ] s e ts u $	0
 ja	亮介	ry o o s u k e	^ ry o ] o s u k e $	0
 ja	アメーバ	a m e e b a	^ a [ m e ] e b a $	0
 ja	裏通り	u r a d o o r i	^ u [ r a d o ] o r i $	0
 ja	カズマ	k a z u m a	^ k a ] z u m a $	0
-ja	光ファイバー	h i k a r i f a i b a a	^ h i [ k a r i f a ] i b a a $	1
+ja	グダ	g u d a	^ g u ] d a $	1
 ja	こける	k o k e r u	^ k o [ k e ] r u $	0
 ja	外そ	h a z u s o	^ h a [ z u s o $	0
 ja	チカ	ch i k a	^ ch i ] k a $	0
 ja	現況	g e N ky o o	^ g e [ N ky o o $	0
 ja	府議会	f u g i k a i	^ f u [ g i ] k a i $	0
-ja	正露丸	s e e r o g a N	^ s e [ e r o g a N $	1
+ja	スチャダラパー	s u ch a d a r a p a a	^ s u # ch a [ d a r a p a a $	1
 ja	臭わ	n i o w a	^ n i [ o ] w a $	0
 ja	俊太郎	sh u N t a r o o	^ sh u [ N t a r o o $	0
 ja	だの	d a n o	^ d a ] n o $	1
@@ -1876,7 +1876,7 @@ ja	卑劣	h i r e ts u	^ h i [ r e ts u $	0
 ja	辛酸	sh i N s a N	^ sh i [ N s a N $	0
 ja	射水	i m i z u	^ i [ m i z u $	0
 ja	繭	m a y u	^ m a ] y u $	0
-ja	ど根性	d o k o N j o o	^ d o [ k o ] N j o o $	1
+ja	字形	j i k e e	^ j i [ k e e $	1
 ja	狭心症	ky o o sh i N sh o o	^ ky o [ o sh i N sh o o $	0
 ja	琴子	k o t o k o	^ k o ] t o k o $	0
 ja	目撃	m o k u g e k i	^ m o [ k u g e k i $	0
@@ -1884,8 +1884,8 @@ ja	プッ	p u cl	^ p u ] cl $	0
 ja	自決	j i k e ts u	^ j i [ k e ts u $	0
 ja	ビッ	b i cl	^ b i ] cl $	0
 ja	ジョブズ	j o b u z u	^ j o ] b u z u $	0
-ja	クリスティアーノ・ロナウド	k u r i s u t i a a n o r o n a u d o	^ k u [ r i s u ] t i a a n o r o n a u d o $	1
-ja	ドームツアー	d o o m u ts u a a	^ d o [ o m u ts u ] a a $	1
+ja	雲泥の差	u N d e e n o s a	^ u [ N d e e n o s a $	1
+ja	コミコン	k o m i k o N	^ k o [ m i ] k o N $	1
 ja	けんか	k e N k a	^ k e [ N k a $	0
 ja	田崎	t a s a k i	^ t a ] s a k i $	0
 ja	雄叫び	o t a k e b i	^ o [ t a k e b i $	0
@@ -1899,7 +1899,7 @@ ja	コーパス	k o o p a s u	^ k o ] o p a s u $	0
 ja	千羽鶴	s e N b a z u r u	^ s e [ N b a z u ] r u $	1
 ja	耳障り	m i m i z a w a r i	^ m i [ m i z a ] w a r i $	0
 ja	フレックス	f u r e cl k u s u	^ f u [ r e ] cl k u s u $	0
-ja	何と	n a N t o	^ n a ] N t o $	1
+ja	ヌ	n u	^ n u $	1
 ja	モデム	m o d e m u	^ m o ] d e m u $	0
 ja	罰則	b a cl s o k u	^ b a [ cl s o k u $	0
 ja	落とそ	o t o s o	^ o [ t o ] s o $	0
@@ -1907,7 +1907,7 @@ ja	ワナ	w a n a	^ w a ] n a $	0
 ja	宗派	sh u u h a	^ sh u ] u h a $	0
 ja	体たらく	t e e t a r a k u	^ t e [ e t a ] r a k u $	0
 ja	オフシーズン	o f u sh i i z u N	^ o [ f u sh i ] i z u N $	0
-ja	ほっとく	h o cl t o k u	^ h o [ cl t o k u $	1
+ja	見知らぬ	m i sh i r a n u	^ m i [ sh i r a n u $	1
 ja	連弾	r e N d a N	^ r e [ N d a N $	0
 ja	さそ	s a s o	^ s a [ s o $	0
 ja	ヘルニア	h e r u n i a	^ h e [ r u n i a $	0
@@ -1921,7 +1921,7 @@ ja	液晶	e k i sh o o	^ e [ k i sh o o $	0
 ja	住み着い	s u m i ts u i	^ s u [ m i ts u ] i $	0
 ja	薬害	y a k u g a i	^ y a [ k u g a i $	0
 ja	数多い	k a z u o o i	^ k a [ z u o ] o i $	1
-ja	某社	b o o sh a	^ b o [ o sh a $	1
+ja	お門違い	o k a d o ch i g a i	^ o [ k a d o ch i ] g a i $	1
 ja	湿原	sh i ts u g e N	^ sh i [ ts u g e N $	0
 ja	大砲	t a i h o o	^ t a [ i h o o $	0
 ja	高地	k o o ch i	^ k o ] o ch i $	0
@@ -1930,20 +1930,20 @@ ja	駆ける	k a k e r u	^ k a [ k e ] r u $	0
 ja	叱責	sh i cl s e k i	^ sh i [ cl s e k i $	0
 ja	ミーティング	m i i t i N g u	^ m i [ i t i N g u $	0
 ja	纏まっ	m a t o m a cl	^ m a [ t o m a cl $	0
-ja	次に	ts u g i n i	^ ts u [ g i ] n i $	1
+ja	ック	cl k u	^ cl [ k u $	1
 ja	怠ら	o k o t a r a	^ o [ k o t a ] r a $	0
-ja	ング	N g u	^ N [ g u $	1
-ja	ゃぁ	y a a	^ y a ] a $	1
-ja	東アジア	h i g a sh i a j i a	^ h i [ g a sh i a ] j i a $	1
+ja	使い切り	ts u k a i k i r i	^ ts u [ k a i k i ] r i $	1
+ja	両さん	ry o o s a N	^ ry o ] o s a N $	1
+ja	シレン	sh i r e N	^ sh i # r e ] N $	1
 ja	ちまき	ch i m a k i	^ ch i ] m a k i $	0
 ja	幸先	s a i s a k i	^ s a [ i s a k i $	0
 ja	柚子	y u z u	^ y u ] z u $	0
-ja	キャンドゥ	ky a N d u	^ ky a [ N d u $	1
+ja	相次ぎ	a i ts u g i	^ a ] i ts u g i $	1
 ja	巨根	ky o k o N	^ ky o [ k o N $	0
 ja	チャッピー	ch a cl p i i	^ ch a ] cl p i i $	0
 ja	大本営	d a i h o N e e	^ d a [ i h o ] N e e $	0
 ja	コンピュータ	k o N py u u t a	^ k o [ N py u ] u t a $	0
-ja	もしや	m o sh i y a	^ m o ] sh i y a $	1
+ja	已	y a m e	^ y a [ m e $	1
 ja	侵し	o k a sh i	^ o [ k a ] sh i $	0
 ja	憂鬱	y u u u ts u	^ y u [ u u ts u $	0
 ja	御船	m i f u n e	^ m i [ f u n e $	0
@@ -1975,7 +1975,7 @@ ja	仁藤	n i t o o	^ n i ] t o o $	0
 ja	医	i	^ i $	0
 ja	国東	k u n i s a k i	^ k u [ n i ] s a k i $	0
 ja	庶	sh o	^ sh o $	0
-ja	やってこ	y a cl t e k o	^ y a [ cl t e k o $	1
+ja	和洋折衷	w a y o o s e cl ch u u	^ w a [ y o o s e ] cl ch u u $	1
 ja	焼き魚	y a k i z a k a n a	^ y a [ k i z a ] k a n a $	0
 ja	慎二	sh i N j i	^ sh i [ N j i $	0
 ja	広島電鉄	h i r o sh i m a d e N t e ts u	^ h i [ r o sh i m a d e ] N t e ts u $	0
@@ -1984,84 +1984,84 @@ ja	摂る	t o r u	^ t o ] r u $	0
 ja	迷え	m a y o e	^ m a [ y o ] e $	0
 ja	なつかし	n a ts u k a sh i	^ n a [ ts u k a sh i $	0
 ja	ストラスブール	s u t o r a s u b u u r u	^ s u [ t o r a s u b u ] u r u $	0
-ja	でないと	d e n a i t o	^ d e ] n a i t o $	1
+ja	グランブルーファンタジー	g u r a N b u r u u f a N t a j i i	^ g u [ r a N b u r u u f a ] N t a j i i $	1
 ja	盆	b o N	^ b o [ N $	0
 ja	東村	a z u m a m u r a	^ a [ z u m a ] m u r a $	0
 ja	口移し	k u ch i u ts u sh i	^ k u [ ch i u ] ts u sh i $	0
-ja	お互い様	o t a g a i s a m a	^ o [ t a g a i s a m a $	1
+ja	ほじ	h o j i	^ h o [ j i $	1
 ja	フット	f u cl t o	^ f u ] cl t o $	0
 ja	くださっ	k u d a s a cl	^ k u [ d a s a ] cl $	0
-ja	彼女ら	k a n o j o r a	^ k a ] n o j o r a $	1
+ja	リト	r i t o	^ r i ] t o $	1
 ja	落ち葉	o ch i b a	^ o ] ch i b a $	0
 ja	写本	sh a h o N	^ sh a [ h o N $	0
 ja	バベルの塔	b a b e r u n o t o o	^ b a [ b e r u n o ] t o o $	1
 ja	貢	m i ts u g i	^ m i [ ts u g i $	0
 ja	中間	ch u u k a N	^ ch u [ u k a N $	0
 ja	コレクト	k o r e k u t o	^ k o [ r e ] k u t o $	0
-ja	目指	m o k u sh i	^ m o ] k u sh i $	1
+ja	云	u N	^ u ] N $	1
 ja	句集	k u sh u u	^ k u [ sh u u $	0
 ja	追悼	ts u i t o o	^ ts u [ i t o o $	0
 ja	厚岸	a cl k e sh i	^ a ] cl k e sh i $	0
-ja	サンジ	s a N j i	^ s a ] N j i $	1
+ja	次第に	sh i d a i n i	^ sh i [ d a i n i $	1
 ja	聖地	s e e ch i	^ s e ] e ch i $	0
 ja	最高峰	s a i k o o h o o	^ s a [ i k o ] o h o o $	0
-ja	ゃべくり	y a b e k u r i	^ y a ] b e k u r i $	1
+ja	スタンフォード大	s u t a N f o o d o d a i	^ s u [ t a N f o o d o d a i $	1
 ja	処置	sh o ch i	^ sh o ] ch i $	0
 ja	サヤカ	s a y a k a	^ s a ] y a k a $	0
 ja	お疲れ様	o ts u k a r e s a m a	^ o [ ts u k a r e s a m a $	0
 ja	四足	sh i s o k u	^ sh i ] s o k u $	0
-ja	有り得	a r i e	^ a [ r i e $	1
-ja	ネフティス	n e f u t i s u	^ n e ] f u t i s u $	1
+ja	インストアライブ	i N s u t o a r a i b u	^ i [ N s u t o a r a ] i b u $	1
+ja	飢魔	k a ts u e m a	^ k a [ ts u ] e # m a $	1
 ja	不祥事	f u sh o o j i	^ f u [ sh o ] o j i $	0
-ja	お呼ばれ	o y o b a r e	^ o [ y o ] b a r e $	1
-ja	ボ	b o	^ b o $	1
+ja	いっつも	i cl ts u m o	^ i [ cl ts u ] m o $	1
+ja	お山	o y a m a	^ o [ y a m a $	1
 ja	さとし	s a t o sh i	^ s a [ t o ] sh i $	0
 ja	エスカ	e s u k a	^ e ] s u k a $	0
 ja	型式	k e e sh i k i	^ k e [ e sh i k i $	0
 ja	佳	k e e	^ k e ] e $	0
 ja	ニャー	ny a a	^ ny a ] a $	0
-ja	なむ	n a m u	^ n a ] m u $	1
-ja	打ち上げ花火	u ch i a g e h a n a b i	^ u [ ch i a g e h a ] n a b i $	1
-ja	かわか	k a w a k a	^ k a [ w a ] k a $	1
+ja	九	ky u u	^ ky u ] u $	1
+ja	サザエさん	s a z a e s a N	^ s a ] z a e s a N $	1
+ja	ねば	n e b a	^ n e [ b a $	1
 ja	逸し	i cl sh i	^ i [ cl sh i $	0
-ja	豆類	m a m e r u i	^ m a ] m e r u i $	1
+ja	ふらっと	f u r a cl t o	^ f u [ r a ] cl t o $	1
 ja	チクリ	ch i k u r i	^ ch i [ k u ] r i $	0
-ja	力尽き	ch i k a r a ts u k i	^ ch i [ k a r a ts u k i $	1
+ja	むや	m u y a	^ m u [ y a $	1
 ja	身障者	sh i N sh o o sh a	^ sh i [ N sh o ] o sh a $	0
 ja	寝室	sh i N sh i ts u	^ sh i [ N sh i ts u $	0
 ja	フレ	f u r e	^ f u [ r e $	0
 ja	ひしひし	h i sh i h i sh i	^ h i ] sh i h i sh i $	0
-ja	なんとか	n a N t o k a	^ n a ] N t o k a $	1
+ja	パリピ	p a r i p i	^ p a [ r i ] p i $	1
 ja	発効	h a cl k o o	^ h a [ cl k o o $	0
 ja	画廊	g a r o o	^ g a [ r o o $	0
 ja	括約筋	k a ts u y a k u k i N	^ k a [ ts u y a k u k i N $	0
 ja	誤動作	g o d o o s a	^ g o [ d o ] o s a $	0
 ja	ねむ	n e m u	^ n e [ m u $	0
 ja	捌い	s a b a i	^ s a [ b a ] i $	0
-ja	南シナ海	m i n a m i sh i n a k a i	^ m i [ n a m i sh i n a ] k a i $	1
+ja	ヤベェ	y a b e e	^ y a ] b e e $	1
 ja	定型	t e e k e e	^ t e [ e k e e $	0
 ja	デンマーク	d e N m a a k u	^ d e [ N m a ] a k u $	0
-ja	ヤイ	y a i	^ y a ] i $	1
+ja	ぁい	a i	^ a ] i $	1
 ja	箸休め	h a sh i y a s u m e	^ h a [ sh i y a ] s u m e $	0
 ja	もんじゃ焼き	m o N j a y a k i	^ m o [ N j a y a k i $	1
 ja	菊田	k i k u t a	^ k i [ k u t a $	0
 ja	まばゆい	m a b a y u i	^ m a [ b a y u ] i $	0
 ja	エリス	e r i s u	^ e ] r i s u $	0
-ja	かさ	k a s a	^ k a ] s a $	1
+ja	遊矢	y u u y a	^ y u ] u y a $	1
 ja	スチュアート	s u ch u a a t o	^ s u [ ch u a ] a t o $	0
 ja	うろちょろ	u r o ch o r o	^ u ] r o ch o r o $	0
-ja	テザリング	t e z a r i N g u	^ t e # z a ] r i N g u $	1
-ja	カラオケボックス	k a r a o k e b o cl k u s u	^ k a [ r a o k e b o ] cl k u s u $	1
+ja	けども	k e d o m o	^ k e ] d o m o $	1
+ja	こんち	k o N ch i	^ k o ] N ch i $	1
 ja	ユーフォ	y u u f o	^ y u ] u f o $	1
 ja	神田	k a N d a	^ k a [ N d a $	0
-ja	随	z u i	^ z u ] i $	1
+ja	マスコットキャラクター	m a s u k o cl t o ky a r a k u t a a	^ m a [ s u k o cl t o ky a ] r a k u t a a $	1
 ja	透き通っ	s u k i t o o cl	^ s u [ k i t o ] o cl $	0
 ja	出かける	d e k a k e r u	^ d e [ k a k e r u $	0
 ja	もぎ	m o g i	^ m o ] g i $	0
 ja	河井	k a w a i	^ k a [ w a i $	0
 ja	泊まら	t o m a r a	^ t o [ m a r a $	0
 ja	杉戸	s u g i t o	^ s u [ g i t o $	0
-ja	格好よく	k a cl k o o y o k u	^ k a [ cl k o o y o ] k u $	1
+ja	すきや	s u k i y a	^ s u [ k i y a $	1
 ja	デイサービス	d e i s a a b i s u	^ d e [ i s a ] a b i s u $	0
 ja	横暴	o o b o o	^ o [ o b o o $	0
 ja	戦傷	s e N sh o o	^ s e [ N sh o o $	0
@@ -2069,12 +2069,12 @@ ja	護符	g o f u	^ g o [ f u $	0
 ja	私物	sh i b u ts u	^ sh i [ b u ts u $	0
 ja	守れ	m a m o r e	^ m a [ m o ] r e $	0
 ja	小田急	o d a ky u u	^ o [ d a ] ky u u $	0
-ja	その他	s o n o t a	^ s o [ n o ] t a $	1
+ja	余ら	a m a r a	^ a [ m a ] r a $	1
 ja	聞き取り	k i k i t o r i	^ k i [ k i t o r i $	0
-ja	お目にかかり	o m e n i k a k a r i	^ o [ m e n i k a k a ] r i $	1
+ja	つかわ	ts u k a w a	^ ts u [ k a w a $	1
 ja	羽幌	h a b o r o	^ h a [ b o r o $	0
 ja	しけ	sh i k e	^ sh i [ k e $	0
-ja	覆	m a t a	^ m a [ t a $	1
+ja	アップアップガールズ	a cl p u a cl p u g a a r u z u	^ a ] cl p u a cl p u # g a ] a r u z u $	1
 ja	不健全	f u k e N z e N	^ f u [ k e ] N z e N $	0
 ja	チョコボ	ch o k o b o	^ ch o ] k o b o $	0
 ja	正明	m a s a a k i	^ m a [ s a ] a k i $	0
@@ -2083,22 +2083,22 @@ ja	ザール	z a a r u	^ z a ] a r u $	0
 ja	ライトニング	r a i t o n i N g u	^ r a ] i t o n i N g u $	0
 ja	ミュージック	my u u j i cl k u	^ my u ] u j i cl k u $	0
 ja	小山田	o y a m a d a	^ o [ y a ] m a d a $	0
-ja	スプラ	s u p u r a	^ s u # p u ] r a $	1
+ja	守銭奴	sh u s e N d o	^ sh u [ s e ] N d o $	1
 ja	誠意	s e e i	^ s e ] e i $	0
 ja	スキマ	s u k i m a	^ s u [ k i m a $	0
-ja	たらしく	t a r a sh i k u	^ t a [ r a sh i ] k u $	1
+ja	おどる	o d o r u	^ o [ d o r u $	1
 ja	雇い	y a t o i	^ y a [ t o i $	0
-ja	ホモビ	h o m o b i	^ h o ] m o b i $	1
+ja	廿日市	h a ts u k a i ch i	^ h a [ ts u k a ] i ch i $	1
 ja	開拓	k a i t a k u	^ k a [ i t a k u $	0
 ja	信管	sh i N k a N	^ sh i [ N k a N $	0
 ja	追いやる	o i y a r u	^ o [ i y a ] r u $	0
 ja	経度	k e e d o	^ k e ] e d o $	0
-ja	つまんない	ts u m a N n a i	^ ts u [ m a ] N n a i $	1
+ja	ゃり	y a r i	^ y a ] r i $	1
 ja	府警	f u k e e	^ f u ] k e e $	1
 ja	教義	ky o o g i	^ ky o ] o g i $	0
 ja	くめ	k u m e	^ k u ] m e $	0
-ja	ジバニャン	j i b a ny a N	^ j i ] b a # ny a ] N $	1
-ja	紀伊國屋書店	k i n o k u n i y a sh o t e N	^ k i [ n o k u n i y a sh o ] t e N $	1
+ja	ハクビシン	h a k u b i sh i N	^ h a # k u [ b i # sh i ] N $	1
+ja	キモッ	k i m o cl	^ k i [ m o cl $	1
 ja	パンドラ	p a N d o r a	^ p a [ N d o r a $	0
 ja	日出男	h i d e o	^ h i [ d e o $	0
 ja	ウェリントン	w e r i N t o N	^ w e [ r i ] N t o N $	0
@@ -2110,7 +2110,7 @@ ja	鉄壁	t e cl p e k i	^ t e [ cl p e k i $	0
 ja	おぼつかない	o b o ts u k a n a i	^ o [ b o ts u k a n a i $	0
 ja	ハノイ	h a n o i	^ h a ] n o i $	0
 ja	ミモザ	m i m o z a	^ m i ] m o z a $	0
-ja	シフ	sh i f u	^ sh i ] f u $	1
+ja	皆さん	m i n a s a N	^ m i [ n a ] s a N $	1
 ja	旧姓	ky u u s e e	^ ky u [ u s e e $	0
 ja	パンチラ	p a N ch i r a	^ p a [ N ch i r a $	0
 ja	シトロエン	sh i t o r o e N	^ sh i [ t o ] r o e N $	0
@@ -2118,16 +2118,16 @@ ja	続発	z o k u h a ts u	^ z o [ k u h a ts u $	0
 ja	コピー	k o p i i	^ k o ] p i i $	0
 ja	生半可	n a m a h a N k a	^ n a [ m a h a N k a $	0
 ja	ベリーズ	b e r i i z u	^ b e [ r i ] i z u $	0
-ja	親等	sh i N t o o	^ sh i [ N t o o $	1
+ja	ライフハック	r a i f u h a cl k u	^ r a [ i f u h a ] cl k u $	1
 ja	やっぱし	y a cl p a sh i	^ y a [ cl p a ] sh i $	0
 ja	割り込ま	w a r i k o m a	^ w a [ r i k o ] m a $	0
-ja	お答え	o k o t a e	^ o [ k o t a ] e $	1
+ja	ギラ	g i r a	^ g i [ r a $	1
 ja	酌量	sh a k u ry o o	^ sh a [ k u ry o o $	0
 ja	のこぎり	n o k o g i r i	^ n o [ k o g i ] r i $	0
 ja	埋まら	u z u m a r a	^ u [ z u m a r a $	0
 ja	遊離	y u u r i	^ y u [ u r i $	0
 ja	いざっ	i z a cl	^ i [ z a ] cl $	0
-ja	ドスケベ	d o s u k e b e	^ d o [ s u k e ] b e $	1
+ja	興味深い	ky o o m i b u k a i	^ ky o [ o m i b u k a ] i $	1
 ja	研削	k e N s a k u	^ k e [ N s a k u $	0
 ja	うっとり	u cl t o r i	^ u [ cl t o ] r i $	0
 ja	槌	z u ch i	^ z u [ ch i $	0
@@ -2137,21 +2137,21 @@ ja	笠松	k a s a m a ts u	^ k a [ s a ] m a ts u $	0
 ja	文人	b u N j i N	^ b u [ N j i N $	0
 ja	国定	k o k u t e e	^ k o [ k u t e e $	0
 ja	はかり	h a k a r i	^ h a [ k a ] r i $	0
-ja	咲かせる	s a k a s e r u	^ s a [ k a s e r u $	1
+ja	してや	sh i t e y a	^ sh i [ t e y a $	1
 ja	補完	h o k a N	^ h o [ k a N $	0
-ja	ばあさん	b a a s a N	^ b a ] a s a N $	1
+ja	タワマン	t a w a m a N	^ t a # w a ] m a N $	1
 ja	リーフレット	r i i f u r e cl t o	^ r i ] i f u r e cl t o $	0
 ja	たやすく	t a y a s u k u	^ t a [ y a s u ] k u $	0
 ja	捕らえる	t o r a e r u	^ t o [ r a e ] r u $	0
 ja	厚意	k o o i	^ k o ] o i $	0
-ja	キモッ	k i m o cl	^ k i [ m o cl $	1
+ja	えぐら	e g u r a	^ e # g u [ r a $	1
 ja	実例	j i ts u r e e	^ j i [ ts u r e e $	0
 ja	ズッキーニ	z u cl k i i n i	^ z u [ cl k i ] i n i $	0
 ja	非対称	h i t a i sh o o	^ h i [ t a ] i sh o o $	0
 ja	今一つ	i m a h i t o ts u	^ i ] m a # h i [ t o ] ts u $	0
 ja	執拗	sh i ts u y o o	^ sh i [ ts u y o o $	0
 ja	卓球	t a cl ky u u	^ t a [ cl ky u u $	0
-ja	スーパーサイヤ	s u u p a a s a i y a	^ s u ] u p a a # s a ] i y a $	1
+ja	いかんせん	i k a N s e N	^ i [ k a ] N s e N $	1
 ja	担う	n i n a u	^ n i [ n a ] u $	0
 ja	待ち望む	m a ch i n o z o m u	^ m a [ ch i n o z o ] m u $	0
 ja	羨む	u r a y a m u	^ u [ r a y a ] m u $	0
@@ -2165,8 +2165,8 @@ ja	出動	sh u ts u d o o	^ sh u [ ts u d o o $	0
 ja	タク	t a k u	^ t a ] k u $	0
 ja	後回し	a t o m a w a sh i	^ a [ t o m a ] w a sh i $	0
 ja	振動	sh i N d o o	^ sh i [ N d o o $	0
-ja	いんす	i N s u	^ i ] N s u $	1
-ja	マスコットキャラクター	m a s u k o cl t o ky a r a k u t a a	^ m a [ s u k o cl t o ky a ] r a k u t a a $	1
+ja	イメージアップ	i m e e j i a cl p u	^ i [ m e e j i a ] cl p u $	1
+ja	ぉぉ	o o	^ o ] o $	1
 ja	マラドーナ	m a r a d o o n a	^ m a [ r a d o ] o n a $	0
 ja	乞食	k o j i k i	^ k o [ j i k i $	0
 ja	道場	d o o j o o	^ d o ] o j o o $	0
@@ -2174,7 +2174,7 @@ ja	リスク	r i s u k u	^ r i ] s u k u $	0
 ja	負債	f u s a i	^ f u [ s a i $	0
 ja	モチ	m o ch i	^ m o [ ch i $	0
 ja	ブロック	b u r o cl k u	^ b u [ r o ] cl k u $	0
-ja	乗り遅れる	n o r i o k u r e r u	^ n o [ r i o k u r e ] r u $	1
+ja	キャットフード	ky a cl t o f u u d o	^ ky a [ cl t o f u ] u d o $	1
 ja	事象	j i sh o o	^ j i [ sh o o $	0
 ja	メダリスト	m e d a r i s u t o	^ m e [ d a r i ] s u t o $	0
 ja	イヴ	i b u	^ i ] b u $	0
@@ -2191,24 +2191,24 @@ ja	到着	t o o ch a k u	^ t o [ o ch a k u $	0
 ja	ぬか	n u k a	^ n u ] k a $	0
 ja	ドラマティック	d o r a m a t i cl k u	^ d o [ r a m a t i ] cl k u $	0
 ja	決別	k e ts u b e ts u	^ k e [ ts u b e ts u $	0
-ja	そうしたら	s o o sh i t a r a	^ s o [ o sh i t a ] r a $	1
+ja	腹の中	h a r a n o n a k a	^ h a [ r a ] n o n a k a $	1
 ja	スタバ	s u t a b a	^ s u [ t a b a $	0
-ja	ボディビルダー	b o d i b i r u d a a	^ b o [ d i b i ] r u d a a $	1
+ja	持たさ	m o t a s a	^ m o [ t a ] s a $	1
 ja	ダル	d a r u	^ d a ] r u $	0
 ja	芹沢	s e r i z a w a	^ s e [ r i z a w a $	0
 ja	つくろ	ts u k u r o	^ ts u [ k u ] r o $	0
-ja	スマイルプリキュア	s u m a i r u p u r i ky u a	^ s u [ m a ] i r u # p u [ r i ky u a $	1
+ja	繰	k u	^ k u $	1
 ja	誘わ	s a s o w a	^ s a [ s o w a $	0
 ja	玉藻	t a m a m o	^ t a [ m a m o $	0
 ja	贈答	z o o t o o	^ z o [ o t o o $	0
 ja	短剣	t a N k e N	^ t a [ N k e N $	0
-ja	たと	t a t o	^ t a ] t o $	1
+ja	つながら	ts u n a g a r a	^ ts u [ n a g a r a $	1
 ja	與	a t a e	^ a ] t a e $	0
 ja	囲ま	k a k o m a	^ k a [ k o m a $	0
 ja	祝詞	n o r i t o	^ n o [ r i t o $	0
 ja	マツモトキヨシ	m a ts u m o t o k i y o sh i	^ m a [ ts u m o t o k i ] y o sh i $	0
 ja	持ちかけ	m o ch i k a k e	^ m o [ ch i k a k e $	0
-ja	人間らしい	n i N g e N r a sh i i	^ n i [ N g e N r a sh i ] i $	1
+ja	きゃ	ky a	^ ky a $	1
 ja	根回し	n e m a w a sh i	^ n e [ m a ] w a sh i $	0
 ja	ローゼン	r o o z e N	^ r o ] o z e N $	0
 ja	養殖	y o o sh o k u	^ y o [ o sh o k u $	0
@@ -2217,7 +2217,7 @@ ja	レッズ	r e cl z u	^ r e ] cl z u $	0
 ja	投打	t o o d a	^ t o ] o d a $	0
 ja	隠そ	k a k u s o	^ k a [ k u ] s o $	0
 ja	トクホ	t o k u h o	^ t o ] k u h o $	0
-ja	わが子	w a g a k o	^ w a ] g a k o $	1
+ja	ついて行っ	ts u i t e i cl	^ ts u ] i t e i cl $	1
 ja	チャゲ	ch a g e	^ ch a ] g e $	0
 ja	切実	s e ts u j i ts u	^ s e [ ts u j i ts u $	0
 ja	真麻	m a s a	^ m a ] s a $	0
@@ -2229,13 +2229,13 @@ ja	生家	s e e k a	^ s e ] e k a $	0
 ja	シリウス	sh i r i u s u	^ sh i ] r i u s u $	0
 ja	ラムジー	r a m u j i i	^ r a ] m u j i i $	0
 ja	サマーキャンプ	s a m a a ky a N p u	^ s a [ m a a ky a ] N p u $	1
-ja	どうにか	d o o n i k a	^ d o ] o n i k a $	1
+ja	レトロゲーム	r e t o r o g e e m u	^ r e [ t o r o g e ] e m u $	1
 ja	チュン	ch u N	^ ch u ] N $	0
-ja	ちょびっと	ch o b i cl t o	^ ch o [ b i ] cl t o $	1
+ja	見にくく	m i n i k u k u	^ m i [ n i k u ] k u $	1
 ja	雨風	a m e k a z e	^ a [ m e ] k a z e $	0
 ja	徴収	ch o o sh u u	^ ch o [ o sh u u $	0
 ja	走ろ	h a sh i r o	^ h a [ sh i ] r o $	0
-ja	預	a z u k a	^ a [ z u k a $	1
+ja	ジュウオウジャー	j u u o o j a a	^ j u [ u o ] o j a a $	1
 ja	周知	sh u u ch i	^ sh u ] u ch i $	0
 ja	隠喩	i N y u	^ i [ N y u $	0
 ja	近付く	ch i k a z u k u	^ ch i [ k a z u ] k u $	0
@@ -2244,13 +2244,13 @@ ja	まま	m a m a	^ m a [ m a $	0
 ja	歯応え	h a g o t a e	^ h a [ g o ] t a e $	0
 ja	開始	k a i sh i	^ k a [ i sh i $	0
 ja	和尚	o sh o o	^ o ] sh o o $	0
-ja	暴か	a b a k a	^ a [ b a ] k a $	1
+ja	役所広司	y a k u sh o k o o j i	^ y a [ k u sh o k o ] o j i $	1
 ja	頭骨	t o o k o ts u	^ t o ] o k o ts u $	0
 ja	フリック	f u r i cl k u	^ f u [ r i ] cl k u $	0
-ja	嫁い	t o ts u i	^ t o [ ts u ] i $	1
+ja	デク	d e k u	^ d e ] k u $	1
 ja	アプデ	a p u d e	^ a ] p u d e $	0
 ja	凶	ky o o	^ ky o ] o $	0
-ja	ミルキィホームズ	m i r u k i i h o o m u z u	^ m i ] r u k i i # h o ] o m u z u $	1
+ja	宝塚歌劇	t a k a r a z u k a k a g e k i	^ t a [ k a r a z u k a k a ] g e k i $	1
 ja	刺さり	s a s a r i	^ s a [ s a ] r i $	0
 ja	呼気	k o k i	^ k o ] k i $	0
 ja	リディ	r i d i	^ r i ] d i $	0
@@ -2267,7 +2267,7 @@ ja	冒さ	o k a s e s a	^ o [ k a ] s e s a $	0
 ja	猟奇	ry o o k i	^ ry o [ o k i $	0
 ja	たたみ	t a t a m i	^ t a [ t a m i $	0
 ja	絶景	z e cl k e e	^ z e [ cl k e e $	0
-ja	リト	r i t o	^ r i ] t o $	1
+ja	親等	sh i N t o o	^ sh i [ N t o o $	1
 ja	手伝え	t e ts u d a e	^ t e [ ts u d a ] e $	0
 ja	しゃぶれ	sh a b u r e	^ sh a [ b u ] r e $	0
 ja	括弧	k a cl k o	^ k a ] cl k o $	0
@@ -2287,15 +2287,15 @@ ja	合わす	a w a s u	^ a [ w a ] s u $	0
 ja	御座	o z a	^ o ] z a $	0
 ja	正答	s e e t o o	^ s e [ e t o o $	0
 ja	アワ	a w a	^ a ] w a $	0
-ja	飢魔	k a ts u e m a	^ k a [ ts u ] e # m a $	1
-ja	浸	h i t a	^ h i [ t a $	1
+ja	スーパーサイヤ	s u u p a a s a i y a	^ s u ] u p a a # s a ] i y a $	1
+ja	第六感	d a i r o cl k a N	^ d a ] i r o cl k a N $	1
 ja	酔う	y o u	^ y o ] u $	0
 ja	はやる	h a y a r u	^ h a [ y a ] r u $	0
 ja	手斧	ch o o n a	^ ch o [ o n a $	0
 ja	払お	h a r a o	^ h a [ r a ] o $	0
 ja	警備	k e e b i	^ k e ] e b i $	0
 ja	裏面	r i m e N	^ r i [ m e N $	0
-ja	何となく	n a N t o n a k u	^ n a [ N t o n a ] k u $	1
+ja	なっちゃん	n a cl ch a N	^ n a ] cl ch a N $	1
 ja	技巧	g i k o o	^ g i [ k o o $	0
 ja	見とれ	m i t o r e	^ m i [ t o r e $	0
 ja	スタンス	s u t a N s u	^ s u [ t a ] N s u $	0
@@ -2317,9 +2317,9 @@ ja	レダ	r e d a	^ r e ] d a $	0
 ja	チェシャ	ch e sh a	^ ch e ] sh a $	0
 ja	薪	t a k i g i	^ t a [ k i g i $	0
 ja	半休	h a N ky u u	^ h a [ N ky u u $	0
-ja	してやれ	sh i t e y a r e	^ sh i [ t e y a ] r e $	1
+ja	祓魔	h a r a i m a	^ h a [ r a i ] m a $	1
 ja	潰せる	ts u b u s e r u	^ ts u [ b u s e r u $	0
-ja	アダルトビデオ	a d a r u t o b i d e o	^ a [ d a r u t o b i ] d e o $	1
+ja	ベ	b e	^ b e $	1
 ja	東京ドーム	t o o ky o o d o o m u	^ t o [ o ky o o d o ] o m u $	0
 ja	並み	n a m i	^ n a [ m i $	0
 ja	効い	k i i	^ k i [ i $	0
@@ -2329,10 +2329,10 @@ ja	貸与	t a i y o	^ t a ] i y o $	0
 ja	チュニジア	ch u n i j i a	^ ch u [ n i j i a $	0
 ja	打撲	d a b o k u	^ d a [ b o k u $	0
 ja	道士	d o o sh i	^ d o ] o sh i $	0
-ja	ぇよ	e y o	^ e ] y o $	1
+ja	ぱっと	p a cl t o	^ p a ] cl t o $	1
 ja	客船	ky a k u s e N	^ ky a [ k u s e N $	0
 ja	穣	m i n o r u	^ m i [ n o r u $	0
-ja	シレン	sh i r e N	^ sh i # r e ] N $	1
+ja	某社	b o o sh a	^ b o [ o sh a $	1
 ja	タチ	t a ch i	^ t a ] ch i $	0
 ja	ヤラ	y a r a	^ y a # r a $	0
 ja	海王	k a i o o	^ k a [ i o ] o $	0
@@ -2357,24 +2357,24 @@ ja	磯崎	i s o z a k i	^ i [ s o z a k i $	0
 ja	ろう者	r o o sh a	^ r o ] o sh a $	0
 ja	絵本	e h o N	^ e [ h o ] N $	0
 ja	信介	sh i N s u k e	^ sh i ] N s u k e $	0
-ja	ジュウオウジャー	j u u o o j a a	^ j u [ u o ] o j a a $	1
+ja	東大和	h i g a sh i y a m a t o	^ h i [ g a sh i y a ] m a t o $	1
 ja	よろ	y o r o	^ y o ] r o $	0
 ja	中共	ch u u ky o o	^ ch u [ u ky o o $	0
 ja	亀甲	k i cl k o o	^ k i [ cl k o o $	0
 ja	俗称	z o k u sh o o	^ z o [ k u sh o o $	0
-ja	済まない	s u m a n a i	^ s u [ m a n a i $	1
+ja	ガラス張り	g a r a s u b a r i	^ g a [ r a s u b a r i $	1
 ja	窓辺	m a d o b e	^ m a [ d o b e $	0
 ja	振るわ	f u r u w a	^ f u [ r u w a $	0
-ja	こまん	k o m a N	^ k o [ m a ] N $	1
+ja	ぱみゅぱみゅ	p a my u p a py u	^ p a ] my u p a py u $	1
 ja	さかな	s a k a n a	^ s a [ k a n a $	0
-ja	差さ	s a s a	^ s a ] s a $	1
+ja	なむ	n a m u	^ n a ] m u $	1
 ja	おばさん	o b a s a N	^ o [ b a s a N $	1
 ja	高圧	k o o a ts u	^ k o [ o a ts u $	0
 ja	フォト	f o t o	^ f o ] t o $	0
 ja	ヘアー	h e a a	^ h e ] a a $	0
 ja	スターウォーズ	s u t a a w o o z u	^ s u [ t a a ] w o o z u $	0
 ja	質感	sh i ts u k a N	^ sh i [ ts u k a N $	0
-ja	もうこ	m o o k o	^ m o ] o # k o $	1
+ja	ほんで	h o N d e	^ h o [ N d e $	1
 ja	ひっくり返す	h i cl k u r i k a e s u	^ h i [ cl k u r i k a ] e s u $	0
 ja	提灯	ch o o ch i N	^ ch o [ o ch i ] N $	0
 ja	スタンバイ	s u t a N b a i	^ s u [ t a ] N b a i $	0
@@ -2382,13 +2382,13 @@ ja	回る	m a w a r u	^ m a [ w a r u $	0
 ja	ストリング	s u t o r i N g u	^ s u [ t o r i ] N g u $	0
 ja	独奏	d o k u s o o	^ d o [ k u s o o $	0
 ja	フォートナイト	f o o t o n a i t o	^ f o [ o t o n a ] i t o $	1
-ja	おいで	o i d e	^ o [ i d e $	1
+ja	ゲストルーム	g e s u t o r u u m u	^ g e [ s u t o r u ] u m u $	1
 ja	欠乏	k e ts u b o o	^ k e [ ts u b o o $	0
 ja	ピンサロ	p i N s a r o	^ p i [ N s a r o $	0
 ja	住吉	s u m i y o sh i	^ s u [ m i ] y o sh i $	0
-ja	キター	k i t a a	^ k i ] t a a $	1
-ja	沖縄タイムス	o k i n a w a t a i m u s u	^ o [ k i n a w a t a ] i m u s u $	1
-ja	ふんだんに	f u N d a N n i	^ f u [ N d a N n i $	1
+ja	断崖絶壁	d a N g a i z e cl p e k i	^ d a [ N g a i z e cl p e k i $	1
+ja	行き渡る	i k i w a t a r u	^ i [ k i w a t a ] r u $	1
+ja	こういう	k o o y u u	^ k o [ o y u u $	1
 ja	職歴	sh o k u r e k i	^ sh o [ k u r e k i $	0
 ja	マラ	m a r a	^ m a [ r a $	0
 ja	泣け	n a k e	^ n a [ k e $	0
@@ -2396,14 +2396,14 @@ ja	感触	k a N sh o k u	^ k a [ N sh o k u $	0
 ja	クロス	k u r o s u	^ k u ] r o s u $	0
 ja	盗ん	n u s u N	^ n u [ s u ] N $	0
 ja	コラーゲン	k o r a a g e N	^ k o [ r a ] a g e N $	0
-ja	ままならない	m a m a n a r a n a i	^ m a [ m a n a r a ] n a i $	1
+ja	次い	j i i	^ j i ] i $	1
 ja	しん	sh i N	^ sh i ] N $	0
 ja	いたっ	i t a cl	^ i [ t a ] cl $	0
-ja	テカ	t e k a	^ t e # k a $	1
+ja	リトルバスターズ	r i t o r u b a s u t a a z u	^ r i [ t o r u b a ] s u t a a z u $	1
 ja	難題	n a N d a i	^ n a [ N d a i $	0
 ja	次代	j i d a i	^ j i ] d a i $	0
 ja	ミュール	my u u r u	^ my u ] u r u $	0
-ja	コインロッカー	k o i N r o cl k a a	^ k o [ i N r o ] cl k a a $	1
+ja	劇団四季	g e k i d a N sh i k i	^ g e [ k i d a N sh i ] k i $	1
 ja	好機	k o o k i	^ k o ] o k i $	0
 ja	北京	p e k i N	^ p e ] k i N $	0
 ja	愛し合う	a i sh i a u	^ a [ i sh i a ] u $	0
@@ -2421,11 +2421,11 @@ ja	釣れ	ts u r e	^ ts u [ r e $	0
 ja	佐々木	s a s a k i	^ s a [ s a k i $	0
 ja	案の定	a N n o j o o	^ a [ N n o ] j o o $	0
 ja	曾孫	s o o s o N	^ s o [ o s o N $	0
-ja	お断り	o k o t o w a r i	^ o [ k o t o w a r i $	1
+ja	母上	h a h a u e	^ h a [ h a ] u e $	1
 ja	正確	s e e k a k u	^ s e [ e k a k u $	0
 ja	中務	n a k a ts u k a s a	^ n a [ k a ts u ] k a s a $	0
 ja	受け取り	u k e t o r i	^ u [ k e t o r i $	0
-ja	すらっと	s u r a cl t o	^ s u [ r a ] cl t o $	1
+ja	心神喪失	sh i N sh i N s o o sh i ts u	^ sh i [ N sh i N s o o sh i ts u $	1
 ja	カタリナ	k a t a r i n a	^ k a [ t a r i n a $	0
 ja	法要	h o o y o o	^ h o [ o y o o $	0
 ja	アスパラ	a s u p a r a	^ a [ s u p a r a $	0
@@ -2445,22 +2445,22 @@ ja	ハカセ	h a k a s e	^ h a ] k a s e $	0
 ja	ガリガリ	g a r i g a r i	^ g a ] r i g a r i $	0
 ja	支給	sh i ky u u	^ sh i [ ky u u $	0
 ja	ラグビー	r a g u b i i	^ r a ] g u b i i $	0
-ja	見つから	m i ts u k a r a	^ m i [ ts u k a r a $	1
+ja	ドームツアー	d o o m u ts u a a	^ d o [ o m u ts u ] a a $	1
 ja	突き落とす	ts u k i o t o s u	^ ts u [ k i o t o ] s u $	0
 ja	乗っかり	n o cl k a r i	^ n o [ cl k a r i $	0
 ja	ブレイディ	b u r e i d i	^ b u [ r e ] i d i $	0
 ja	っと	cl t o	^ cl [ t o $	0
 ja	一代	i ch i d a i	^ i [ ch i ] d a i $	1
 ja	面白かっ	o m o sh i r o k a cl	^ o [ m o sh i r o ] k a cl $	0
-ja	ならば	n a r a b a	^ n a ] r a b a $	1
+ja	じいさん	j i i s a N	^ j i ] i s a N $	1
 ja	撤収	t e cl sh u u	^ t e [ cl sh u u $	0
 ja	キケン	k i k e N	^ k i [ k e N $	0
 ja	肢	sh i	^ sh i $	0
 ja	カスタマー	k a s u t a m a a	^ k a ] s u t a m a a $	0
-ja	オナニスト	o n a n i s u t o	^ o [ n a n i ] s u t o $	1
+ja	セ	s e	^ s e $	1
 ja	おちょくっ	o ch o k u cl	^ o [ ch o k u ] cl $	0
 ja	浩太郎	k o o t a r o o	^ k o [ o t a r o o $	0
-ja	六	r o k u	^ r o [ k u $	1
+ja	二人称	n i n i N sh o o	^ n i [ n i ] N sh o o $	1
 ja	ドタバタ	d o t a b a t a	^ d o ] t a b a t a $	0
 ja	医学	i g a k u	^ i ] g a k u $	0
 ja	オートマ	o o t o m a	^ o [ o t o m a $	0
@@ -2468,7 +2468,7 @@ ja	九重	k o k o n o e	^ k o [ k o n o ] e $	0
 ja	研い	m i g a i	^ m i [ g a i $	0
 ja	精鋭	s e e e e	^ s e [ e e e $	0
 ja	紅	b e n i	^ b e ] n i $	0
-ja	動きだし	u g o k i d a sh i	^ u [ g o k i d a ] sh i $	1
+ja	あさの	a s a n o	^ a ] s a n o $	1
 ja	オン	o N	^ o ] N $	0
 ja	ヌケ	n u k e	^ n u [ k e $	0
 ja	授	j u	^ j u $	0
@@ -2483,12 +2483,12 @@ ja	クリストフ	k u r i s u t o f u	^ k u [ r i s u ] t o f u $	0
 ja	犬歯	k e N sh i	^ k e ] N sh i $	0
 ja	家老	k a r o o	^ k a [ r o o $	0
 ja	飛ば	t o b a	^ t o [ b a $	0
-ja	キマ	k i m a	^ k i ] m a $	1
+ja	爆誕	b a k u t a N	^ b a ] k u # t a ] N $	1
 ja	拡充	k a k u j u u	^ k a [ k u j u u $	0
 ja	振り向い	f u r i m u i	^ f u [ r i m u ] i $	0
 ja	母体	b o t a i	^ b o [ t a i $	0
 ja	白眼	sh i r o m e	^ sh i [ r o ] m e $	0
-ja	ファンタスティック・ビースト	f a N t a s u t i cl k u b i i s u t o	^ f a [ N t a s u t i ] cl k u _ b i ] i s u t o $	1
+ja	じかに	j i k a n i	^ j i ] k a n i $	1
 ja	バタフライ	b a t a f u r a i	^ b a ] t a f u r a i $	0
 ja	北星	h o k u s e e	^ h o ] k u s e e $	0
 ja	田口	t a g u ch i	^ t a ] g u ch i $	0
@@ -2500,13 +2500,13 @@ ja	筐	k a t a m i	^ k a [ t a m i $	0
 ja	ダクソ	d a k u s o	^ d a # k u [ s o $	0
 ja	群衆	g u N sh u u	^ g u [ N sh u u $	0
 ja	パブリッシャー	p a b u r i cl sh a a	^ p a [ b u r i ] cl sh a a $	0
-ja	クトゥルー	k u t u r u u	^ k u ] t u r u u $	1
-ja	和洋折衷	w a y o o s e cl ch u u	^ w a [ y o o s e ] cl ch u u $	1
+ja	いっぺんに	i cl p e N n i	^ i [ cl p e ] N n i $	1
+ja	シュレック	sh u r e cl k u	^ sh u ] r e cl k u $	1
 ja	見逃し	m i n o g a sh i	^ m i [ n o g a sh i $	0
 ja	風雨	f u u u	^ f u ] u u $	0
 ja	言い残し	i i n o k o sh i	^ i [ i n o k o ] sh i $	0
 ja	記事	k i j i	^ k i ] j i $	0
-ja	ック	cl k u	^ cl [ k u $	1
+ja	チルノ	ch i r u n o	^ ch i ] r u n o $	1
 ja	バラック	b a r a cl k u	^ b a [ r a ] cl k u $	0
 ja	エマーソン	e m a a s o N	^ e [ m a ] a s o N $	0
 ja	榎田	e n o k i d a	^ e [ n o k i d a $	0
@@ -2514,7 +2514,7 @@ ja	護る	m a m o r u	^ m a [ m o ] r u $	0
 ja	めざせ	m e z a s e	^ m e [ z a ] s e $	0
 ja	ココア	k o k o a	^ k o ] k o a $	0
 ja	アステカ	a s u t e k a	^ a [ s u t e k a $	0
-ja	シュレック	sh u r e cl k u	^ sh u ] r e cl k u $	1
+ja	ひふみ	h i f u m i	^ h i [ f u m i $	1
 ja	久しぶり	h i s a sh i b u r i	^ h i [ s a sh i b u r i $	0
 ja	障害	sh o o g a i	^ sh o [ o g a i $	0
 ja	痛く	i t a k u	^ i [ t a ] k u $	0
@@ -2530,7 +2530,7 @@ ja	好物	k o o b u ts u	^ k o ] o b u ts u $	0
 ja	悪性	a k u s e e	^ a [ k u s e e $	0
 ja	マサイ	m a s a i	^ m a [ s a i $	0
 ja	ターキー	t a a k i i	^ t a ] a k i i $	0
-ja	あさき	a s a k i	^ a ] s a k i $	1
+ja	赤ずきん	a k a z u k i N	^ a [ k a z u ] k i N $	1
 ja	ギニア	g i n i a	^ g i ] n i a $	0
 ja	うさぎ	u s a g i	^ u [ s a g i $	0
 ja	くじら	k u j i r a	^ k u [ j i r a $	0
@@ -2542,7 +2542,7 @@ ja	美奈	m i n a	^ m i ] n a $	0
 ja	力作	r i k i s a k u	^ r i [ k i s a k u $	0
 ja	改まっ	a r a t a m a cl	^ a [ r a t a m a ] cl $	0
 ja	睨ま	n i r a m a	^ n i [ r a ] m a $	0
-ja	そういった	s o o i cl t a	^ s o [ o i cl t a $	1
+ja	雪月花	s e ts u g e cl k a	^ s e [ ts u g e ] cl k a $	1
 ja	微力	b i ry o k u	^ b i [ ry o k u $	0
 ja	無料	m u ry o o	^ m u [ ry o o $	0
 ja	杵築	k i ts u k i	^ k i ] ts u k i $	0
@@ -2559,7 +2559,7 @@ ja	根岸線	n e g i sh i s e N	^ n e [ g i sh i s e N $	1
 ja	慶大	k e e d a i	^ k e [ e d a i $	0
 ja	病院	by o o i N	^ by o [ o i N $	0
 ja	最優秀	s a i y u u sh u u	^ s a [ i y u ] u sh u u $	0
-ja	まことに	m a k o t o n i	^ m a [ k o t o n i $	1
+ja	じつに	j i ts u n i	^ j i [ ts u ] n i $	1
 ja	越え	k o e	^ k o [ e $	0
 ja	妃	h i	^ h i $	0
 ja	東門	h i g a sh i m o N	^ h i [ g a sh i m o N $	0
@@ -2568,7 +2568,7 @@ ja	大須	o o s u	^ o ] o s u $	0
 ja	大岩	o o i w a	^ o [ o i w a $	0
 ja	井	i	^ i $	0
 ja	まねき	m a n e k i	^ m a [ n e k i $	0
-ja	裂	k i r e	^ k i ] r e $	1
+ja	関東大震災	k a N t o o d a i sh i N s a i	^ k a [ N t o o d a i sh i ] N s a i $	1
 ja	咎	t o g a m e	^ t o ] g a m e $	0
 ja	受かっ	u k a cl	^ u [ k a ] cl $	0
 ja	混雑	k o N z a ts u	^ k o ] N z a ts u $	0
@@ -2579,12 +2579,12 @@ ja	ディスカウント	d i s u k a u N t o	^ d i [ s u k a ] u N t o $	0
 ja	背け	s o m u k e	^ s o [ m u k e $	0
 ja	ひんやり	h i N y a r i	^ h i [ N y a ] r i $	0
 ja	みつけ	m i ts u k e	^ m i [ ts u k e $	0
-ja	繰	k u	^ k u $	1
+ja	あんなふうに	a N n a f u u n i	^ a [ N n a f u ] u n i $	1
 ja	ノリ	n o r i	^ n o [ r i $	0
 ja	光子	k o o sh i	^ k o ] o sh i $	0
 ja	仮定	k a t e e	^ k a [ t e e $	0
 ja	驚く	o d o r o k u	^ o [ d o r o ] k u $	0
-ja	ぁい	a i	^ a ] i $	1
+ja	スガシカオ	s u g a sh i k a o	^ s u [ g a ] sh i # k a ] o $	1
 ja	地形	ch i k e e	^ ch i [ k e e $	0
 ja	省い	h a b u i	^ h a [ b u ] i $	0
 ja	なぁ	n a a	^ n a ] a $	0
@@ -2601,7 +2601,7 @@ ja	輩	t o m o g a r a	^ t o [ m o g a r a $	0
 ja	丁寧	t e e n e e	^ t e ] e n e e $	0
 ja	須藤	s u t o o	^ s u ] t o o $	0
 ja	公邸	k o o t e e	^ k o [ o t e e $	0
-ja	宝塚歌劇	t a k a r a z u k a k a g e k i	^ t a [ k a r a z u k a k a ] g e k i $	1
+ja	パネェ	p a n e e	^ p a ] n e e $	1
 ja	抑制	y o k u s e e	^ y o [ k u s e e $	0
 ja	構造	k o o z o o	^ k o [ o z o o $	0
 ja	歩い	a r u i	^ a [ r u ] i $	0
@@ -2610,10 +2610,10 @@ ja	奏法	s o o h o o	^ s o [ o h o o $	0
 ja	かたまり	k a t a m a r i	^ k a [ t a m a r i $	0
 ja	コールサイン	k o o r u s a i N	^ k o [ o r u s a ] i N $	0
 ja	当校	t o o k o o	^ t o ] o k o o $	0
-ja	ハクビシン	h a k u b i sh i N	^ h a # k u [ b i # sh i ] N $	1
+ja	キセ	k i s e	^ k i ] s e $	1
 ja	ヘイト	h e i t o	^ h e ] i t o $	0
 ja	けん制	k e N s e e	^ k e [ N s e e $	0
-ja	いたたまれない	i t a t a m a r e n a i	^ i [ t a t a m a r e ] n a i $	1
+ja	何一つ	n a n i h i t o ts u	^ n a ] n i h i t o ts u $	1
 ja	採り入れ	t o r i i r e	^ t o [ r i i r e $	0
 ja	落とし穴	o t o sh i a n a	^ o [ t o sh i ] a n a $	0
 ja	溜め込む	t a m e k o m u	^ t a [ m e k o ] m u $	0
@@ -2624,10 +2624,10 @@ ja	亀戸	k a m e i d o	^ k a [ m e ] i d o $	0
 ja	ライバル	r a i b a r u	^ r a ] i b a r u $	0
 ja	快速	k a i s o k u	^ k a [ i s o k u $	0
 ja	出っ張り	d e cl p a r i	^ d e [ cl p a r i $	0
-ja	勝ち抜い	k a ch i n u i	^ k a [ ch i n u i $	1
+ja	オマ	o m a	^ o ] m a $	1
 ja	ポロリ	p o r o r i	^ p o [ r o ] r i $	0
 ja	慈	i ts u k u sh i b i	^ i [ ts u k u sh i b i $	0
-ja	ゃっ	y a cl	^ y a [ cl $	1
+ja	ヒャダイン	hy a d a i N	^ hy a # d a ] i N $	1
 ja	がたく	g a t a k u	^ g a [ t a ] k u $	0
 ja	水玉	m i z u t a m a	^ m i [ z u t a m a $	0
 ja	着任	ch a k u n i N	^ ch a [ k u n i N $	0
@@ -2656,7 +2656,7 @@ ja	想い出	o m o i d e	^ o [ m o i d e $	0
 ja	入谷	i r i y a	^ i ] r i y a $	0
 ja	諸説	sh o s e ts u	^ sh o ] s e ts u $	0
 ja	木更津	k i s a r a z u	^ k i [ s a r a z u $	0
-ja	サザエさん	s a z a e s a N	^ s a ] z a e s a N $	1
+ja	お祈り	o i n o r i	^ o [ i n o r i $	1
 ja	継ぎ足し	ts u g i t a sh i	^ ts u [ g i t a sh i $	0
 ja	ピジョン	p i j o N	^ p i ] j o N $	0
 ja	天蓋	t e N g a i	^ t e [ N g a i $	0
@@ -2671,10 +2671,10 @@ ja	吸収	ky u u sh u u	^ ky u [ u sh u u $	0
 ja	咽	n o d o	^ n o ] d o $	0
 ja	こじら	k o j i r a	^ k o [ j i ] r a $	0
 ja	聞	k i k i	^ k i [ k i $	0
-ja	よくもまあ	y o k u m o m a a	^ y o [ k u m o m a a $	1
-ja	アウトレイジ	a u t o r e i j i	^ a ] u t o # r e ] i j i $	1
+ja	いた事	i t a k o t o	^ i [ t a k o t o $	1
+ja	分の	b u N n o	^ b u ] N n o $	1
 ja	からす	k a r a s u	^ k a [ r a s u $	0
-ja	大阪桐蔭	o o s a k a t o o i N	^ o [ o s a k a t o ] o i N $	1
+ja	かばい	k a b a i	^ k a [ b a ] i $	1
 ja	バウンド	b a u N d o	^ b a [ u N d o $	0
 ja	律	r i ts u	^ r i ] ts u $	0
 ja	ムスコ	m u s u k o	^ m u [ s u k o $	0
@@ -2684,14 +2684,14 @@ ja	志帆	sh i h o	^ sh i ] h o $	0
 ja	キャンディーズ	ky a N d i i z u	^ ky a ] N d i i z u $	0
 ja	架け	k a k e	^ k a [ k e $	0
 ja	レーティング	r e e t i N g u	^ r e ] e t i N g u $	0
-ja	一昨年	i cl s a k u n e N	^ i [ cl s a k u n e N $	1
+ja	人達	h i t o t a ch i	^ h i [ t o ] t a ch i $	1
 ja	サト	s a t o	^ s a ] t o $	0
 ja	押し出す	o sh i d a s u	^ o [ sh i d a ] s u $	0
 ja	うねる	u n e r u	^ u [ n e ] r u $	0
 ja	立てろ	t a t e r o	^ t a [ t e ] r o $	0
 ja	寄宿舎	k i sh u k u sh a	^ k i [ sh u k u ] sh a $	0
 ja	せこい	s e k o i	^ s e [ k o ] i $	0
-ja	使い慣れ	ts u k a i n a r e	^ ts u [ k a i n a r e $	1
+ja	一人称	i ch i n i N sh o o	^ i [ ch i n i ] N sh o o $	1
 ja	千代子	ch i y o k o	^ ch i [ y o k o $	0
 ja	御所	g o sh o	^ g o ] sh o $	0
 ja	名乗り出る	n a n o r i d e r u	^ n a [ n o r i d e ] r u $	0
@@ -2710,9 +2710,9 @@ ja	宗	s o o	^ s o ] o $	0
 ja	延びる	n o b i r u	^ n o [ b i ] r u $	0
 ja	事物	j i b u ts u	^ j i ] b u ts u $	0
 ja	スクリーニング	s u k u r i i n i N g u	^ s u [ k u r i ] i n i N g u $	0
-ja	已	y a m e	^ y a [ m e $	1
+ja	やしろ	y a sh i r o	^ y a ] sh i r o $	1
 ja	君達	k i m i t a ch i	^ k i [ m i ] t a ch i $	0
-ja	ヱ	e	^ e $	1
+ja	ドッ	d o cl	^ d o ] cl $	1
 ja	喫茶店	k i cl s a t e N	^ k i [ cl s a t e N $	0
 ja	歳時記	s a i j i k i	^ s a [ i j i ] k i $	0
 ja	衛門	e m o N	^ e ] m o N $	0
@@ -2728,17 +2728,17 @@ ja	常呂	t o k o r o	^ t o [ k o r o $	0
 ja	誤植	g o sh o k u	^ g o [ sh o k u $	0
 ja	対称	t a i sh o o	^ t a [ i sh o o $	0
 ja	王妃	o o h i	^ o ] o h i $	0
-ja	トランスジェンダー	t o r a N s u j e N d a a	^ t o [ r a N s u j e ] N d a a $	1
+ja	ウルヴァリン	u r u b a r i N	^ u ] r u # b a ] r i N $	1
 ja	シャルドネ	sh a r u d o n e	^ sh a [ r u d o n e $	0
 ja	らん	r a N	^ r a ] N $	0
-ja	朝鮮半島	ch o o s e N h a N t o o	^ ch o [ o s e N h a ] N t o o $	1
+ja	まことに	m a k o t o n i	^ m a [ k o t o n i $	1
 ja	九州	ky u u sh u u	^ ky u ] u sh u u $	0
 ja	エクソシスト	e k u s o sh i s u t o	^ e [ k u s o sh i ] s u t o $	0
 ja	荷	n i	^ n i $	0
 ja	教祖	ky o o s o	^ ky o ] o s o $	0
 ja	鳥獣	ch o o j u u	^ ch o [ o j u u $	0
 ja	働く	h a t a r a k u	^ h a [ t a r a k u $	0
-ja	非の打ち所	h i n o u ch i d o k o r o	^ h i ] n o # u [ ch i d o k o r o $	1
+ja	謹んで	ts u ts u sh i N d e	^ ts u [ ts u sh i ] N d e $	1
 ja	願いごと	n e g a i g o t o	^ n e [ g a i g o t o $	0
 ja	在住	z a i j u u	^ z a [ i j u u $	0
 ja	ゥ	u	^ u $	0
@@ -2749,7 +2749,7 @@ ja	客数	ky a k u s u u	^ ky a [ k u s u ] u $	0
 ja	呼ば	y o b a	^ y o [ b a $	0
 ja	カグヤ	k a g u y a	^ k a ] g u y a $	0
 ja	レイトショー	r e i t o sh o o	^ r e [ i t o ] sh o o $	0
-ja	お送り	o o k u r i	^ o [ o k u r i $	1
+ja	おいで	o i d e	^ o [ i d e $	1
 ja	ゆるく	y u r u k u	^ y u [ r u ] k u $	0
 ja	インベーダー	i N b e e d a a	^ i [ N b e ] e d a a $	0
 ja	戻し	m o d o sh i	^ m o [ d o ] sh i $	0
@@ -2769,9 +2769,9 @@ ja	思い付く	o m o i ts u k u	^ o [ m o i ts u ] k u $	0
 ja	養っ	y a sh i n a cl	^ y a [ sh i n a cl $	0
 ja	銀幕	g i N m a k u	^ g i [ N m a k u $	0
 ja	健次郎	k e N j i r o o	^ k e [ N j i r o o $	0
-ja	コミコミ	k o m i k o m i	^ k o [ m i k o m i $	1
+ja	ソフレ	s o f u r e	^ s o [ f u r e $	1
 ja	ペスト	p e s u t o	^ p e ] s u t o $	0
-ja	色濃く	i r o k o k u	^ i [ r o k o ] k u $	1
+ja	してやれ	sh i t e y a r e	^ sh i [ t e y a ] r e $	1
 ja	通告	ts u u k o k u	^ ts u [ u k o k u $	0
 ja	バアル	b a a r u	^ b a ] a r u $	0
 ja	ポエム	p o e m u	^ p o ] e m u $	0
@@ -2781,16 +2781,16 @@ ja	つかえ	ts u k a e	^ ts u [ k a e $	0
 ja	死去	sh i ky o	^ sh i ] ky o $	0
 ja	ビハインド	b i h a i N d o	^ b i [ h a ] i N d o $	0
 ja	鬱陶しい	u cl t o o sh i i	^ u [ cl t o o sh i ] i $	0
-ja	出し切っ	d a sh i k i cl	^ d a [ sh i k i ] cl $	1
-ja	四角形	sh i k a cl k e e	^ sh i [ k a ] cl k e e $	1
+ja	お宝	o t a k a r a	^ o [ t a k a r a $	1
+ja	れっきとした	r e cl k i t o sh i t a	^ r e [ cl k i t o sh i t a $	1
 ja	磨り	s u r i	^ s u ] r i $	0
 ja	七福神	sh i ch i f u k u j i N	^ sh i [ ch i f u k u ] j i N $	0
-ja	バカッター	b a k a cl t a a	^ b a # k a ] cl t a a $	1
+ja	お作り	o ts u k u r i	^ o [ ts u k u r i $	1
 ja	ギロチン	g i r o ch i N	^ g i [ r o ch i N $	0
 ja	色物	i r o m o n o	^ i [ r o ] m o n o $	0
 ja	定規	j o o g i	^ j o ] o g i $	0
 ja	鴨	k a m o	^ k a ] m o $	0
-ja	お隣	o t o n a r i	^ o [ t o n a r i $	1
+ja	でか	d e k a	^ d e ] k a $	1
 ja	バスケス	b a s u k e s u	^ b a ] s u k e s u $	0
 ja	大国	t a i k o k u	^ t a [ i k o k u $	0
 ja	ブルゴーニュ	b u r u g o o ny u	^ b u [ r u g o ] o ny u $	0
@@ -2808,8 +2808,8 @@ ja	お湯	o y u	^ o [ y u $	1
 ja	シェ	sh e	^ sh e $	0
 ja	なんらかの	n a N r a k a n o	^ n a [ N r a k a ] n o $	1
 ja	ベンツ	b e N ts u	^ b e ] N ts u $	0
-ja	取り続け	t o r i ts u z u k e	^ t o [ r i ts u z u k e $	1
-ja	キタサンブラック	k i t a s a N b u r a cl k u	^ k i [ t a s a N b u r a ] cl k u $	1
+ja	まっさきに	m a cl s a k i n i	^ m a [ cl s a ] k i n i $	1
+ja	済まない	s u m a n a i	^ s u [ m a n a i $	1
 ja	ハヤテ	h a y a t e	^ h a [ y a t e $	0
 ja	ガリバー	g a r i b a a	^ g a [ r i ] b a a $	0
 ja	後輩	k o o h a i	^ k o [ o h a i $	0
@@ -2817,32 +2817,32 @@ ja	タイトスカート	t a i t o s u k a a t o	^ t a [ i t o s u k a ] a t o $
 ja	マサキ	m a s a k i	^ m a [ s a k i $	0
 ja	ふ	f u	^ f u $	0
 ja	クリント	k u r i N t o	^ k u [ r i ] N t o $	0
-ja	お年	o t o sh i	^ o [ t o sh i $	1
-ja	ヤベェ	y a b e e	^ y a ] b e e $	1
+ja	ふじこ	f u j i k o	^ f u ] j i k o $	1
+ja	揃	s o r o i	^ s o [ r o ] i $	1
 ja	レーニン	r e e n i N	^ r e ] e n i N $	0
 ja	譲っ	y u z u cl	^ y u [ z u cl $	0
 ja	たどりつい	t a d o r i ts u i	^ t a [ d o r i ts u ] i $	0
 ja	排出	h a i sh u ts u	^ h a [ i sh u ts u $	0
 ja	ぷれ	p u r e	^ p u ] r e $	1
-ja	ゅら	y u r a	^ y u ] r a $	1
+ja	つまんない	ts u m a N n a i	^ ts u [ m a ] N n a i $	1
 ja	漢語	k a N g o	^ k a [ N g o $	0
 ja	蹴っ	k e cl	^ k e ] cl $	0
-ja	さいき	s a i k i	^ s a [ i k i $	1
-ja	まろん	m a r o N	^ m a ] r o N $	1
+ja	ってか	cl t e k a	^ cl [ t e ] k a $	1
+ja	那	a n o	^ a [ n o $	1
 ja	リダイレクト	r i d a i r e k u t o	^ r i [ d a ] i r e k u t o $	0
 ja	均衡	k i N k o o	^ k i [ N k o o $	0
 ja	通る	t o o r u	^ t o ] o r u $	0
 ja	法医学	h o o i g a k u	^ h o [ o i ] g a k u $	0
 ja	良かれ	y o k a r e	^ y o ] k a r e $	0
 ja	まったり	m a cl t a r i	^ m a [ cl t a ] r i $	0
-ja	一時	i ch i j i	^ i [ ch i ] j i $	1
-ja	じかに	j i k a n i	^ j i ] k a n i $	1
+ja	内務省	n a i m u sh o o	^ n a [ i m u ] sh o o $	1
+ja	トリンドル	t o r i N d o r u	^ t o [ r i N # d o ] r u $	1
 ja	飼養	sh i y o o	^ sh i [ y o o $	0
 ja	ロデオ	r o d e o	^ r o ] d e o $	0
 ja	ヨン	y o N	^ y o ] N $	0
 ja	ジェイムズ	j e e m u z u	^ j e ] e m u z u $	0
-ja	だけど	d a k e d o	^ d a ] k e d o $	1
-ja	継が	ts u g i g a	^ ts u [ g i g a $	1
+ja	あさき	a s a k i	^ a ] s a k i $	1
+ja	お昼	o h i r u	^ o [ h i ] r u $	1
 ja	コンパス	k o N p a s u	^ k o ] N p a s u $	0
 ja	ヘモグロビン	h e m o g u r o b i N	^ h e [ m o g u r o ] b i N $	0
 ja	クォーター	kw o o t a a	^ kw o [ o t a a $	0
@@ -2859,18 +2859,18 @@ ja	真野	m a n o	^ m a [ n o $	0
 ja	ヘルシング	h e r u sh i N g u	^ h e [ r u sh i ] N g u $	0
 ja	アトランタ	a t o r a N t a	^ a [ t o r a ] N t a $	0
 ja	種類	sh u r u i	^ sh u ] r u i $	0
-ja	値する	a t a i s u r u	^ a [ t a i s u r u $	1
-ja	兼ね	k a n e	^ k a [ n e $	1
+ja	横浜ベイスターズ	y o k o h a m a b e i s u t a a z u	^ y o [ k o h a m a b e ] i s u t a a z u $	1
+ja	ーマジ	m a j i	^ m a [ j i $	1
 ja	文鳥	b u N ch o o	^ b u [ N ch o o $	0
 ja	コヨーテ	k o y o o t e	^ k o [ y o ] o t e $	0
 ja	淡く	a w a k u	^ a [ w a ] k u $	0
 ja	ナイキ	n a i k i	^ n a ] i k i $	0
 ja	ティリオン	t i r i o N	^ t i # r i ] o N $	1
-ja	やしろ	y a sh i r o	^ y a ] sh i r o $	1
+ja	まね	m a n e	^ m a ] n e $	1
 ja	リート	r i i t o	^ r i ] i t o $	0
 ja	事務所	j i m u sh o	^ j i [ m u ] sh o $	0
 ja	デュアル	dy u a r u	^ dy u ] a r u $	0
-ja	気に入ら	k i n i i r a	^ k i [ n i i ] r a $	1
+ja	ジャンプコミックス	j a N p u k o m i cl k u s u	^ j a [ N p u k o ] m i cl k u s u $	1
 ja	クララ	k u r a r a	^ k u ] r a r a $	0
 ja	ギフ	g i f u	^ g i [ f u $	0
 ja	身体	sh i N t a i	^ sh i ] N t a i $	0
@@ -2879,7 +2879,7 @@ ja	色分け	i r o w a k e	^ i [ r o w a k e $	0
 ja	脳天	n o o t e N	^ n o [ o t e ] N $	0
 ja	ねい	n e i	^ n e [ i $	0
 ja	呪	n o r o i	^ n o ] r o i $	0
-ja	ッチ	cl ch i	^ cl [ ch i $	1
+ja	ガルガンティア	g a r u g a N t i a	^ g a [ r u g a N t i ] a $	1
 ja	オア	o a	^ o [ a $	0
 ja	いちゃもん	i ch a m o N	^ i [ ch a m o N $	0
 ja	幼稚	y o o ch i	^ y o [ o ch i $	0
@@ -2888,14 +2888,14 @@ ja	伊賀	i g a	^ i ] g a $	0
 ja	跳ね上がる	h a n e a g a r u	^ h a [ n e a g a ] r u $	0
 ja	趣き	o m o m u k i	^ o [ m o m u k i $	0
 ja	ノスタルジア	n o s u t a r u j i a	^ n o [ s u t a ] r u j i a $	0
-ja	おもわず	o m o w a z u	^ o [ m o ] w a z u $	1
+ja	爆速	b a k u h a y a	^ b a ] k u h a y a $	1
 ja	肉腫	n i k u sh u	^ n i [ k u sh u $	0
 ja	つき合っ	ts u k i a cl	^ ts u [ k i a ] cl $	0
 ja	士道	sh i d o o	^ sh i ] d o o $	0
 ja	玄	g e N	^ g e ] N $	0
 ja	今さら	i m a s a r a	^ i [ m a s a r a $	0
 ja	融通	y u u z u u	^ y u [ u z u u $	0
-ja	すきや	s u k i y a	^ s u [ k i y a $	1
+ja	キャンドゥ	ky a N d u	^ ky a [ N d u $	1
 ja	祭礼	s a i r e e	^ s a [ i r e e $	0
 ja	マンドリン	m a N d o r i N	^ m a [ N d o r i N $	0
 ja	モラル	m o r a r u	^ m o ] r a r u $	0
@@ -2904,7 +2904,7 @@ ja	のど	n o d o	^ n o ] d o $	0
 ja	山水	s a N s u i	^ s a ] N s u i $	0
 ja	文明	b u N m e e	^ b u [ N m e e $	0
 ja	方位	h o o i	^ h o ] o i $	0
-ja	みなさん	m i n a s a N	^ m i [ n a ] s a N $	1
+ja	引っ張りだこ	h i cl p a r i d a k o	^ h i [ cl p a r i d a ] k o $	1
 ja	いじれ	i j i r e	^ i [ j i ] r e $	0
 ja	開港	k a i k o o	^ k a [ i k o o $	0
 ja	軍師	g u N sh i	^ g u ] N sh i $	0
@@ -2916,7 +2916,7 @@ ja	裏目	u r a m e	^ u [ r a m e $	0
 ja	策謀	s a k u b o o	^ s a [ k u b o o $	0
 ja	急先鋒	ky u u s e N p o o	^ ky u [ u s e ] N p o o $	0
 ja	頼もしく	t a n o m o sh i k u	^ t a [ n o m o sh i ] k u $	0
-ja	チェックメイト	ch e cl k u m e i t o	^ ch e [ cl k u m e ] i t o $	1
+ja	グリード	g u r i i d o	^ g u [ r i ] i d o $	1
 ja	持ち回り	m o ch i m a w a r i	^ m o [ ch i m a w a r i $	0
 ja	よかっ	y o k a cl	^ y o ] k a cl $	0
 ja	寝袋	n e b u k u r o	^ n e [ b u k u r o $	0
@@ -2928,8 +2928,8 @@ ja	札幌	s a cl p o r o	^ s a [ cl p o r o $	0
 ja	のこっ	n o k o cl	^ n o [ k o ] cl $	1
 ja	氷河期	hy o o g a k i	^ hy o [ o g a ] k i $	0
 ja	ステファン	s u t e f a N	^ s u [ t e ] f a N $	0
-ja	ぐらんぷり	g u r a N p u r i	^ g u [ r a ] N # p u [ r i $	1
-ja	ェー	e e	^ e [ e $	1
+ja	地の利	ch i n o r i	^ ch i ] n o r i $	1
+ja	お玉	o t a m a	^ o [ t a ] m a $	1
 ja	黄	k i	^ k i $	0
 ja	メチャクチャ	m e ch a k u ch a	^ m e [ ch a k u ch a $	0
 ja	莉奈	r i n a	^ r i ] n a $	0
@@ -2956,27 +2956,27 @@ ja	休まる	y a s u m a r u	^ y a [ s u m a ] r u $	0
 ja	切り替える	k i r i k a e r u	^ k i [ r i k a e ] r u $	0
 ja	参拝	s a N p a i	^ s a [ N p a i $	0
 ja	ケイト	k e i t o	^ k e ] i t o $	0
-ja	役所広司	y a k u sh o k o o j i	^ y a [ k u sh o k o ] o j i $	1
+ja	残り少ない	n o k o r i s u k u n a i	^ n o [ k o r i s u k u n a ] i $	1
 ja	最寄り	m o y o r i	^ m o [ y o r i $	0
 ja	カッティング	k a cl t i N g u	^ k a [ cl t i N g u $	0
 ja	始まる	h a j i m a r u	^ h a [ j i m a r u $	0
 ja	啓子	k e e k o	^ k e ] e k o $	0
 ja	食堂	sh o k u d o o	^ sh o [ k u d o o $	0
 ja	操業	s o o gy o o	^ s o [ o gy o o $	0
-ja	ニャ	ny a	^ ny a $	1
+ja	けっきょ	k e cl ky o	^ k e ] cl ky o $	1
 ja	飛び火	t o b i h i	^ t o [ b i h i $	0
 ja	ルビオ	r u b i o	^ r u ] b i o $	0
 ja	ガレ	g a r e	^ g a [ r e $	0
-ja	ゲッサン	g e cl s a N	^ g e ] cl # s a ] N $	1
+ja	テーマパーク	t e e m a p a a k u	^ t e [ e m a p a ] a k u $	1
 ja	既	s u N d e	^ s u [ N d e $	0
 ja	変圧	h e N a ts u	^ h e [ N a ts u $	0
 ja	郡上	g u j o o	^ g u [ j o o $	0
 ja	ぎゃ	gy a	^ gy a $	0
 ja	追い回し	o i m a w a sh i	^ o [ i m a w a ] sh i $	0
-ja	イメージアップ	i m e e j i a cl p u	^ i [ m e e j i a ] cl p u $	1
+ja	しかしながら	sh i k a sh i n a g a r a	^ sh i [ k a sh i n a ] g a r a $	1
 ja	全快	z e N k a i	^ z e [ N k a i $	0
 ja	ドーキンス	d o o k i N s u	^ d o ] o k i N s u $	0
-ja	ウォルト・ディズニー	w o r u t o d i z u n i i	^ w o [ r u t o d i ] z u n i i $	1
+ja	ンコ	N k o	^ N # k o $	1
 ja	計数	k e e s u u	^ k e [ e s u ] u $	0
 ja	おすすめ	o s u s u m e	^ o [ s u s u m e $	0
 ja	生え抜き	h a e n u k i	^ h a [ e n u k i $	0
@@ -2985,13 +2985,13 @@ ja	場違い	b a ch i g a i	^ b a [ ch i ] g a i $	0
 ja	渦巻く	u z u m a k u	^ u [ z u m a ] k u $	0
 ja	鉈	n a t a	^ n a [ t a $	0
 ja	サファリ	s a f a r i	^ s a ] f a r i $	0
-ja	男らし	o t o k o r a sh i	^ o [ t o k o r a sh i $	1
+ja	ライ麦	r a i m u g i	^ r a [ i m u ] g i $	1
 ja	フィールド	f i i r u d o	^ f i [ i r u d o $	0
 ja	はしっ	h a sh i cl	^ h a [ sh i ] cl $	0
 ja	叱咤	sh i cl t a	^ sh i ] cl t a $	0
 ja	いかにも	i k a n i m o	^ i [ k a ] n i m o $	1
 ja	トリッキー	t o r i cl k i i	^ t o [ r i ] cl k i i $	0
-ja	あいし	a i sh i	^ a ] i sh i $	1
+ja	クロネコヤマト	k u r o n e k o y a m a t o	^ k u [ r o ] n e k o # y a ] m a t o $	1
 ja	ディスク	d i s u k u	^ d i ] s u k u $	0
 ja	並び	n a r a b i	^ n a [ r a b i $	0
 ja	動	d o o	^ d o ] o $	0
@@ -2999,7 +2999,7 @@ ja	暗転	a N t e N	^ a [ N t e N $	0
 ja	オードブル	o o d o b u r u	^ o ] o d o b u r u $	0
 ja	テリア	t e r i a	^ t e ] r i a $	0
 ja	プリセット	p u r i s e cl t o	^ p u [ r i s e ] cl t o $	0
-ja	スタンフォード大	s u t a N f o o d o d a i	^ s u [ t a N f o o d o d a i $	1
+ja	ルゥ	r u u	^ r u ] u $	1
 ja	チョッパー	ch o cl p a a	^ ch o ] cl p a a $	0
 ja	偏り	k a t a y o r i	^ k a [ t a y o r i $	0
 ja	断熱	d a N n e ts u	^ d a [ N n e ts u $	0
@@ -3014,8 +3014,8 @@ ja	死人	sh i n i N	^ sh i [ n i N $	0
 ja	うきは	u k i h a	^ u ] k i h a $	0
 ja	ろ	r o	^ r o $	0
 ja	悪事	a k u j i	^ a ] k u j i $	0
-ja	どか	d o k a	^ d o ] k a $	1
-ja	ぱっと	p a cl t o	^ p a ] cl t o $	1
+ja	沖縄タイムス	o k i n a w a t a i m u s u	^ o [ k i n a w a t a ] i m u s u $	1
+ja	たまらない	t a m a r a n a i	^ t a [ m a r a n a i $	1
 ja	エビデンス	e b i d e N s u	^ e ] b i d e N s u $	0
 ja	体積	t a i s e k i	^ t a ] i s e k i $	0
 ja	子供部屋	k o d o m o b e y a	^ k o [ d o m o b e y a $	0
@@ -3025,7 +3025,7 @@ ja	見どころ	m i d o k o r o	^ m i [ d o k o r o $	0
 ja	定価	t e e k a	^ t e [ e k a $	0
 ja	アマガミ	a m a g a m i	^ a [ m a ] g a m i $	0
 ja	ハイドロ	h a i d o r o	^ h a [ i d o r o $	0
-ja	クネ	k u n e	^ k u ] n e $	1
+ja	マルチプレイ	m a r u ch i p u r e i	^ m a ] r u ch i p u r e i $	1
 ja	小中学校	sh o o ch u u g a cl k o o	^ sh o [ o ch u u g a ] cl k o o $	0
 ja	創る	ts u k u r u	^ ts u [ k u ] r u $	0
 ja	エイジ	e i j i	^ e ] i j i $	0
@@ -3036,7 +3036,7 @@ ja	鹿野	k a n o	^ k a [ n o $	0
 ja	同期	d o o k i	^ d o ] o k i $	0
 ja	サスペンダー	s a s u p e N d a a	^ s a [ s u p e ] N d a a $	0
 ja	のしかかる	n o sh i k a k a r u	^ n o [ sh i k a k a ] r u $	0
-ja	かざ	k a z a	^ k a [ z a $	1
+ja	明治維新	m e e j i i sh i N	^ m e [ e j i i ] sh i N $	1
 ja	少ない	s u k u n a i	^ s u [ k u n a ] i $	0
 ja	伏字	f u s e j i	^ f u [ s e j i $	0
 ja	ウエディングドレス	u e d i N g u d o r e s u	^ u [ e d i N g u d o ] r e s u $	0
@@ -3054,12 +3054,12 @@ ja	すずこ	s u z u k o	^ s u [ z u k o $	0
 ja	来年度	r a i n e N d o	^ r a [ i n e N d o $	0
 ja	怨恨	e N k o N	^ e [ N k o N $	0
 ja	むちゃくちゃ	m u ch a k u ch a	^ m u [ ch a k u ch a $	0
-ja	心して	k o k o r o sh i t e	^ k o [ k o ] r o sh i t e $	1
-ja	あつき	a ts u k i	^ a [ ts u ] k i $	1
+ja	エウレカセブン	e u r e k a s e b u N	^ e [ u r e k a # s e ] b u N $	1
+ja	リョナ	ry o n a	^ ry o ] n a $	1
 ja	太朗	t a r o o	^ t a ] r o o $	0
 ja	売り出さ	u r i d a s a	^ u [ r i d a ] s a $	0
 ja	空回り	k a r a m a w a r i	^ k a [ r a m a ] w a r i $	0
-ja	おなじみ	o n a j i m i	^ o [ n a j i m i $	1
+ja	ゃっ	y a cl	^ y a [ cl $	1
 ja	綱島	ts u n a sh i m a	^ ts u [ n a ] sh i m a $	0
 ja	オリヴァー	o r i b a a	^ o ] r i b a a $	0
 ja	おくっ	o k u cl	^ o [ k u cl $	0
@@ -3067,7 +3067,7 @@ ja	侍女	j i j o	^ j i ] j o $	0
 ja	詰め寄っ	ts u m e y o cl	^ ts u [ m e y o cl $	0
 ja	息	i k i	^ i ] k i $	0
 ja	コミック	k o m i cl k u	^ k o ] m i cl k u $	0
-ja	謹んで	ts u ts u sh i N d e	^ ts u [ ts u sh i ] N d e $	1
+ja	かも	k a m o	^ k a ] m o $	1
 ja	ドキドキ	d o k i d o k i	^ d o ] k i d o k i $	0
 ja	応援	o o e N	^ o [ o e N $	0
 ja	英才	e e s a i	^ e [ e s a i $	0
@@ -3078,7 +3078,7 @@ ja	オム	o m u	^ o ] m u $	0
 ja	戸数	k o s u u	^ k o [ s u ] u $	0
 ja	みりゃ	m i ry a	^ m i ] ry a $	0
 ja	宏樹	h i r o k i	^ h i ] r o k i $	0
-ja	ぁぁ	a a	^ a ] a $	1
+ja	還	m a t a	^ m a [ t a $	1
 ja	曜子	y o o k o	^ y o ] o k o $	0
 ja	飢饉	k i k i N	^ k i [ k i ] N $	0
 ja	飛び乗っ	t o b i n o cl	^ t o [ b i n o ] cl $	0
@@ -3095,7 +3095,7 @@ ja	櫃	h i ts u	^ h i [ ts u $	0
 ja	卵黄	r a N o o	^ r a [ N o o $	0
 ja	貰え	m o r a e	^ m o [ r a e $	0
 ja	礼装	r e e s o o	^ r e [ e s o o $	0
-ja	ブラッドボーン	b u r a cl d o b o o N	^ b u [ r a ] cl d o # b o [ o N $	1
+ja	鳥取砂丘	t o cl t o r i s a ky u u	^ t o [ cl t o r i s a ] ky u u $	1
 ja	編ま	a m a	^ a ] m a $	0
 ja	直行	ch o cl k o o	^ ch o [ cl k o o $	0
 ja	水道	s u i d o o	^ s u [ i d o o $	0
@@ -3105,7 +3105,7 @@ ja	鰹節	k a ts u o b u sh i	^ k a [ ts u o b u sh i $	0
 ja	おなら	o n a r a	^ o [ n a r a $	0
 ja	重たく	o m o t a k u	^ o [ m o t a k u $	0
 ja	抗菌	k o o k i N	^ k o [ o k i N $	0
-ja	なんとも	n a N t o m o	^ n a ] N t o m o $	1
+ja	ままならない	m a m a n a r a n a i	^ m a [ m a n a r a ] n a i $	1
 ja	ギブソン	g i b u s o N	^ g i ] b u s o N $	0
 ja	均質	k i N sh i ts u	^ k i [ N sh i ts u $	0
 ja	架かる	k a k a r u	^ k a [ k a ] r u $	0
@@ -3122,25 +3122,25 @@ ja	起伏	k i f u k u	^ k i [ f u k u $	0
 ja	前置き	m a e o k i	^ m a [ e o k i $	0
 ja	中心	ch u u sh i N	^ ch u [ u sh i N $	0
 ja	レイド	r e i d o	^ r e ] i d o $	0
-ja	千葉大	ch i b a d a i	^ ch i [ b a d a i $	1
-ja	現代新書	g e N d a i sh i N sh o	^ g e [ N d a i sh i ] N sh o $	1
+ja	いやがっ	i y a g a cl	^ i [ y a g a ] cl $	1
+ja	瀬戸大橋	s e t o o o h a sh i	^ s e [ t o o ] o h a sh i $	1
 ja	ランボルギーニ	r a N b o r u g i i n i	^ r a [ N b o r u g i ] i n i $	0
 ja	純一郎	j u N i ch i r o o	^ j u [ N i ] ch i r o o $	0
 ja	実弾	j i ts u d a N	^ j i [ ts u d a N $	0
 ja	こき使っ	k o k i ts u k a cl	^ k o [ k i ts u k a ] cl $	0
-ja	ょく	y o k u	^ y o ] k u $	1
-ja	過酸化水素	k a s a N k a s u i s o	^ k a [ s a N k a s u ] i s o $	1
+ja	では	d e w a	^ d e ] w a $	1
+ja	ド	d o	^ d o $	1
 ja	訴	u cl t a e	^ u [ cl t a e $	0
 ja	釣ろ	ts u r o	^ ts u [ r o $	0
 ja	車庫	sh a k o	^ sh a ] k o $	0
 ja	パラメータ	p a r a m e e t a	^ p a [ r a m e ] e t a $	0
 ja	抽選	ch u u s e N	^ ch u [ u s e N $	0
-ja	嫌わ	k i r a w a	^ k i [ r a w a $	1
+ja	揺	y u r a	^ y u [ r a $	1
 ja	丸坊主	m a r u b o o z u	^ m a [ r u b o ] o z u $	0
 ja	参与	s a N y o	^ s a ] N y o $	0
 ja	医局	i ky o k u	^ i [ ky o k u $	0
 ja	端正	t a N s e e	^ t a ] N s e e $	0
-ja	東名高速道路	t o o m e e k o o s o k u d o o r o	^ t o [ o m e e k o o s o k u d o ] o r o $	1
+ja	お祓い	o h a r a i	^ o [ h a r a i $	1
 ja	通勤	ts u u k i N	^ ts u [ u k i N $	0
 ja	だ	d a	^ d a $	0
 ja	みえる	m i e r u	^ m i [ e ] r u $	0
@@ -3153,21 +3153,21 @@ ja	流線型	ry u u s e N k e e	^ ry u [ u s e N k e e $	0
 ja	ベーカリー	b e e k a r i i	^ b e ] e k a r i i $	0
 ja	火薬	k a y a k u	^ k a [ y a k u $	0
 ja	減らそ	h e r a s o	^ h e [ r a s o $	0
-ja	気が付か	k i g a z u k e k a	^ k i [ g a # z u [ k e ] k a $	1
-ja	新大久保	sh i N o o k u b o	^ sh i [ N o ] o k u b o $	1
+ja	ひとつ	h i t o ts u	^ h i [ t o ] ts u $	1
+ja	恐らくは	o s o r a k u w a	^ o [ s o ] r a k u w a $	1
 ja	パワフル	p a w a f u r u	^ p a ] w a f u r u $	0
-ja	またし	m a t a sh i	^ m a [ t a sh i $	1
+ja	ゅご	y u g o	^ y u # g o $	1
 ja	バイタリティ	b a i t a r i t i	^ b a [ i t a ] r i t i $	0
 ja	死罪	sh i z a i	^ sh i ] z a i $	0
 ja	流用	ry u u y o o	^ ry u [ u y o o $	0
 ja	左官	s a k a N	^ s a [ k a N $	0
 ja	遡行	s o k o o	^ s o [ k o o $	0
 ja	小峰	k o m i n e	^ k o [ m i n e $	0
-ja	森林公園	sh i N r i N k o o e N	^ sh i [ N r i N k o ] o e N $	1
+ja	ピヨ	p i y o	^ p i ] y o $	1
 ja	マミ	m a m i	^ m a ] m i $	0
 ja	カテ	k a t e	^ k a ] t e $	0
 ja	フリンジ	f u r i N j i	^ f u [ r i ] N j i $	0
-ja	屈	k o g o m e	^ k o [ g o m e $	1
+ja	はお	h a o	^ h a ] o $	1
 ja	踏み込ん	f u m i k o N	^ f u [ m i k o ] N $	0
 ja	栄冠	e e k a N	^ e [ e k a N $	0
 ja	あたら	a t a r a	^ a [ t a r a $	0
@@ -3184,7 +3184,7 @@ ja	ファイッ	f a i cl	^ f a ] i cl $	1
 ja	貯金	ch o k i N	^ ch o [ k i N $	0
 ja	窪み	k u b o m i	^ k u [ b o m i $	0
 ja	化身	k e sh i N	^ k e [ sh i N $	0
-ja	阿	o m o n e	^ o [ m o n e $	1
+ja	サノス	s a n o s u	^ s a ] n o # s u $	1
 ja	本懐	h o N k a i	^ h o [ N k a i $	0
 ja	染色	s e N sh o k u	^ s e [ N sh o k u $	0
 ja	向原	m u k o o h a r a	^ m u [ k o o ] h a r a $	0
@@ -3207,7 +3207,7 @@ ja	ストーリーズ	s u t o o r i i z u	^ s u [ t o ] o r i i z u $	0
 ja	お祝い	o i w a i	^ o [ i w a i $	0
 ja	野崎	n o s a k i	^ n o ] s a k i $	0
 ja	バットマン	b a cl t o m a N	^ b a ] cl t o m a N $	0
-ja	だに	d a n i	^ d a ] n i $	1
+ja	シャドウバース	sh a d o o b a a s u	^ sh a ] d o o # b a ] a s u $	1
 ja	カウ	k a u	^ k a ] u $	0
 ja	一番町	i ch i b a N ch o o	^ i [ ch i b a ] N ch o o $	0
 ja	多寡	t a k a	^ t a ] k a $	0
@@ -3238,12 +3238,12 @@ ja	ジェナ	j e n a	^ j e ] n a $	0
 ja	大仰	o o gy o o	^ o [ o gy o o $	0
 ja	例示	r e e j i	^ r e [ e j i $	0
 ja	深川	f u k a g a w a	^ f u [ k a g a w a $	0
-ja	ちょこんと	ch o k o N t o	^ ch o [ k o ] N t o $	1
+ja	西湖	s a i k o	^ s a [ i ] k o $	1
 ja	滅入る	m e i r u	^ m e [ i ] r u $	0
 ja	度量	d o ry o o	^ d o [ ry o o $	0
 ja	教わる	o s o w a r u	^ o [ s o w a r u $	0
 ja	セブン	s e b u N	^ s e ] b u N $	0
-ja	やも	y a m o	^ y a [ m o $	1
+ja	ふむふむ	f u m u f u m u	^ f u ] m u f u m u $	1
 ja	とがめ	t o g a m e	^ t o [ g a m e $	0
 ja	たたら	t a t a r a	^ t a [ t a r a $	0
 ja	もてはやさ	m o t e h a y a s a	^ m o [ t e h a y a ] s a $	0
@@ -3251,27 +3251,27 @@ ja	自ずと	o n o z u t o	^ o [ n o z u t o $	0
 ja	署名	sh o m e e	^ sh o [ m e e $	0
 ja	資料集	sh i ry o o sh u u	^ sh i [ ry o ] o sh u u $	0
 ja	マイノリティー	m a i n o r i t i i	^ m a [ i n o ] r i t i i $	0
-ja	莉音	r i i o N	^ r i ] i o N $	1
+ja	七	n a n a	^ n a ] n a $	1
 ja	リンリン	r i N r i N	^ r i ] N r i N $	0
 ja	戦々恐々	s e N s e N ky o o ky o o	^ s e [ N s e N ky o o ky o o $	1
-ja	ロヒンギャ	r o h i N gy a	^ r o ] h i # N [ gy a $	1
+ja	大河ドラマ	t a i g a d o r a m a	^ t a [ i g a d o ] r a m a $	1
 ja	伊勢	i s e	^ i ] s e $	0
 ja	礼賛	r a i s a N	^ r a [ i s a N $	0
 ja	ムラ	m u r a	^ m u [ r a $	0
 ja	越	k o sh i	^ k o ] sh i $	0
-ja	断崖絶壁	d a N g a i z e cl p e k i	^ d a [ N g a i z e cl p e k i $	1
-ja	ミギー	m i g i i	^ m i ] g i i $	1
+ja	本当は	h o N t o o w a	^ h o [ N t o ] o w a $	1
+ja	さいき	s a i k i	^ s a [ i k i $	1
 ja	行い	o k o n a i	^ o [ k o n a i $	0
 ja	バファローズ	b a f a r o o z u	^ b a ] f a r o o z u $	0
 ja	ゎ	w a	^ w a $	0
-ja	どっか	d o cl k a	^ d o ] cl k a $	1
+ja	ゃぁ	y a a	^ y a ] a $	1
 ja	苦味	n i g a m i	^ n i ] g a m i $	0
-ja	言い出せ	i i d a s e	^ i [ i d a s e $	1
+ja	スポーツニッポン	s u p o o ts u n i cl p o N	^ s u [ p o o ts u n i cl ] p o N $	1
 ja	ソート	s o o t o	^ s o ] o t o $	0
-ja	知らせる	sh i r a s e r u	^ sh i [ r a s e r u $	1
-ja	母上	h a h a u e	^ h a [ h a ] u e $	1
+ja	テルミ	t e r u m i	^ t e [ r u m i $	1
+ja	食わせろ	k u w a s e r o	^ k u [ w a s e ] r o $	1
 ja	短	t a N	^ t a ] N $	0
-ja	高みの見物	t a k a m i n o k e N b u ts u	^ t a [ k a m i n o k e N b u ts u $	1
+ja	テヘペロ	t e e p e r o	^ t e ] e # p e ] r o $	1
 ja	つなが	ts u n a g a	^ ts u [ n a g a $	1
 ja	目星	m e b o sh i	^ m e ] b o sh i $	0
 ja	遠方	e N p o o	^ e [ N p o o $	0
@@ -3301,25 +3301,25 @@ ja	平安	h e e a N	^ h e [ e a N $	0
 ja	紗綾	s a y a	^ s a ] y a $	0
 ja	コソコソ	k o s o k o s o	^ k o ] s o k o s o $	0
 ja	システムエンジニア	sh i s u t e m u e N j i n i a	^ sh i [ s u t e m u e N ] j i n i a $	0
-ja	ライブハウス	r a i b u h a u s u	^ r a [ i b u h a ] u s u $	1
+ja	何気なく	n a n i g e n a k u	^ n a [ n i g e n a ] k u $	1
 ja	晴臣	h a r u o m i	^ h a [ r u ] o m i $	0
 ja	我儘	w a g a m a m a	^ w a [ g a m a ] m a $	0
 ja	雑音	z a ts u o N	^ z a [ ts u o N $	0
 ja	旭	a s a h i	^ a ] s a h i $	0
-ja	山の上	y a m a n o u e	^ y a [ m a n o ] u e $	1
-ja	なんにも	n a N n i m o	^ n a [ N n i m o $	1
+ja	満たせ	m i t a s e	^ m i [ t a ] s e $	1
+ja	気に入ら	k i n i i r a	^ k i [ n i i ] r a $	1
 ja	辞退	j i t a i	^ j i ] t a i $	0
 ja	無休	m u ky u u	^ m u [ ky u u $	0
 ja	ニシン	n i sh i N	^ n i ] sh i N $	0
 ja	ゴシック	g o sh i cl k u	^ g o [ sh i ] cl k u $	0
-ja	呈	t e e	^ t e ] e $	1
+ja	茶目っ気	ch a m e cl k e	^ ch a [ m e cl k e $	1
 ja	域内	i k i n a i	^ i [ k i ] n a i $	0
 ja	利休	r i ky u u	^ r i ] ky u u $	0
 ja	フリーザ	f u r i i z a	^ f u [ r i ] i z a $	0
 ja	デコレーション	d e k o r e e sh o N	^ d e [ k o r e ] e sh o N $	0
 ja	撲滅	b o k u m e ts u	^ b o [ k u m e ts u $	0
 ja	各位	k a k u i	^ k a ] k u i $	0
-ja	気に入る	k i n i i r u	^ k i [ n i i r u $	1
+ja	キティちゃん	k i t i ch a N	^ k i ] t i ch a N $	1
 ja	改築	k a i ch i k u	^ k a [ i ch i k u $	0
 ja	デニッシュ	d e n i cl sh u	^ d e ] n i cl sh u $	0
 ja	持ち込ま	m o ch i k o m a	^ m o [ ch i k o ] m a $	0
@@ -3327,7 +3327,7 @@ ja	ソフトクリーム	s o f u t o k u r i i m u	^ s o [ f u t o k u r i ] i m
 ja	熊田	k u m a d a	^ k u [ m a d a $	0
 ja	周平	sh u u h e e	^ sh u [ u h e e $	0
 ja	延長	e N ch o o	^ e [ N ch o o $	0
-ja	いきすぎ	i k i s u g i	^ i [ k i s u g i $	1
+ja	もしや	m o sh i y a	^ m o ] sh i y a $	1
 ja	定住	t e e j u u	^ t e [ e j u u $	0
 ja	抜糸	b a cl sh i	^ b a [ cl sh i $	0
 ja	単身	t a N sh i N	^ t a [ N sh i N $	0
@@ -3336,21 +3336,21 @@ ja	瀬尾	s e o	^ s e ] o $	0
 ja	ガンバ大阪	g a N b a o o s a k a	^ g a ] N b a o o s a k a $	1
 ja	送信	s o o sh i N	^ s o [ o sh i N $	0
 ja	ばらまく	b a r a m a k u	^ b a [ r a m a ] k u $	0
-ja	コル	k o r u	^ k o ] r u $	1
+ja	ろうし	r o o sh i	^ r o ] o sh i $	1
 ja	湖西	k o s a i	^ k o [ s a i $	0
 ja	気筒	k i t o o	^ k i [ t o o $	0
 ja	追いやら	o i y a r a	^ o [ i y a ] r a $	0
 ja	加州	k a sh u u	^ k a ] sh u u $	0
 ja	リフレッシュ	r i f u r e cl sh u	^ r i [ f u r e ] cl sh u $	0
-ja	お伝え	o ts u t a e	^ o [ ts u t a e $	1
+ja	リバ	r i b a	^ r i ] b a $	1
 ja	苦く	n i g a k u	^ n i [ g a ] k u $	0
 ja	門前	m o N m a e	^ m o [ N m a ] e $	0
 ja	死期	sh i k i	^ sh i [ k i $	0
-ja	行かさ	i k a s a	^ i [ k a ] s a $	1
-ja	崎陽軒	k i y o o k e N	^ k i [ y o ] o k e N $	1
+ja	ちょびっと	ch o b i cl t o	^ ch o [ b i ] cl t o $	1
+ja	お鍋	o n a b e	^ o [ n a ] b e $	1
 ja	オータム	o o t a m u	^ o ] o t a m u $	0
-ja	食い意地	k u i i j i	^ k u [ i i j i $	1
-ja	カッケー	k a cl k e e	^ k a ] cl # k e ] e $	1
+ja	ソフトテニス	s o f u t o t e n i s u	^ s o [ f u t o t e ] n i s u $	1
+ja	何と	n a N t o	^ n a ] N t o $	1
 ja	石碑	s e k i h i	^ s e [ k i h i $	0
 ja	ナンセンス	n a N s e N s u	^ n a [ N s e ] N s u $	0
 ja	期限	k i g e N	^ k i ] g e N $	0
@@ -3360,33 +3360,33 @@ ja	中之島	n a k a n o sh i m a	^ n a [ k a n o sh i m a $	0
 ja	パン生地	p a N k i j i	^ p a [ N k i j i $	0
 ja	太古	t a i k o	^ t a ] i k o $	0
 ja	垢	a k a	^ a [ k a $	0
-ja	何気なく	n a n i g e n a k u	^ n a [ n i g e n a ] k u $	1
-ja	モザ	m o z a	^ m o # z a $	1
+ja	はね	h a n e	^ h a [ n e $	1
+ja	なにやら	n a n i y a r a	^ n a ] n i y a r a $	1
 ja	叫	s a k e b e	^ s a [ k e b e $	0
 ja	アイリスオーヤマ	a i r i s u o o y a m a	^ a ] i r i s u o o y a m a $	1
 ja	観れ	m i r e	^ m i ] r e $	0
 ja	ハンニバル	h a N n i b a r u	^ h a ] N n i b a r u $	0
 ja	招待客	sh o o t a i ky a k u	^ sh o [ o t a ] i ky a k u $	0
 ja	到る	i t a r u	^ i [ t a ] r u $	0
-ja	ディルド	d i r u d o	^ d i [ r u ] d o $	1
+ja	貼	h a	^ h a $	1
 ja	軟化	n a N k a	^ n a [ N k a $	0
 ja	憲政	k e N s e e	^ k e [ N s e e $	0
 ja	祀ら	m a ts u r a	^ m a [ ts u r a $	0
 ja	我輩	w a g a h a i	^ w a [ g a h a i $	0
 ja	在籍	z a i s e k i	^ z a [ i s e k i $	0
 ja	逃さ	n i g e s a	^ n i ] g e s a $	0
-ja	プラズマクラスター	p u r a z u m a k u r a s u t a a	^ p u [ r a z u m a k u r a ] s u t a a $	1
+ja	ヴァ	v a	^ v a $	1
 ja	渋沢	sh i b u s a w a	^ sh i [ b u s a w a $	0
 ja	労働省	r o o d o o sh o o	^ r o [ o d o ] o sh o o $	0
 ja	夏期	k a k i	^ k a ] k i $	0
-ja	大人げ	o t o n a g e	^ o [ t o n a g e $	1
-ja	雲泥の差	u N d e e n o s a	^ u [ N d e e n o s a $	1
+ja	荒らさ	a r a s a	^ a [ r a s a $	1
+ja	いつぞや	i ts u z o y a	^ i ] ts u z o y a $	1
 ja	清少納言	s e e sh o o n a g o N	^ s e [ e sh o o n a ] g o N $	0
-ja	ゅう	y u u	^ y u # u $	1
+ja	ぉぉぉぉ	o o o o	^ o ] o o o $	1
 ja	後場	g o b a	^ g o [ b a $	0
 ja	たこ	t a k o	^ t a ] k o $	0
 ja	破産	h a s a N	^ h a [ s a N $	0
-ja	いまひとつ	i m a h i t o ts u	^ i [ m a h i t o ] ts u $	1
+ja	ホットペッパー	h o cl t o p e cl p a a	^ h o [ cl t o p e ] cl p a a $	1
 ja	シラミ	sh i r a m i	^ sh i [ r a m i $	0
 ja	片付く	k a t a z u k u	^ k a [ t a z u ] k u $	0
 ja	相模原	s a g a m i h a r a	^ s a [ g a m i ] h a r a $	0
@@ -3406,32 +3406,32 @@ ja	あの世	a n o y o	^ a [ n o y o $	0
 ja	秋期	sh u u k i	^ sh u ] u k i $	0
 ja	トネリコ	t o n e r i k o	^ t o [ n e r i k o $	0
 ja	芽衣子	m e i k o	^ m e ] i k o $	0
-ja	まっさきに	m a cl s a k i n i	^ m a [ cl s a ] k i n i $	1
+ja	気に入る	k i n i i r u	^ k i [ n i i r u $	1
 ja	ウェイン	w e i N	^ w e ] i N $	0
 ja	所見	sh o k e N	^ sh o [ k e N $	0
 ja	静養	s e e y o o	^ s e [ e y o o $	0
-ja	いいかげん	i i k a g e N	^ i [ i k a g e N $	1
+ja	市立	sh i r i ts u	^ sh i ] r i ts u $	1
 ja	競う	k i s o u	^ k i [ s o ] u $	0
 ja	抜け目	n u k e m e	^ n u [ k e m e $	0
-ja	三軒茶屋	s a N g e N j a y a	^ s a [ N g e N j a y a $	1
+ja	五つ	i ts u ts u	^ i [ ts u ] ts u $	1
 ja	成績	s e e s e k i	^ s e [ e s e k i $	0
 ja	香苗	k a n a e	^ k a [ n a e $	0
 ja	もらえ	m o r a e	^ m o [ r a e $	0
 ja	押し切る	o sh i k i r u	^ o [ sh i k i ] r u $	0
 ja	武井	t a k e i	^ t a [ k e i $	0
-ja	トリンドル	t o r i N d o r u	^ t o [ r i N # d o ] r u $	1
+ja	観音寺	k a N n o N j i	^ k a ] N n o N j i $	1
 ja	龍平	ry u u h e e	^ ry u [ u h e e $	0
 ja	カリー	k a r i i	^ k a [ r i i $	0
 ja	小さな	ch i i s a n a	^ ch i ] i s a n a $	0
 ja	きよ	k i y o	^ k i [ y o $	0
 ja	タパス	t a p a s u	^ t a ] p a s u $	0
-ja	れっきとした	r e cl k i t o sh i t a	^ r e [ cl k i t o sh i t a $	1
+ja	グランフロント	g u r a N f u r o N t o	^ g u [ r a N f u ] r o N t o $	1
 ja	仁和寺	n i N n a j i	^ n i ] N n a j i $	0
 ja	白壁	sh i r a k a b e	^ sh i [ r a k a b e $	0
 ja	ダミアン	d a m i a N	^ d a ] m i a N $	0
 ja	キヨ	k i y o	^ k i ] y o $	0
 ja	ワキ	w a k i	^ w a [ k i $	0
-ja	三途の川	s a N z u n o k a w a	^ s a [ N z u n o k a w a $	1
+ja	一礼	i ch i r e e	^ i [ ch i r e e $	1
 ja	ロータリー	r o o t a r i i	^ r o ] o t a r i i $	0
 ja	号泣	g o o ky u u	^ g o [ o ky u u $	0
 ja	古かっ	f u r u k a cl	^ f u [ r u ] k a cl $	0
@@ -3460,18 +3460,18 @@ ja	下向き	sh i t a m u k i	^ sh i [ t a m u k i $	0
 ja	ばかばかしい	b a k a b a k a sh i i	^ b a [ k a b a k a sh i ] i $	0
 ja	結晶	k e cl sh o o	^ k e [ cl sh o o $	0
 ja	もっとも	m o cl t o m o	^ m o [ cl t o ] m o $	0
-ja	担が	k a ts u g a	^ k a [ ts u ] g a $	1
-ja	リバ	r i b a	^ r i ] b a $	1
+ja	東京競馬場	t o o ky o o k e e b a j o o	^ t o [ o ky o o k e e b a j o o $	1
+ja	メンタリスト	m e N t a r i s u t o	^ m e [ N t a r i ] s u t o $	1
 ja	ブーイング	b u u i N g u	^ b u [ u i N g u $	0
-ja	二次会	n i j i k a i	^ n i [ j i k a i $	1
+ja	見損なっ	m i s o k o n a cl	^ m i [ s o k o n a ] cl $	1
 ja	レイダー	r e i d a a	^ r e ] i d a a $	0
 ja	藤四郎	t o o sh i r o o	^ t o [ o sh i r o o $	0
 ja	重なっ	k a s a n a cl	^ k a [ s a n a cl $	0
-ja	たまらない	t a m a r a n a i	^ t a [ m a r a n a i $	1
+ja	だに	d a n i	^ d a ] n i $	1
 ja	発ち	t a ch i	^ t a ] ch i $	0
 ja	斬首	z a N sh u	^ z a ] N sh u $	0
 ja	少食	sh o o sh o k u	^ sh o [ o sh o k u $	0
-ja	ドンキーコング	d o N k i i k o N g u	^ d o ] N k i i # k o ] N g u $	1
+ja	一時	i ch i j i	^ i [ ch i ] j i $	1
 ja	わいわい	w a i w a i	^ w a ] i w a i $	0
 ja	喪主	m o sh u	^ m o ] sh u $	0
 ja	ティーポット	t i i p o cl t o	^ t i [ i p o ] cl t o $	0
@@ -3480,50 +3480,50 @@ ja	洗お	a r a o	^ a [ r a o $	0
 ja	仏壇	b u ts u d a N	^ b u [ ts u d a N $	0
 ja	ぇっ	e cl	^ e [ cl $	1
 ja	養い	y a sh i n a i	^ y a [ sh i n a i $	0
-ja	スキラゲ	s u k i r a g e	^ s u # k i ] r a g e $	1
+ja	浸	h i t a	^ h i [ t a $	1
 ja	働こ	h a t a r a k o	^ h a [ t a r a k o $	0
 ja	刻み込ま	k i z a m i k o m a	^ k i [ z a m i k o ] m a $	0
 ja	ノルウェー	n o r u w e e	^ n o [ r u w e ] e $	0
 ja	技法	g i h o o	^ g i [ h o o $	0
-ja	異に	k o t o n i	^ k o ] t o n i $	1
+ja	そうしたら	s o o sh i t a r a	^ s o [ o sh i t a ] r a $	1
 ja	傷ん	i t a N	^ i [ t a ] N $	0
-ja	送	o k u	^ o [ k u $	1
+ja	スギィ	s u g i i	^ s u [ g i i $	1
 ja	東条	t o o j o o	^ t o [ o j o o $	0
 ja	群馬	g u N m a	^ g u ] N m a $	0
 ja	虎視眈々	k o sh i t a N t a N	^ k o ] sh i # t a [ N t a N $	1
 ja	耽る	f u k e r u	^ f u [ k e ] r u $	0
-ja	お人好し	o h i t o y o sh i	^ o [ h i t o y o sh i $	1
+ja	どか	d o k a	^ d o ] k a $	1
 ja	印旛	i N b a	^ i [ N b a $	0
 ja	締まる	sh i m a r u	^ sh i [ m a ] r u $	0
-ja	思わせぶり	o m o w a s e b u r i	^ o [ m o w a s e b u r i $	1
+ja	莉音	r i i o N	^ r i ] i o N $	1
 ja	家名	k a m e e	^ k a [ m e e $	0
 ja	持ち去っ	m o ch i s a cl	^ m o [ ch i s a ] cl $	0
 ja	骨	h o n e	^ h o [ n e $	0
 ja	転	t e N	^ t e ] N $	0
 ja	熟れ	n a r e	^ n a [ r e $	0
-ja	お立ち台	o t a ch i d a i	^ o [ t a ch i d a i $	1
+ja	山陰本線	s a N i N h o N s e N	^ s a [ N i N h o ] N s e N $	1
 ja	見所	m i d o k o r o	^ m i [ d o k o r o $	0
-ja	きたっ	k i t a cl	^ k i [ t a ] cl $	1
+ja	三面	s a N m e N	^ s a [ N m e N $	1
 ja	引きちぎっ	h i k i ch i g i cl	^ h i [ k i ch i g i ] cl $	0
 ja	勝ち星	k a ch i b o sh i	^ k a [ ch i ] b o sh i $	0
 ja	思いがけない	o m o i g a k e n a i	^ o [ m o i g a k e ] n a i $	1
-ja	だい	d a i	^ d a ] i $	1
-ja	揃	s o r o i	^ s o [ r o ] i $	1
+ja	ぇよ	e y o	^ e ] y o $	1
+ja	執	t o	^ t o $	1
 ja	暑中	sh o ch u u	^ sh o [ ch u u $	0
-ja	でか	d e k a	^ d e ] k a $	1
+ja	値する	a t a i s u r u	^ a [ t a i s u r u $	1
 ja	ガンジス	g a N j i s u	^ g a ] N j i s u $	0
 ja	梅本	u m e m o t o	^ u [ m e ] m o t o $	0
-ja	ねば	n e b a	^ n e [ b a $	1
+ja	うさん	u s a N	^ u [ s a N $	1
 ja	ロナウド	r o n a u d o	^ r o [ n a ] u d o $	0
 ja	あえぎ	a e g i	^ a [ e ] g i $	0
-ja	カモーン	k a m o o N	^ k a ] m o o N $	1
+ja	ぴぃ	p i i	^ p i # i $	1
 ja	遮り	s a e g i r i	^ s a [ e g i ] r i $	0
 ja	進水	sh i N s u i	^ sh i [ N s u i $	0
-ja	ベストアンサー	b e s u t o a N s a a	^ b e ] s u t o # a [ N # s a ] a $	1
+ja	クネ	k u n e	^ k u ] n e $	1
 ja	相手	a i t e	^ a [ i t e $	0
 ja	ジーノ	j i i n o	^ j i ] i n o $	0
 ja	転回	t e N k a i	^ t e [ N k a i $	0
-ja	一区切り	h i t o k u g i r i	^ h i [ t o ] k u g i r i $	1
+ja	何やら	n a n i y a r a	^ n a ] n i y a r a $	1
 ja	アリーナ	a r i i n a	^ a [ r i ] i n a $	0
 ja	策	s a k u	^ s a ] k u $	0
 ja	和式	w a sh i k i	^ w a [ sh i k i $	0
@@ -3532,7 +3532,7 @@ ja	ランドセル	r a N d o s e r u	^ r a [ N d o ] s e r u $	0
 ja	圏	k e N	^ k e ] N $	0
 ja	ダイエー	d a i e e	^ d a [ i e e $	0
 ja	至っ	i t a cl	^ i [ t a ] cl $	0
-ja	引っ	h i cl	^ h i [ cl $	1
+ja	言い様	i i y o o	^ i [ i y o o $	1
 ja	マヨネーズ	m a y o n e e z u	^ m a [ y o n e ] e z u $	0
 ja	オナホール	o n a h o o r u	^ o [ n a h o ] o r u $	0
 ja	砂時計	s u n a d o k e e	^ s u [ n a d o ] k e e $	0
@@ -3540,7 +3540,7 @@ ja	カウンセラー	k a u N s e r a a	^ k a [ u ] N s e r a a $	0
 ja	売れ残り	u r e n o k o r i	^ u [ r e n o k o r i $	0
 ja	ピタ	p i t a	^ p i [ t a $	0
 ja	無駄足	m u d a a sh i	^ m u [ d a a sh i $	0
-ja	もったいなく	m o cl t a i n a k u	^ m o [ cl t a i n a ] k u $	1
+ja	防衛庁	b o o e e ch o o	^ b o [ o e ] e ch o o $	1
 ja	雷門	k a m i n a r i m o N	^ k a [ m i n a ] r i m o N $	0
 ja	絵	e	^ e $	0
 ja	痛ましい	i t a m a sh i i	^ i [ t a m a sh i ] i $	0
@@ -3549,9 +3549,9 @@ ja	コミュニティ	k o my u n i t i	^ k o [ my u ] n i t i $	0
 ja	最小	s a i sh o o	^ s a [ i sh o o $	0
 ja	悲しき	k a n a sh i k i	^ k a [ n a sh i ] k i $	0
 ja	さぼり	s a b o r i	^ s a [ b o ] r i $	0
-ja	じゃれ	j a r e	^ j a [ r e $	1
+ja	神さま	k a m i s a m a	^ k a ] m i s a m a $	1
 ja	伊方	i k a t a	^ i [ k a t a $	0
-ja	忘れっぽい	w a s u r e cl p o i	^ w a [ s u r e cl p o ] i $	1
+ja	のぼ	n o b o	^ n o [ b o $	1
 ja	立方体	r i cl p o o t a i	^ r i [ cl p o o t a i $	0
 ja	持ち家	m o ch i i e	^ m o [ ch i i e $	0
 ja	巻	m a k i	^ m a ] k i $	0
@@ -3560,16 +3560,16 @@ ja	望ん	n o z o N	^ n o [ z o N $	0
 ja	平謝り	h i r a a y a m a r i	^ h i [ r a a ] y a m a r i $	0
 ja	背負い	s e o i	^ s e [ o ] i $	0
 ja	ソナー	s o n a a	^ s o ] n a a $	0
-ja	いっか	i cl k a	^ i ] cl k a $	1
+ja	十日町	t o o k a m a ch i	^ t o [ o k a ] m a ch i $	1
 ja	おもり	o m o r i	^ o [ m o r i $	0
-ja	ウォール・ストリート・ジャーナル	w o o r u s u t o r i i t o j a a n a r u	^ w o [ o r u s u t o r i i t o j a ] a n a r u $	1
+ja	ザー	z a a	^ z a ] a $	1
 ja	キャッチボール	ky a cl ch i b o o r u	^ ky a [ cl ch i b o ] o r u $	1
 ja	義足	g i s o k u	^ g i [ s o k u $	0
 ja	巨人	ky o j i N	^ ky o [ j i N $	0
 ja	いそ	i s o	^ i ] s o $	0
 ja	定石	j o o s e k i	^ j o [ o s e k i $	0
 ja	欠い	k a i	^ k a [ i $	0
-ja	ちげ	ch i g e	^ ch i ] g e $	1
+ja	宝塚歌劇団	t a k a r a z u k a k a g e k i d a N	^ t a [ k a r a z u k a k a g e k i ] d a N $	1
 ja	厩	u m a y a	^ u [ m a y a $	0
 ja	奏でる	k a n a d e r u	^ k a [ n a d e ] r u $	0
 ja	大子	d a i g o	^ d a [ i g o $	0
@@ -3582,7 +3582,7 @@ ja	チヂミ	ch i j i m i	^ ch i [ j i m i $	0
 ja	主因	sh u i N	^ sh u [ i N $	0
 ja	気密	k i m i ts u	^ k i [ m i ts u $	0
 ja	甘楽	k a N r a	^ k a [ N r a $	0
-ja	働かせ	h a t a r a k a s e	^ h a [ t a r a k a s e $	1
+ja	巨尻	ky o sh i r i	^ ky o ] sh i r i $	1
 ja	城門	j o o m o N	^ j o [ o m o N $	0
 ja	教わっ	o s o w a cl	^ o [ s o w a cl $	0
 ja	ゾイド	z o i d o	^ z o ] i d o $	0
@@ -3600,7 +3600,7 @@ ja	舞い上がる	m a i a g a r u	^ m a [ i a g a ] r u $	0
 ja	ボボ	b o b o	^ b o ] b o $	0
 ja	営ま	i t o n a m a	^ i [ t o n a ] m a $	0
 ja	バンギ	b a N g i	^ b a ] N g i $	0
-ja	ラサール石井	r a s a a r u i sh i i	^ r a [ s a ] a r u i sh i i $	1
+ja	くろし	k u r o sh i	^ k u [ r o ] sh i $	1
 ja	暮らそ	k u r a s o	^ k u [ r a s o $	0
 ja	上向い	u w a m u i	^ u [ w a m u i $	0
 ja	コケる	k o k e r u	^ k o [ k e ] r u $	0
@@ -3612,7 +3612,7 @@ ja	花園	h a n a z o n o	^ h a [ n a z o n o $	0
 ja	かざし	k a z a sh i	^ k a [ z a sh i $	0
 ja	実生活	j i cl s e e k a ts u	^ j i [ cl s e ] e k a ts u $	0
 ja	快挙	k a i ky o	^ k a ] i ky o $	0
-ja	多摩川	t a m a g a w a	^ t a [ m a ] g a w a $	1
+ja	スーパーファミコン	s u u p a a f a m i k o N	^ s u [ u p a a f a ] m i k o N $	1
 ja	効き	k i k i	^ k i [ k i $	0
 ja	頭ごなし	a t a m a g o n a sh i	^ a [ t a m a g o ] n a sh i $	0
 ja	下記	k a k i	^ k a ] k i $	0
@@ -3623,9 +3623,9 @@ ja	きじ	k i j i	^ k i ] j i $	0
 ja	中国共産党	ch u u g o k u ky o o s a N t o o	^ ch u ] u g o k u ky o o s a N t o o $	1
 ja	教委	ky o o i	^ ky o ] o i $	0
 ja	着か	ch a cl k a	^ ch a [ cl k a $	1
-ja	言い様	i i y o o	^ i [ i y o o $	1
+ja	ダクネス	d a k u n e s u	^ d a # k u # n e ] s u $	1
 ja	コング	k o N g u	^ k o ] N g u $	0
-ja	横浜ベイスターズ	y o k o h a m a b e i s u t a a z u	^ y o [ k o h a m a b e ] i s u t a a z u $	1
+ja	裂	k i r e	^ k i ] r e $	1
 ja	涙腺	r u i s e N	^ r u [ i s e N $	0
 ja	積雪	s e k i s e ts u	^ s e [ k i s e ts u $	0
 ja	ギリギリ	g i r i g i r i	^ g i [ r i g i ] r i $	0
@@ -3635,10 +3635,10 @@ ja	反り	s o r i	^ s o [ r i $	0
 ja	ハイド	h a i d o	^ h a ] i d o $	0
 ja	見合わせる	m i a w a s e r u	^ m i [ a w a s e ] r u $	0
 ja	磐田	i w a t a	^ i [ w a t a $	0
-ja	マッチングアプリ	m a cl ch i N g u a p u r i	^ m a [ cl ch i N g u a ] p u r i $	1
+ja	宇都宮線	u ts u n o m i y a s e N	^ u [ ts u n o m i y a s e N $	1
 ja	帰る	k a e r u	^ k a ] e r u $	0
 ja	ショパン	sh o p a N	^ sh o ] p a N $	0
-ja	エクシーズ	e k u sh i i z u	^ e ] k u sh i i z u $	1
+ja	かしろ	k a sh i r o	^ k a [ sh i ] r o $	1
 ja	貰お	m o r a o	^ m o [ r a o $	0
 ja	抱き締め	d a k i sh i m e	^ d a [ k i sh i m e $	0
 ja	辛	k a r a sh i	^ k a ] r a sh i $	0
@@ -3654,22 +3654,22 @@ ja	大高	o o d a k a	^ o ] o d a k a $	0
 ja	散弾	s a N d a N	^ s a [ N d a N $	0
 ja	ベクター	b e k u t a a	^ b e ] k u t a a $	0
 ja	セクト	s e k u t o	^ s e ] k u t o $	0
-ja	粒状	ry u u j o o	^ ry u [ u j o o $	1
-ja	セイコーマート	s e i k o o m a a t o	^ s e [ i k o o m a ] a t o $	1
-ja	モフ	m o f u	^ m o # f u $	1
+ja	それでは	s o r e d e w a	^ s o [ r e d e ] w a $	1
+ja	ょっくら	y o cl k u r a	^ y o [ cl k u r a $	1
+ja	もったいなく	m o cl t a i n a k u	^ m o [ cl t a i n a ] k u $	1
 ja	カシオ	k a sh i o	^ k a ] sh i o $	0
 ja	ヒール	h i i r u	^ h i ] i r u $	0
 ja	白神	sh i r a k a m i	^ sh i [ r a k a m i $	0
 ja	すっとぼけ	s u cl t o b o k e	^ s u [ cl t o b o k e $	0
 ja	じゃあ	j a a	^ j a ] a $	0
-ja	ジョブチェンジ	j o b u ch e N j i	^ j o [ b u ch e ] N j i $	1
+ja	ネイルサロン	n e i r u s a r o N	^ n e [ i r u s a ] r o N $	1
 ja	食べ物	t a b e m o n o	^ t a [ b e m o ] n o $	0
 ja	新劇	sh i N g e k i	^ sh i [ N g e k i $	0
 ja	銀山	g i N z a N	^ g i ] N z a N $	0
 ja	とかし	t o k a sh i	^ t o [ k a ] sh i $	1
 ja	立ち寄り	t a ch i y o r i	^ t a [ ch i y o r i $	0
 ja	精査	s e e s a	^ s e ] e s a $	0
-ja	よろしくっ	y o r o sh i k u cl	^ y o [ r o sh i ] k u cl $	1
+ja	知ったかぶり	sh i cl t a k a b u r i	^ sh i [ cl t a k a b u r i $	1
 ja	完遂	k a N s u i	^ k a [ N s u i $	0
 ja	スタビライザー	s u t a b i r a i z a a	^ s u [ t a b i r a ] i z a a $	0
 ja	絵かき	e k a k i	^ e [ k a k i $	0
@@ -3677,12 +3677,12 @@ ja	持ち掛け	m o ch i k a k e	^ m o [ ch i k a k e $	0
 ja	拘る	k a k a w a r u	^ k a [ k a w a ] r u $	0
 ja	羊毛	y o o m o o	^ y o [ o m o o $	0
 ja	アロー	a r o o	^ a ] r o o $	0
-ja	テルミ	t e r u m i	^ t e [ r u m i $	1
+ja	スキマスイッチ	s u k i m a s u i cl ch i	^ s u [ k i m a s u i ] cl ch i $	1
 ja	人違い	h i t o ch i g a i	^ h i [ t o ch i ] g a i $	0
 ja	承諾	sh o o d a k u	^ sh o [ o d a k u $	0
 ja	警護	k e e g o	^ k e ] e g o $	0
 ja	上面	u w a ts u r a	^ u [ w a ts u r a $	0
-ja	言い出す	i i d a s u	^ i [ i d a ] s u $	1
+ja	ぅん	u N	^ u ] N $	1
 ja	かよっ	k a y o cl	^ k a [ y o cl $	0
 ja	キングコング	k i N g u k o N g u	^ k i [ N g u k o ] N g u $	0
 ja	戸畑	t o b a t a	^ t o [ b a t a $	0
@@ -3693,16 +3693,16 @@ ja	北門	k i t a m o N	^ k i [ t a m o N $	0
 ja	能美	n o m i	^ n o [ m i $	0
 ja	イケ	i k e	^ i [ k e $	0
 ja	頂ける	i t a d a k e r u	^ i [ t a d a k e r u $	0
-ja	お鍋	o n a b e	^ o [ n a ] b e $	1
+ja	シフ	sh i f u	^ sh i ] f u $	1
 ja	ビートル	b i i t o r u	^ b i ] i t o r u $	0
 ja	再編	s a i h e N	^ s a [ i h e N $	0
 ja	脱字	d a ts u j i	^ d a [ ts u j i $	0
 ja	ヴァネッサ	b a n e cl s a	^ b a [ n e ] cl s a $	0
 ja	痛み	i t a m i	^ i [ t a m i $	0
-ja	皮下脂肪	h i k a sh i b o o	^ h i [ k a sh i ] b o o $	1
+ja	ラッスンゴレライ	r a cl s u N g o r e r a i	^ r a [ cl s u N g o # r e ] r a i $	1
 ja	更	s a r a	^ s a ] r a $	0
 ja	大道	d a i d o o	^ d a [ i d o o $	0
-ja	ンゴ	N g o	^ N [ g o $	1
+ja	ノラガミ	n o r a g a m i	^ n o [ r a ] g a m i $	1
 ja	マーティン	m a a t i N	^ m a ] a t i N $	0
 ja	変わん	k a w a N	^ k a [ w a N $	0
 ja	ストアー	s u t o a a	^ s u [ t o ] a a $	0
@@ -3720,7 +3720,7 @@ ja	ワーキング	w a a k i N g u	^ w a [ a k i ] N g u $	0
 ja	トリートメント	t o r i i t o m e N t o	^ t o [ r i ] i t o m e N t o $	0
 ja	磁石	j i sh a k u	^ j i ] sh a k u $	0
 ja	ベンチャー	b e N ch a a	^ b e ] N ch a a $	0
-ja	厚化粧	a ts u g e sh o o	^ a [ ts u g e ] sh o o $	1
+ja	お盆	o b o N	^ o [ b o ] N $	1
 ja	肯定	k o o t e e	^ k o [ o t e e $	0
 ja	千代丸	ch i y o m a r u	^ ch i [ y o m a r u $	0
 ja	むつかしい	m u ts u k a sh i i	^ m u [ ts u k a sh i ] i $	0
@@ -3746,12 +3746,12 @@ ja	採算	s a i s a N	^ s a [ i s a N $	0
 ja	抑え込む	o s a e k o m u	^ o [ s a e k o ] m u $	0
 ja	野草	y a s o o	^ y a [ s o o $	0
 ja	レインコート	r e i N k o o t o	^ r e [ i N k o ] o t o $	0
-ja	はね	h a n e	^ h a [ n e $	1
+ja	一区切り	h i t o k u g i r i	^ h i [ t o ] k u g i r i $	1
 ja	めんどく	m e N d o k u	^ m e [ N d o ] k u $	0
 ja	文雄	f u m i o	^ f u [ m i o $	0
 ja	岸和田	k i sh i w a d a	^ k i [ sh i w a d a $	0
 ja	修繕	sh u u z e N	^ sh u [ u z e N $	0
-ja	ゴラク	g o r a k u	^ g o [ r a k u $	1
+ja	チェックメイト	ch e cl k u m e i t o	^ ch e [ cl k u m e ] i t o $	1
 ja	義母	g i b o	^ g i ] b o $	0
 ja	こがね	k o g a n e	^ k o [ g a n e $	0
 ja	スピナー	s u p i n a a	^ s u [ p i ] n a a $	0
@@ -3759,7 +3759,7 @@ ja	むち	m u ch i	^ m u ] ch i $	0
 ja	正統	s e e t o o	^ s e [ e t o o $	0
 ja	開業医	k a i gy o o i	^ k a [ i gy o ] o i $	0
 ja	常備	j o o b i	^ j o ] o b i $	0
-ja	かも	k a m o	^ k a ] m o $	1
+ja	見てくれ	m i t e k u r e	^ m i [ t e k u r e $	1
 ja	点眼	t e N g a N	^ t e [ N g a N $	0
 ja	行き届い	i k i t o d o i	^ i [ k i t o d o ] i $	0
 ja	枢機卿	s u u k i ky o o	^ s u [ u k i ] ky o o $	0
@@ -3767,11 +3767,11 @@ ja	エストニア	e s u t o n i a	^ e [ s u t o n i a $	0
 ja	降圧	k o o a ts u	^ k o [ o a ts u $	0
 ja	凍土	t o o d o	^ t o ] o d o $	0
 ja	翌年	y o k u n e N	^ y o [ k u n e N $	0
-ja	次第に	sh i d a i n i	^ sh i [ d a i n i $	1
-ja	シゴ	sh i g o	^ sh i [ g o $	1
-ja	お花畑	o h a n a b a t a k e	^ o [ h a n a b a ] t a k e $	1
+ja	有り得	a r i e	^ a [ r i e $	1
+ja	という	t o i u	^ t o [ i u $	1
+ja	思う存分	o m o u z o N b u N	^ o [ m o ] u z o N b u N $	1
 ja	戦士	s e N sh i	^ s e ] N sh i $	0
-ja	きだ	k i d a	^ k i [ d a $	1
+ja	あに	a n i	^ a ] n i $	1
 ja	生み出さ	u m i d a s a	^ u [ m i d a ] s a $	0
 ja	ウィンド	w i N d o	^ w i ] N d o $	0
 ja	父兄	f u k e e	^ f u ] k e e $	0
@@ -3794,17 +3794,17 @@ ja	特使	t o k u sh i	^ t o ] k u sh i $	0
 ja	馬鹿らしく	b a k a r a sh i k u	^ b a [ k a r a sh i ] k u $	1
 ja	高原	k o o g e N	^ k o [ o g e N $	0
 ja	義理	g i r i	^ g i [ r i $	0
-ja	市区	sh i k u	^ sh i [ k u $	1
-ja	爆誕	b a k u t a N	^ b a ] k u # t a ] N $	1
-ja	三拍子	s a N by o o sh i	^ s a [ N by o ] o sh i $	1
+ja	トッキュウジャー	t o cl ky u u j a a	^ t o [ cl # ky u ] u j a a $	1
+ja	ネキ	n e k i	^ n e # k i $	1
+ja	凍	k o o	^ k o [ o $	1
 ja	関門	k a N m o N	^ k a [ N m o N $	0
 ja	出揃っ	d e s o r o cl	^ d e [ s o r o cl $	0
 ja	ココ	k o k o	^ k o [ k o $	0
-ja	エム	e m u	^ e ] m u $	1
+ja	取りつかれ	t o r i ts u k a r e	^ t o [ r i ts u k a r e $	1
 ja	綱吉	ts u n a y o sh i	^ ts u [ n a ] y o sh i $	0
 ja	ラディカル	r a d i k a r u	^ r a ] d i k a r u $	0
 ja	市議会	sh i g i k a i	^ sh i [ g i ] k a i $	0
-ja	インセプション	i N s e p u sh o N	^ i ] N s e p u # sh o ] N $	1
+ja	ブラッドボーン	b u r a cl d o b o o N	^ b u [ r a ] cl d o # b o [ o N $	1
 ja	憎たらしい	n i k u t a r a sh i i	^ n i [ k u t a r a sh i ] i $	0
 ja	既刊	k i k a N	^ k i [ k a N $	0
 ja	とまっ	t o m a cl	^ t o [ m a cl $	0
@@ -3829,16 +3829,16 @@ ja	けっ	k e cl	^ k e ] cl $	0
 ja	叢	k u s a m u r a	^ k u [ s a m u r a $	0
 ja	競輪	k e e r i N	^ k e [ e r i N $	0
 ja	分か	w a k a	^ w a [ k a $	1
-ja	ファッ	f a cl	^ f a ] cl $	1
+ja	もす	m o s u	^ m o [ s u $	1
 ja	シグ	sh i g u	^ sh i ] g u $	0
 ja	メロン	m e r o N	^ m e ] r o N $	0
 ja	農学部	n o o g a k u b u	^ n o [ o g a ] k u b u $	0
 ja	オフセット	o f u s e cl t o	^ o [ f u s e ] cl t o $	0
 ja	ぎゃく	gy a k u	^ gy a [ k u $	0
-ja	手っ取り早く	t e cl t o r i b a y a k u	^ t e [ cl t o r i b a y a ] k u $	1
+ja	憐	a w a r e	^ a ] w a r e $	1
 ja	許そ	y u r u s o	^ y u [ r u ] s o $	0
 ja	主題	sh u d a i	^ sh u [ d a i $	0
-ja	内務省	n a i m u sh o o	^ n a [ i m u ] sh o o $	1
+ja	まろん	m a r o N	^ m a ] r o N $	1
 ja	滑ら	s u b e r a	^ s u [ b e ] r a $	0
 ja	改造	k a i z o o	^ k a [ i z o o $	0
 ja	サイゼ	s a i z e	^ s a ] i z e $	0
@@ -3858,12 +3858,12 @@ ja	ふかし	f u k a sh i	^ f u [ k a ] sh i $	0
 ja	披露宴	h i r o o e N	^ h i [ r o ] o e N $	0
 ja	混声	k o N s e i	^ k o [ N s e i $	0
 ja	ドカン	d o k a N	^ d o [ k a ] N $	0
-ja	遅ればせながら	o k u r e b a s e n a g a r a	^ o [ k u r e b a s e n a ] g a r a $	1
+ja	ぁぁ	a a	^ a ] a $	1
 ja	真昼間	m a cl p i r u m a	^ m a [ cl p i ] r u m a $	0
 ja	ワールド	w a a r u d o	^ w a ] a r u d o $	0
 ja	ガク	g a k u	^ g a ] k u $	0
 ja	ハイチ	h a i ch i	^ h a ] i ch i $	0
-ja	御徒	o k a ch i	^ o [ k a ] ch i $	1
+ja	わが子	w a g a k o	^ w a ] g a k o $	1
 ja	滑川	n a m e k a w a	^ n a [ m e ] k a w a $	0
 ja	トランク	t o r a N k u	^ t o [ r a ] N k u $	0
 ja	智則	t o m o n o r i	^ t o [ m o ] n o r i $	0
@@ -3872,26 +3872,26 @@ ja	湯気	y u g e	^ y u ] g e $	0
 ja	ネス	n e s u	^ n e ] s u $	0
 ja	優雅	y u u g a	^ y u ] u g a $	0
 ja	タコス	t a k o s u	^ t a ] k o s u $	0
-ja	ヴァ	v a	^ v a $	1
+ja	崎陽軒	k i y o o k e N	^ k i [ y o ] o k e N $	1
 ja	びっくり	b i cl k u r i	^ b i [ cl k u ] r i $	0
 ja	チャッキー	ch a cl k i i	^ ch a ] cl # k i ] i $	0
 ja	立ち上がっ	t a ch i a g a cl	^ t a [ ch i a g a cl $	0
-ja	轟かせ	t o d o r o k a s e	^ t o [ d o r o k a ] s e $	1
+ja	お年	o t o sh i	^ o [ t o sh i $	1
 ja	引きずり込ま	h i k i z u r i k o m a	^ h i [ k i z u r i k o ] m a $	1
 ja	セラピスト	s e r a p i s u t o	^ s e [ r a p i ] s u t o $	0
 ja	マツダ	m a ts u d a	^ m a ] ts u d a $	0
 ja	北東	h o k u t o o	^ h o [ k u t o o $	0
 ja	震度	sh i N d o	^ sh i ] N d o $	0
 ja	取扱	t o r i a ts u k a i	^ t o [ r i a ts u k a i $	0
-ja	共同通信社	ky o o d o o ts u u sh i N sh a	^ ky o [ o d o o ts u u sh i ] N sh a $	1
+ja	どういたしまして	d o o i t a sh i m a sh i t e	^ d o ] o # i [ t a sh i m a ] sh i t e $	1
 ja	一節	i cl s e ts u	^ i [ cl s e ts u $	0
 ja	ヴェロニカ	b e r o n i k a	^ b e [ r o ] n i k a $	0
-ja	ルド	r u d o	^ r u ] d o $	1
+ja	奏で	s o o d e	^ s o ] o d e $	1
 ja	ポリエステル	p o r i e s u t e r u	^ p o [ r i e ] s u t e r u $	0
 ja	リッター	r i cl t a a	^ r i [ cl t a a $	0
 ja	とげ	t o g e	^ t o [ g e $	0
 ja	サンボ	s a N b o	^ s a ] N b o $	0
-ja	ザ・イヤー	z a i y a a	^ z a _ i [ y a ] a $	1
+ja	ング	N g u	^ N [ g u $	1
 ja	ハモンド	h a m o N d o	^ h a ] m o N d o $	0
 ja	市域	sh i i k i	^ sh i ] i k i $	1
 ja	唐津	k a r a ts u	^ k a ] r a ts u $	0
@@ -3905,9 +3905,9 @@ ja	大門	d a i m o N	^ d a ] i m o N $	0
 ja	イオン化	i o N k a	^ i [ o N k a $	0
 ja	せんせい	s e N s e i	^ s e [ N s e i $	0
 ja	貯まら	t a m a r a	^ t a [ m a r a $	0
-ja	云	u N	^ u ] N $	1
-ja	往	s a k i	^ s a [ k i $	1
-ja	ター	t a a	^ t a ] a $	1
+ja	正さ	t a d a sh i s a	^ t a ] d a sh i s a $	1
+ja	キタサンブラック	k i t a s a N b u r a cl k u	^ k i [ t a s a N b u r a ] cl k u $	1
+ja	兼ね	k a n e	^ k a [ n e $	1
 ja	間欠泉	k a N k e ts u s e N	^ k a [ N k e ts u ] s e N $	0
 ja	裕美	h i r o m i	^ h i [ r o m i $	0
 ja	ジハード	j i h a a d o	^ j i [ h a ] a d o $	0
@@ -3917,7 +3917,7 @@ ja	弾性	d a N s e e	^ d a [ N s e e $	0
 ja	更新	k o o sh i N	^ k o [ o sh i N $	0
 ja	比喩	h i y u	^ h i ] y u $	0
 ja	っぽかっ	cl p o k a cl	^ cl [ p o ] k a cl $	0
-ja	ものの	m o n o n o	^ m o [ n o n o $	1
+ja	預	a z u k a	^ a [ z u k a $	1
 ja	譜面	f u m e N	^ f u [ m e N $	0
 ja	収納	sh u u n o o	^ sh u [ u n o o $	0
 ja	愛し合い	a i sh i a i	^ a [ i sh i a ] i $	0
@@ -3927,24 +3927,24 @@ ja	株券	k a b u k e N	^ k a [ b u k e N $	0
 ja	雨季	u k i	^ u ] k i $	0
 ja	柔術	j u u j u ts u	^ j u [ u j u ts u $	0
 ja	デポジット	d e p o j i cl t o	^ d e [ p o ] j i cl t o $	0
-ja	そこで	s o k o d e	^ s o [ k o d e $	1
+ja	やってこ	y a cl t e k o	^ y a [ cl t e k o $	1
 ja	恒常	k o o j o o	^ k o [ o j o o $	0
 ja	無毒	m u d o k u	^ m u ] d o k u $	0
 ja	偶数	g u u s u u	^ g u [ u s u ] u $	0
-ja	つかわ	ts u k a w a	^ ts u [ k a w a $	1
+ja	ボディビルダー	b o d i b i r u d a a	^ b o [ d i b i ] r u d a a $	1
 ja	ロアッソ	r o a cl s o	^ r o # a ] cl # s o $	1
 ja	ぇや	e y a	^ e ] y a $	1
 ja	整列	s e e r e ts u	^ s e [ e r e ts u $	0
 ja	デンプン	d e N p u N	^ d e [ N p u N $	0
 ja	古屋	k o y a	^ k o ] y a $	0
-ja	チルノ	ch i r u n o	^ ch i ] r u n o $	1
+ja	四角形	sh i k a cl k e e	^ sh i [ k a ] cl k e e $	1
 ja	貧血	h i N k e ts u	^ h i [ N k e ts u $	0
 ja	老女	r o o j o	^ r o ] o j o $	0
 ja	クリア	k u r i a	^ k u [ r i ] a $	0
-ja	ご愁傷さま	g o sh u u sh o o s a m a	^ g o [ sh u u sh o o s a m a $	1
+ja	関西テレビ	k a N s a i t e r e b i	^ k a [ N s a i t e ] r e b i $	1
 ja	カーテンコール	k a a t e N k o o r u	^ k a [ a t e N k o ] o r u $	0
 ja	核保有	k a k u h o y u u	^ k a [ k u h o ] y u u $	0
-ja	ウホウホ	u h o u h o	^ u # h o ] u # h o $	1
+ja	いしょ	i sh o	^ i ] sh o $	1
 ja	グライダー	g u r a i d a a	^ g u [ r a ] i d a a $	0
 ja	またもや	m a t a m o y a	^ m a [ t a ] m o y a $	0
 ja	東洋大学	t o o y o o d a i g a k u	^ t o [ o y o o d a ] i g a k u $	0
@@ -3959,19 +3959,19 @@ ja	ロイヤリティ	r o i y a r i t i	^ r o [ i y a ] r i t i $	0
 ja	重松	sh i g e m a ts u	^ sh i [ g e ] m a ts u $	0
 ja	凍死	t o o sh i	^ t o [ o sh i $	0
 ja	プロフィール	p u r o f i i r u	^ p u [ r o f i ] i r u $	0
-ja	のぼ	n o b o	^ n o [ b o $	1
-ja	然るべき	sh i k a r u b e k i	^ sh i [ k a r u b e ] k i $	1
+ja	御蔵	o g u r a	^ o [ g u r a $	1
+ja	光ファイバー	h i k a r i f a i b a a	^ h i [ k a r i f a ] i b a a $	1
 ja	精米	s e e m a i	^ s e [ e m a i $	0
 ja	熱情	n e ts u j o o	^ n e [ ts u j o o $	0
-ja	りき	r i k i	^ r i ] k i $	1
+ja	津軽海峡	ts u g a r u k a i ky o o	^ ts u [ g a r u k a ] i ky o o $	1
 ja	沖田	o k i t a	^ o [ k i t a $	0
 ja	すさまじい	s u s a m a j i i	^ s u [ s a m a j i ] i $	0
-ja	出遅れ	d e o k u r e	^ d e [ o k u r e $	1
+ja	ティザー	t i z a a	^ t i # z a ] a $	1
 ja	自伝	j i d e N	^ j i [ d e N $	0
-ja	ベ	b e	^ b e $	1
-ja	凍	k o o	^ k o [ o $	1
-ja	日に日に	h i n i h i n i	^ h i [ n i h i n i $	1
-ja	ヘパリーゼ	e p a r i i z e	^ e # p a ] r i i z e $	1
+ja	コル	k o r u	^ k o ] r u $	1
+ja	幾らか	i k u r a k a	^ i ] k u r a k a $	1
+ja	継が	ts u g i g a	^ ts u [ g i g a $	1
+ja	マッチングアプリ	m a cl ch i N g u a p u r i	^ m a [ cl ch i N g u a ] p u r i $	1
 ja	コンセント	k o N s e N t o	^ k o ] N s e N t o $	0
 ja	肉	n i k u	^ n i [ k u $	0
 ja	ひい	h i i	^ h i [ i $	0
@@ -3982,29 +3982,29 @@ ja	京山	ky o o z a N	^ ky o ] o z a N $	0
 ja	押し上げる	o sh i a g e r u	^ o [ sh i a g e ] r u $	0
 ja	居座る	i s u w a r u	^ i [ s u w a ] r u $	0
 ja	きたん	k i t a N	^ k i [ t a N $	0
-ja	ワームホール	w a a m u h o o r u	^ w a [ a m u h o ] o r u $	1
-ja	クシャ	k u sh a	^ k u ] sh a $	1
+ja	蟲師	m u sh i sh i	^ m u [ sh i ] sh i $	1
+ja	ハリーポッター	h a r i i p o cl t a a	^ h a ] r i i p o cl t a a $	1
 ja	汲み上げ	k u m i a g e	^ k u [ m i a g e $	0
 ja	展開	t e N k a i	^ t e [ N k a i $	0
-ja	ぽつんと	p o ts u N t o	^ p o [ ts u ] N t o $	1
+ja	よくもまあ	y o k u m o m a a	^ y o [ k u m o m a a $	1
 ja	月餅	g e cl p e e	^ g e [ cl p e e $	0
-ja	為さ	n a s a	^ n a ] s a $	1
+ja	よろしくっ	y o r o sh i k u cl	^ y o [ r o sh i ] k u cl $	1
 ja	干し	h o sh i	^ h o ] sh i $	0
 ja	戦記	s e N k i	^ s e ] N k i $	0
 ja	シル	sh i r u	^ sh i ] r u $	0
 ja	シェード	sh e e d o	^ sh e ] e d o $	0
 ja	勝利	sh o o r i	^ sh o ] o r i $	0
-ja	お玉	o t a m a	^ o [ t a ] m a $	1
-ja	ジェルネイル	j e r u n e i r u	^ j e [ r u n e ] i r u $	1
+ja	江戸川	e d o g a w a	^ e [ d o g a w a $	1
+ja	ォー	o o	^ o [ o $	1
 ja	投げ込ん	n a g e k o N	^ n a [ g e k o ] N $	0
 ja	車掌	sh a sh o o	^ sh a [ sh o o $	0
 ja	ホーキング	h o o k i N g u	^ h o [ o k i ] N g u $	0
-ja	では	d e w a	^ d e ] w a $	1
+ja	ビッグコミックス	b i cl g u k o m i cl k u s u	^ b i [ cl g u k o ] m i cl k u s u $	1
 ja	ロックオン	r o cl k u o N	^ r o [ cl k u ] o N $	0
 ja	内縁	n a i e N	^ n a [ i e N $	0
 ja	西新宿	n i sh i sh i N j u k u	^ n i [ sh i sh i ] N j u k u $	0
 ja	皇族	k o o z o k u	^ k o [ o z o k u $	0
-ja	一人称	i ch i n i N sh o o	^ i [ ch i n i ] N sh o o $	1
+ja	ディルド	d i r u d o	^ d i [ r u ] d o $	1
 ja	頸部	k e e b u	^ k e ] e b u $	0
 ja	擦る	k o s u r u	^ k o [ s u ] r u $	0
 ja	格段	k a k u d a N	^ k a [ k u d a N $	0
@@ -4016,34 +4016,34 @@ ja	親切心	sh i N s e ts u sh i N	^ sh i [ N s e ts u ] sh i N $	0
 ja	アルミン	a r u m i N	^ a ] r u m i N $	0
 ja	じいちゃん	j i i ch a N	^ j i ] i ch a N $	1
 ja	フライデー	f u r a i d e e	^ f u [ r a ] i d e e $	0
-ja	ポキ	p o k i	^ p o ] k i $	1
-ja	積乱雲	s e k i r a N u N	^ s e [ k i r a ] N u N $	1
+ja	力尽き	ch i k a r a ts u k i	^ ch i [ k a r a ts u k i $	1
+ja	ゅら	y u r a	^ y u ] r a $	1
 ja	ツーリズム	ts u u r i z u m u	^ ts u [ u r i ] z u m u $	0
 ja	影山	k a g e y a m a	^ k a [ g e y a m a $	0
 ja	実力	j i ts u ry o k u	^ j i [ ts u ry o k u $	0
 ja	暴き	a b a k i	^ a [ b a ] k i $	0
 ja	幅広い	h a b a h i r o i	^ h a [ b a h i r o ] i $	0
-ja	相まって	a i m a cl t e	^ a ] i m a cl t e $	1
+ja	モフ	m o f u	^ m o # f u $	1
 ja	成	n a r i	^ n a [ r i $	0
-ja	キャプ	ky a p u	^ ky a ] p u $	1
+ja	どうして	d o o sh i t e	^ d o ] o sh i t e $	1
 ja	漬け	z u k e	^ z u ] k e $	0
 ja	受け持ち	u k e m o ch i	^ u [ k e m o ch i $	0
 ja	多角	t a k a k u	^ t a [ k a k u $	0
 ja	謙太郎	k e N t a r o o	^ k e [ N t a r o o $	0
 ja	黄土	o o d o	^ o ] o d o $	0
-ja	腹の中	h a r a n o n a k a	^ h a [ r a ] n o n a k a $	1
+ja	我と	w a r e t o	^ w a ] r e t o $	1
 ja	アドバンスド	a d o b a N s u d o	^ a [ d o b a ] N s u d o $	0
 ja	シエル	sh i e r u	^ sh i [ e ] r u $	0
-ja	ネイルサロン	n e i r u s a r o N	^ n e [ i r u s a ] r o N $	1
+ja	その間	s o n o k a N	^ s o [ n o k a ] N $	1
 ja	宜しけれ	y o r o sh i k e r e	^ y o [ r o sh i ] k e r e $	0
 ja	反発	h a N p a ts u	^ h a [ N p a ts u $	0
 ja	悟	s a t o r u	^ s a [ t o r u $	0
 ja	ヒューム	hy u u m u	^ hy u ] u m u $	0
-ja	ガーディアンズ・オブ・ギャラクシー	g a a d i a N z u o b u gy a r a k u sh i i	^ g a [ a d i a N z u o b u gy a r a k u sh i i $	1
+ja	クロムハーツ	k u r o m u h a a ts u	^ k u [ r o m u h a ] a ts u $	1
 ja	祝い事	i w a i g o t o	^ i [ w a i g o t o $	0
 ja	俗語	z o k u g o	^ z o [ k u g o $	0
 ja	不穏	f u o N	^ f u [ o N $	0
-ja	のに	n o n i	^ n o ] n i $	1
+ja	バリ島	b a r i t o o	^ b a [ r i t o o $	1
 ja	有り難う	a r i g a t a u	^ a [ r i g a t a ] u $	0
 ja	登板	t o o b a N	^ t o [ o b a N $	0
 ja	羊	h i ts u j i	^ h i [ ts u j i $	0
@@ -4058,7 +4058,7 @@ ja	急かさ	ky u u k a s a	^ ky u [ u k a s a $	0
 ja	戦前	s e N z e N	^ s e [ N z e N $	0
 ja	ダイジェスト	d a i j e s u t o	^ d a ] i j e s u t o $	0
 ja	見	m i	^ m i $	0
-ja	法華経	h o k e ky o o	^ h o [ k e ky o o $	1
+ja	だい	d a i	^ d a ] i $	1
 ja	いまや	i m a y a	^ i ] m a y a $	1
 ja	朝	a s a	^ a ] s a $	0
 ja	ケーブル	k e e b u r u	^ k e [ e b u r u $	0
@@ -4100,7 +4100,7 @@ ja	津田	ts u d a	^ ts u [ d a $	0
 ja	遠賀	o N g a	^ o [ N g a $	0
 ja	片道	k a t a m i ch i	^ k a [ t a m i ch i $	0
 ja	定額	t e e g a k u	^ t e [ e g a k u $	0
-ja	お門違い	o k a d o ch i g a i	^ o [ k a d o ch i ] g a i $	1
+ja	何かと	n a n i k a t o	^ n a [ n i k a t o $	1
 ja	範子	n o r i k o	^ n o [ r i k o $	0
 ja	ナチ	n a ch i	^ n a ] ch i $	0
 ja	映し出さ	u ts u sh i d e s a	^ u [ ts u sh i ] d e s a $	0
@@ -4109,7 +4109,7 @@ ja	巨悪	ky o a k u	^ ky o [ a k u $	0
 ja	割り込む	w a r i k o m u	^ w a [ r i k o ] m u $	0
 ja	バスト	b a s u t o	^ b a ] s u t o $	0
 ja	セレーナ	s e r e e n a	^ s e [ r e ] e n a $	0
-ja	マット・デイモン	m a cl t o d e i m o N	^ m a ] cl t o _ d e ] i m o N $	1
+ja	小笠原諸島	o g a s a w a r a sh o t o o	^ o [ g a s a w a r a sh o ] t o o $	1
 ja	責	s e m e	^ s e [ m e $	0
 ja	掘	h o	^ h o $	0
 ja	浸し	h i t a sh i	^ h i [ t a ] sh i $	0
@@ -4125,7 +4125,7 @@ ja	狛	k o m a	^ k o ] m a $	0
 ja	悲しむ	k a n a sh i m u	^ k a [ n a sh i ] m u $	0
 ja	銅鑼	d o r a	^ d o [ r a $	0
 ja	かぶ	k a b u	^ k a [ b u $	0
-ja	クリーンアップ	k u r i i N a cl p u	^ k u [ r i i N a ] cl p u $	1
+ja	ワームホール	w a a m u h o o r u	^ w a [ a m u h o ] o r u $	1
 ja	引こ	h i k o	^ h i [ k o $	0
 ja	区民	k u m i N	^ k u ] m i N $	0
 ja	バッ	b a cl	^ b a ] cl $	0
@@ -4133,8 +4133,8 @@ ja	切り出さ	k i r i d a s a	^ k i [ r i d a ] s a $	0
 ja	琴平	k o t o h i r a	^ k o [ t o h i r a $	0
 ja	グロリア	g u r o r i a	^ g u [ r o ] r i a $	0
 ja	ヤクルト	y a k u r u t o	^ y a [ k u ] r u t o $	0
-ja	ゲームクリエイター	g e e m u k u r i e e t a a	^ g e ] e m u k u r i e e t a a $	1
-ja	タワマン	t a w a m a N	^ t a # w a ] m a N $	1
+ja	隔	h e d a t a	^ h e [ d a t a $	1
+ja	ッチ	cl ch i	^ cl [ ch i $	1
 ja	愛せ	a i s e	^ a [ i s e $	0
 ja	地獄	j i g o k u	^ j i [ g o k u $	0
 ja	生き恥	i k i h a j i	^ i [ k i h a j i $	0
@@ -4159,38 +4159,38 @@ ja	推論	s u i r o N	^ s u [ i r o N $	0
 ja	優れ	s u g u r e	^ s u [ g u ] r e $	0
 ja	時効	j i k o o	^ j i [ k o o $	0
 ja	鼓膜	k o m a k u	^ k o [ m a k u $	0
-ja	在りし	a r i sh i	^ a ] r i sh i $	1
+ja	ルキア	r u k i a	^ r u # k i [ a $	1
 ja	共栄	ky o o e e	^ ky o [ o e e $	0
-ja	知ったかぶり	sh i cl t a k a b u r i	^ sh i [ cl t a k a b u r i $	1
+ja	言い出せ	i i d a s e	^ i [ i d a s e $	1
 ja	炭鉱	t a N k o o	^ t a [ N k o o $	0
 ja	淘汰	t o o t a	^ t o ] o t a $	0
 ja	取締	t o r i sh i m a r i	^ t o [ r i sh i m a r i $	0
-ja	あさの	a s a n o	^ a ] s a n o $	1
+ja	ネクロ	n e k u r o	^ n e # k u ] r o $	1
 ja	オービス	o o b i s u	^ o ] o b i s u $	0
-ja	ぉぉぉ	o o o	^ o ] o o $	1
+ja	クシャ	k u sh a	^ k u ] sh a $	1
 ja	長所	ch o o sh o	^ ch o ] o sh o $	0
 ja	名将	m e e sh o o	^ m e [ e sh o o $	0
-ja	ろうし	r o o sh i	^ r o ] o sh i $	1
-ja	ローマ法王	r o o m a h o o o o	^ r o [ o m a h o o o ] o $	1
+ja	おやま	o y a m a	^ o ] y a # m a $	1
+ja	ゃべくり	y a b e k u r i	^ y a ] b e k u r i $	1
 ja	よりけり	y o r i k e r i	^ y o [ r i ] k e r i $	1
 ja	クレイマー	k u r e i m a a	^ k u [ r e ] i m a a $	0
 ja	かた	k a t a	^ k a [ t a $	0
-ja	イ	i	^ i $	1
+ja	オバさん	o b a s a N	^ o [ b a s a N $	1
 ja	描け	e g a k e	^ e [ g a k e $	0
 ja	洛陽	r a k u y o o	^ r a [ k u y o o $	0
 ja	絶やさ	t a y a s a	^ t a [ y a ] s a $	0
 ja	なぞなぞ	n a z o n a z o	^ n a [ z o n a z o $	0
-ja	ライブドアブログ	r a i b u d o a b u r o g u	^ r a ] i b u # d o [ a b u r o ] g u $	1
+ja	お答え	o k o t a e	^ o [ k o t a ] e $	1
 ja	広々	h i r o b i r o	^ h i [ r o b i ] r o $	0
 ja	レクチャー	r e k u ch a a	^ r e ] k u ch a a $	0
 ja	日東	n i cl t o o	^ n i [ cl t o o $	0
 ja	腰椎	y o o ts u i	^ y o ] o ts u i $	0
 ja	なめ	n a m e	^ n a ] m e $	0
-ja	ゲストルーム	g e s u t o r u u m u	^ g e [ s u t o r u ] u m u $	1
+ja	キルミーベイベー	k i r u m i i b e i b e e	^ k i [ r u m i ] i b e i b e e $	1
 ja	ツル	ts u r u	^ ts u ] r u $	0
-ja	金閣寺	k i N k a k u j i	^ k i ] N k a k u j i $	1
+ja	なんとも	n a N t o m o	^ n a ] N t o m o $	1
 ja	連れ込ん	ts u r e k o N	^ ts u [ r e k o ] N $	0
-ja	おせ	o s e	^ o [ s e $	1
+ja	じゃれ	j a r e	^ j a [ r e $	1
 ja	実働	j i ts u d o o	^ j i [ ts u d o o $	0
 ja	引越	h i cl k o sh i	^ h i [ cl k o sh i $	0
 ja	誤り	a y a m a r i	^ a [ y a m a r i $	0
@@ -4209,17 +4209,17 @@ ja	婦長	f u ch o o	^ f u ] ch o o $	0
 ja	吸い上げる	s u i a g e r u	^ s u [ i a g e ] r u $	0
 ja	爆殺	b a k u s a ts u	^ b a [ k u s a ts u $	0
 ja	伝道	d e N d o o	^ d e [ N d o o $	0
-ja	なぶ	n a b u	^ n a [ b u $	1
+ja	大法	t a i h o o	^ t a [ i h o o $	1
 ja	ダーク	d a a k u	^ d a ] a k u $	0
 ja	トーク	t o o k u	^ t o ] o k u $	0
 ja	役職	y a k u sh o k u	^ y a [ k u sh o k u $	0
 ja	紡い	ts u m u i	^ ts u [ m u ] i $	0
 ja	定める	s a d a m e r u	^ s a [ d a m e ] r u $	0
-ja	考え抜い	k a N g a e n u i	^ k a [ N g a e n u ] i $	1
-ja	ワイドナショー	w a i d o n a sh o o	^ w a ] i # d o [ n a ] sh o o $	1
-ja	日本赤十字社	n i h o N s e k i j u u j i sh a	^ n i [ h o N s e k i j u u j i ] sh a $	1
+ja	オナニスト	o n a n i s u t o	^ o [ n a n i ] s u t o $	1
+ja	心して	k o k o r o sh i t e	^ k o [ k o ] r o sh i t e $	1
+ja	マツエク	m a ts u e k u	^ m a [ ts u e ] k u $	1
 ja	新小岩	sh i N k o i w a	^ sh i [ N k o ] i w a $	0
-ja	怒ん	o k o N	^ o [ k o ] N $	1
+ja	エクシーズ	e k u sh i i z u	^ e ] k u sh i i z u $	1
 ja	複製	f u k u s e e	^ f u [ k u s e e $	0
 ja	近視	k i N sh i	^ k i [ N sh i $	0
 ja	極み	k i w a m i	^ k i [ w a m i $	0
@@ -4229,7 +4229,7 @@ ja	音読み	o N y o m i	^ o [ N y o m i $	0
 ja	チアガール	ch i a g a a r u	^ ch i [ a g a ] a r u $	0
 ja	懐かしむ	n a ts u k a sh i m u	^ n a [ ts u k a sh i ] m u $	0
 ja	カフェ	k a f e	^ k a ] f e $	0
-ja	メルセデス・ベンツ	m e r u s e d e s u b e N ts u	^ m e [ r u s e d e s u b e ] N ts u $	1
+ja	気に入り	k i n i i r i	^ k i [ n i i ] r i $	1
 ja	弛緩	sh i k a N	^ sh i [ k a N $	0
 ja	北本	k i t a m o t o	^ k i [ t a ] m o t o $	0
 ja	ぶっとばす	b u cl t o b a s u	^ b u [ cl t o b a ] s u $	0
@@ -4240,30 +4240,30 @@ ja	今年	k o t o sh i	^ k o [ t o sh i $	0
 ja	爆音	b a k u o N	^ b a [ k u o N $	0
 ja	浜町	h a m a ch o o	^ h a [ m a ] ch o o $	0
 ja	そく	s o k u	^ s o ] k u $	1
-ja	古臭い	f u r u k u s a i	^ f u [ r u k u s a ] i $	1
+ja	動きだし	u g o k i d a sh i	^ u [ g o k i d a ] sh i $	1
 ja	鉄鉱	t e cl k o o	^ t e [ cl k o o $	0
 ja	小物	k o m o n o	^ k o [ m o n o $	0
-ja	ぱみゅぱみゅ	p a my u p a py u	^ p a ] my u p a py u $	1
+ja	つねに	ts u n e n i	^ ts u ] n e n i $	1
 ja	間奏	k a N s o o	^ k a [ N s o o $	0
-ja	引っ張りだこ	h i cl p a r i d a k o	^ h i [ cl p a r i d a ] k o $	1
+ja	アンダーアーマー	a N d a a a a m a a	^ a [ N d a a a ] a m a a $	1
 ja	覺	s a t o r u	^ s a [ t o r u $	0
 ja	上司	j o o sh i	^ j o ] o sh i $	0
 ja	シチュエーション	sh i ch u e e sh o N	^ sh i [ ch u e ] e sh o N $	0
 ja	アシモフ	a sh i m o f u	^ a ] sh i m o f u $	0
 ja	管轄	k a N k a ts u	^ k a [ N k a ts u $	0
-ja	神様	k a m i s a m a	^ k a ] m i s a m a $	1
+ja	手っ取り早く	t e cl t o r i b a y a k u	^ t e [ cl t o r i b a y a ] k u $	1
 ja	生得	sh o o t o k u	^ sh o [ o t o k u $	0
 ja	トレンチコート	t o r e N ch i k o o t o	^ t o [ r e N ch i k o ] o t o $	0
 ja	要所	y o o sh o	^ y o [ o sh o $	0
 ja	ノーベル	n o o b e r u	^ n o ] o b e r u $	0
 ja	壱番屋	i ch i b a N y a	^ i [ ch i b a N y a $	0
 ja	無縁	m u e N	^ m u [ e N $	0
-ja	ダ・カーポ	d a k a a p o	^ d a _ k a ] a p o $	1
+ja	ジェ	j e	^ j e $	1
 ja	飾り物	k a z a r i m o n o	^ k a [ z a r i m o n o $	0
 ja	マリン	m a r i N	^ m a ] r i N $	0
 ja	極刑	ky o cl k e e	^ ky o [ cl k e e $	0
 ja	大分	o o i t a	^ o ] o i t a $	0
-ja	事なき	k o t o n a k i	^ k o [ t o n a k i $	1
+ja	こまん	k o m a N	^ k o [ m a ] N $	1
 ja	キュレーション	ky u r e e sh o N	^ ky u ] r e e # sh o ] N $	0
 ja	フナ	f u n a	^ f u ] n a $	0
 ja	手鏡	t e k a g a m i	^ t e [ k a ] g a m i $	0
@@ -4283,7 +4283,7 @@ ja	射	i	^ i $	0
 ja	ラウル	r a u r u	^ r a ] u r u $	0
 ja	目覚める	m e z a m e r u	^ m e [ z a m e ] r u $	0
 ja	ペダル	p e d a r u	^ p e [ d a r u $	0
-ja	キセ	k i s e	^ k i ] s e $	1
+ja	藹	sh i g e r u	^ sh i [ g e r u $	1
 ja	夏目	n a ts u m e	^ n a [ ts u m e $	0
 ja	親しく	sh i t a sh i k u	^ sh i [ t a ] sh i k u $	0
 ja	帯広	o b i h i r o	^ o [ b i h i r o $	0
@@ -4297,7 +4297,7 @@ ja	草分け	k u s a w a k e	^ k u [ s a w a k e $	0
 ja	だんだん	d a N d a N	^ d a [ N d a N $	0
 ja	不倫	f u r i N	^ f u [ r i N $	0
 ja	見逃せ	m i n o g a s e	^ m i [ n o g a s e $	0
-ja	フリマアプリ	f u r i m a a p u r i	^ f u [ r i m a a ] p u r i $	1
+ja	十一月	j u u i ch i g a ts u	^ j u [ u i ch i g a ts u $	1
 ja	海田	k a i t a	^ k a [ i t a $	0
 ja	総武	s o o b u	^ s o ] o b u $	0
 ja	スノボー	s u n o b o o	^ s u [ n o b o o $	0
@@ -4308,35 +4308,35 @@ ja	ずっしり	z u cl sh i r i	^ z u [ cl sh i ] r i $	0
 ja	整わ	t o t o n o w a	^ t o [ t o n o ] w a $	0
 ja	屑	k u z u	^ k u ] z u $	0
 ja	火葬	k a s o o	^ k a [ s o o $	0
-ja	地ビール	j i b i i r u	^ j i [ b i ] i r u $	1
+ja	ゴッドイーター	g o cl d o i i t a a	^ g o [ cl d o i ] i t a a $	1
 ja	もちゃ	m o ch a	^ m o ] ch a $	0
 ja	たまり場	t a m a r i b a	^ t a [ m a r i b a $	0
 ja	狂乱	ky o o r a N	^ ky o [ o r a N $	0
 ja	崩落	h o o r a k u	^ h o [ o r a k u $	0
 ja	心がけ	k o k o r o g a k e	^ k o [ k o r o g a k e $	0
 ja	蒸し返す	m u sh i k a e s u	^ m u [ sh i k a ] e s u $	0
-ja	莉栖	r i i s u m i k a	^ r i [ i s u ] m i k a $	1
-ja	うなる	u n a r u	^ u [ n a ] r u $	1
+ja	やました	y a m a sh i t a	^ y a [ m a ] sh i t a $	1
+ja	頼も	t a n o m o	^ t a [ n o ] m o $	1
 ja	貼ろ	h a r o	^ h a [ r o $	0
 ja	お陰	o k a g e	^ o [ k a g e $	0
 ja	銃器	j u u k i	^ j u ] u k i $	0
 ja	ホンダ	h o N d a	^ h o [ N d a $	0
-ja	まかし	m a k a sh i	^ m a [ k a ] sh i $	1
+ja	三途の川	s a N z u n o k a w a	^ s a [ N z u n o k a w a $	1
 ja	コロンビア	k o r o N b i a	^ k o [ r o ] N b i a $	0
 ja	現に	g e N n i	^ g e ] N n i $	0
 ja	悩ん	n a y a N	^ n a [ y a ] N $	0
-ja	うて	u t e	^ u [ t e $	1
+ja	カモーン	k a m o o N	^ k a ] m o o N $	1
 ja	意中	i ch u u	^ i [ ch u u $	0
 ja	縮む	ch i j i m u	^ ch i [ j i m u $	0
 ja	へっ	h e cl	^ h e ] cl $	0
 ja	マシーン	m a sh i i N	^ m a [ sh i ] i N $	0
-ja	かぐら	k a g u r a	^ k a ] g u r a $	1
-ja	都島	m i y a k o j i m a	^ m i [ y a k o j i m a $	1
+ja	ニューモデル	ny u u m o d e r u	^ ny u [ u m o ] d e r u $	1
+ja	きだ	k i d a	^ k i [ d a $	1
 ja	慢心	m a N sh i N	^ m a [ N sh i N $	0
 ja	回天	k a i t e N	^ k a [ i t e N $	0
 ja	群集	g u N sh u u	^ g u [ N sh u u $	0
 ja	駆る	k a r u	^ k a [ r u $	0
-ja	新東名	sh i N t o o n a	^ sh i [ N t o ] o n a $	1
+ja	うえの	u e n o	^ u ] e n o $	1
 ja	藤原	f u j i w a r a	^ f u [ j i w a r a $	0
 ja	断っ	k o t o w a cl	^ k o [ t o w a ] cl $	0
 ja	籾井	m o m i i	^ m o [ m i i $	0
@@ -4353,13 +4353,13 @@ ja	纏	m a t o i	^ m a [ t o i $	0
 ja	平らげ	t a i r a g e	^ t a [ i r a g e $	0
 ja	直撃	ch o k u g e k i	^ ch o [ k u g e k i $	0
 ja	オンボロ	o N b o r o	^ o [ N b o r o $	0
-ja	手が込ん	t e g a k o N	^ t e [ g a k o ] N $	1
-ja	やむを得ず	y a m u o e z u	^ y a [ m u o e ] z u $	1
+ja	ライブハウス	r a i b u h a u s u	^ r a [ i b u h a ] u s u $	1
+ja	かさ	k a s a	^ k a ] s a $	1
 ja	いとし	i t o sh i	^ i [ t o sh i $	0
 ja	長靴	n a g a g u ts u	^ n a [ g a g u ts u $	0
 ja	心酔	sh i N s u i	^ sh i [ N s u i $	0
 ja	くせ	k u s e	^ k u [ s e $	0
-ja	タッチスクリーン	t a cl ch i s u k u r i i N	^ t a [ cl ch i s u k u r i ] i N $	1
+ja	印象づけ	i N sh o o z u k e	^ i [ N sh o o z u k e $	1
 ja	パイオニア	p a i o n i a	^ p a [ i o n i a $	0
 ja	メフィスト	m e f i s u t o	^ m e [ f i ] s u t o $	0
 ja	空爆	k u u b a k u	^ k u [ u b a k u $	0
@@ -4381,13 +4381,13 @@ ja	コマツ	k o m a ts u	^ k o [ m a ts u $	0
 ja	中沢	n a k a z a w a	^ n a [ k a z a w a $	0
 ja	仕舞い	sh i m a i	^ sh i [ m a i $	0
 ja	弩	i sh i y u m i	^ i [ sh i y u m i $	0
-ja	たまらなかっ	t a m a r a n a k a cl	^ t a [ m a r a n a k a cl $	1
+ja	ミュ	my u	^ my u $	1
 ja	面積	m e N s e k i	^ m e ] N s e k i $	0
 ja	貯め	t a m e	^ t a [ m e $	0
 ja	毎日新聞	m a i n i ch i sh i N b u N	^ m a [ i n i ch i sh i ] N b u N $	1
 ja	プロセッサ	p u r o s e cl s a	^ p u [ r o s e ] cl s a $	0
 ja	丸岡	m a r u o k a	^ m a [ r u o k a $	0
-ja	ざまあみろ	z a m a a m i r o	^ z a [ m a ] a m i r o $	1
+ja	ゅう	y u u	^ y u # u $	1
 ja	文様	m o N y o o	^ m o [ N y o o $	0
 ja	序文	j o b u N	^ j o [ b u N $	0
 ja	おかげ	o k a g e	^ o [ k a g e $	0
@@ -4403,19 +4403,19 @@ ja	墜落	ts u i r a k u	^ ts u [ i r a k u $	0
 ja	ランドール	r a N d o o r u	^ r a [ N d o ] o r u $	0
 ja	バーミンガム	b a a m i N g a m u	^ b a [ a m i ] N g a m u $	0
 ja	強し	ts u y o sh i	^ ts u [ y o ] sh i $	0
-ja	市立	sh i r i ts u	^ sh i ] r i ts u $	1
+ja	神出鬼没	sh i N sh u ts u k i b o ts u	^ sh i [ N sh u ts u k i b o ts u $	1
 ja	維持	i j i	^ i ] j i $	0
 ja	砂田	s u n a d a	^ s u [ n a d a $	0
 ja	庇っ	k a b a cl	^ k a [ b a ] cl $	0
-ja	帰	k i	^ k i $	1
-ja	瀬戸大橋	s e t o o o h a sh i	^ s e [ t o o ] o h a sh i $	1
+ja	手が込ん	t e g a k o N	^ t e [ g a k o ] N $	1
+ja	それと	s o r e t o	^ s o [ r e t o $	1
 ja	頼り	t a y o r i	^ t a ] y o r i $	0
 ja	未だ	i m a d a	^ i [ m a d a $	0
 ja	章	a k i r a	^ a ] k i r a $	0
 ja	お好み焼き	o k o n o m i y a k i	^ o [ k o n o m i y a k i $	0
 ja	ボス	b o s u	^ b o ] s u $	0
 ja	春闘	sh u N t o o	^ sh u ] N t o o $	0
-ja	たかみ	t a k a m i	^ t a [ k a m i $	1
+ja	ぽつんと	p o ts u N t o	^ p o [ ts u ] N t o $	1
 ja	採り	t o r i	^ t o ] r i $	0
 ja	カーン	k a a N	^ k a ] a N $	0
 ja	エロゲ	e r o g e	^ e [ r o g e $	0
@@ -4431,13 +4431,13 @@ ja	陶	t o o	^ t o ] o $	0
 ja	糞便	f u N b e N	^ f u [ N b e N $	0
 ja	サザンクロス	s a z a N k u r o s u	^ s a [ z a N k u ] r o s u $	0
 ja	東神奈川	h i g a sh i k a n a g a w a	^ h i [ g a sh i k a n a ] g a w a $	1
-ja	レトロゲーム	r e t o r o g e e m u	^ r e [ t o r o g e ] e m u $	1
+ja	三軒茶屋	s a N g e N j a y a	^ s a [ N g e N j a y a $	1
 ja	赤かっ	a k a k a cl	^ a [ k a k a cl $	0
-ja	キルミーベイベー	k i r u m i i b e i b e e	^ k i [ r u m i ] i b e i b e e $	1
+ja	スノーデン	s u n o o d e N	^ s u [ n o ] o # d e ] N $	1
 ja	ヤマアラシ	y a m a a r a sh i	^ y a [ m a a ] r a sh i $	0
 ja	原酒	g e N sh u	^ g e [ N sh u $	0
 ja	引きつける	h i k i ts u k e r u	^ h i [ k i ts u k e ] r u $	0
-ja	フリーダイヤル	f u r i i d a i y a r u	^ f u [ r i i d a ] i y a r u $	1
+ja	たね	t a n e	^ t a ] n e $	1
 ja	邪推	j a s u i	^ j a [ s u i $	0
 ja	毛穴	k e a n a	^ k e [ a n a $	0
 ja	咲かせ	s a k a s e	^ s a [ k a s e $	1
@@ -4449,7 +4449,7 @@ ja	帰郷	k i ky o o	^ k i [ ky o o $	0
 ja	小平	k o d a i r a	^ k o [ d a ] i r a $	0
 ja	景観	k e e k a N	^ k e [ e k a N $	0
 ja	凌駕	ry o o g a	^ ry o ] o g a $	0
-ja	寄	y o s e	^ y o ] s e $	1
+ja	劣	r e ts u	^ r e ] ts u $	1
 ja	拝む	o g a m u	^ o [ g a ] m u $	0
 ja	煮え	n i e	^ n i [ e $	0
 ja	併設	h e e s e ts u	^ h e [ e s e ts u $	0
@@ -4469,20 +4469,20 @@ ja	ピクピク	p i k u p i k u	^ p i ] k u p i k u $	0
 ja	フロッピー	f u r o cl p i i	^ f u [ r o ] cl p i i $	0
 ja	休息	ky u u s o k u	^ ky u [ u s o k u $	0
 ja	赴き	o m o m u k i	^ o [ m o m u ] k i $	0
-ja	坊さん	b o o s a N	^ b o [ o s a N $	1
+ja	ブヒ	b u h i	^ b u ] h i $	1
 ja	サブマリン	s a b u m a r i N	^ s a [ b u m a ] r i N $	0
-ja	ジャンプコミックス	j a N p u k o m i cl k u s u	^ j a [ N p u k o ] m i cl k u s u $	1
+ja	お便り	o t a y o r i	^ o [ t a ] y o r i $	1
 ja	トルクメニスタン	t o r u k u m e n i s u t a N	^ t o [ r u k u m e n i ] s u t a N $	0
 ja	未明	m i m e e	^ m i [ m e e $	0
 ja	もっ	m o cl	^ m o ] cl $	0
 ja	父	ch i ch i	^ ch i ] ch i $	0
 ja	暗示	a N j i	^ a [ N j i $	0
 ja	キャンセル	ky a N s e r u	^ ky a ] N s e r u $	0
-ja	いやがっ	i y a g a cl	^ i [ y a g a ] cl $	1
+ja	ゲームクリエイター	g e e m u k u r i e e t a a	^ g e ] e m u k u r i e e t a a $	1
 ja	戦災	s e N s a i	^ s e [ N s a i $	0
-ja	崩	k u z u sh i	^ k u [ z u sh i $	1
+ja	でないと	d e n a i t o	^ d e ] n a i t o $	1
 ja	親告罪	sh i N k o k u z a i	^ sh i [ N k o k u ] z a i $	0
-ja	おいちゃん	o i ch a N	^ o [ i ch a N $	1
+ja	森林公園	sh i N r i N k o o e N	^ sh i [ N r i N k o ] o e N $	1
 ja	熟達	j u k u t a ts u	^ j u [ k u t a ts u $	0
 ja	満貫	m a N g a N	^ m a [ N g a N $	0
 ja	棗	n a ts u m e	^ n a [ ts u m e $	0
@@ -4524,32 +4524,32 @@ ja	仙北	s e N b o k u	^ s e [ N b o k u $	0
 ja	ボトムアップ	b o t o m u a cl p u	^ b o [ t o m u a ] cl p u $	0
 ja	アルカリ	a r u k a r i	^ a [ r u k a r i $	0
 ja	交わす	k a w a s u	^ k a [ w a s u $	0
-ja	あがら	a g a r a	^ a [ g a r a $	1
+ja	古臭い	f u r u k u s a i	^ f u [ r u k u s a ] i $	1
 ja	殴りつけ	n a g u r i ts u k e	^ n a [ g u r i ts u k e $	0
 ja	煉獄	r e N g o k u	^ r e [ N g o k u $	0
 ja	ひとみ	h i t o m i	^ h i [ t o m i $	0
-ja	府県	f u k e N	^ f u ] k e N $	1
+ja	ので	n o d e	^ n o ] d e $	1
 ja	アンダルシア	a N d a r u sh i a	^ a [ N d a r u ] sh i a $	0
 ja	塗りつぶし	n u r i ts u b u sh i	^ n u [ r i ts u b u ] sh i $	0
-ja	すると	s u r u t o	^ s u [ r u t o $	1
+ja	送	o k u	^ o [ k u $	1
 ja	シークレットサービス	sh i i k u r e cl t o s a a b i s u	^ sh i [ i k u r e cl t o s a ] a b i s u $	0
 ja	出方	d e k a t a	^ d e [ k a ] t a $	1
-ja	もす	m o s u	^ m o [ s u $	1
+ja	キマ	k i m a	^ k i ] m a $	1
 ja	ときめい	t o k i m e i	^ t o [ k i m e ] i $	0
 ja	ガイウス	g a i u s u	^ g a ] i u s u $	0
 ja	休園	ky u u e N	^ ky u [ u e N $	0
 ja	溜め込ん	t a m e k o N	^ t a [ m e k o ] N $	0
 ja	ふーん	f u u N	^ f u [ u N $	0
-ja	南無妙法蓮華経	n a m u my o o h o o r e N g e ky o o	^ n a [ m u my o o h o o r e N g e ky o o $	1
+ja	おせ	o s e	^ o [ s e $	1
 ja	牛乳	gy u u ny u u	^ gy u [ u ny u u $	0
 ja	ロックンロール	r o cl k u N r o o r u	^ r o [ cl k u N r o ] o r u $	0
 ja	戯画	g i g a	^ g i ] g a $	0
 ja	イーブイ	i i b u i	^ i ] i b u i $	1
-ja	河出書房新社	k a w a d e sh o b o o sh i N sh a	^ k a [ w a d e sh o b o o sh i ] N sh a $	1
+ja	金閣寺	k i N k a k u j i	^ k i ] N k a k u j i $	1
 ja	寂聴	j a k u ch o o	^ j a [ k u ch o o $	0
 ja	妙子	t a e k o	^ t a [ e k o $	0
 ja	スピーカー	s u p i i k a a	^ s u [ p i ] i k a a $	0
-ja	ウルヴァリン	u r u b a r i N	^ u ] r u # b a ] r i N $	1
+ja	八	h a ch i	^ h a [ ch i $	1
 ja	南無	n a m u	^ n a ] m u $	0
 ja	二等兵	n i t o o h e e	^ n i [ t o ] o h e e $	0
 ja	確かめ	t a sh i k a m e	^ t a [ sh i k a m e $	0
@@ -4558,22 +4558,22 @@ ja	向っ	m u k a cl	^ m u [ k a cl $	0
 ja	カルラ	k a r u r a	^ k a ] r u r a $	0
 ja	クラッシック	k u r a cl sh i cl k u	^ k u [ r a cl sh i ] cl k u $	0
 ja	近日	k i N j i ts u	^ k i ] N j i ts u $	0
-ja	満たせ	m i t a s e	^ m i [ t a ] s e $	1
-ja	ネウロ	n e u r o	^ n e # u # r o $	1
+ja	ツムツム	ts u m u ts u m u	^ ts u ] m u ts u m u $	1
+ja	だって	d a cl t e	^ d a ] cl t e $	1
 ja	ビビ	b i b i	^ b i ] b i $	0
 ja	保てる	t a m o t e r u	^ t a [ m o t e ] r u $	0
 ja	辰野	t a ts u n o	^ t a [ ts u n o $	0
 ja	暴君	b o o k u N	^ b o ] o k u N $	0
-ja	エウレカセブン	e u r e k a s e b u N	^ e [ u r e k a # s e ] b u N $	1
+ja	お手玉	o t e d a m a	^ o [ t e ] d a m a $	1
 ja	練り上げ	n e r i a g e	^ n e [ r i a g e $	0
 ja	秋穂	a k i h o	^ a ] k i h o $	0
 ja	原材料	g e N z a i ry o o	^ g e [ N z a ] i ry o o $	0
 ja	ひっかかる	h i cl k a k a r u	^ h i [ cl k a k a ] r u $	0
 ja	滴	sh i z u k u	^ sh i [ z u k u $	0
 ja	秀	sh u u	^ sh u ] u $	0
-ja	しす	sh i s u	^ sh i ] s u $	1
+ja	皆様	m i n a s a m a	^ m i [ n a ] s a m a $	1
 ja	セントラル	s e N t o r a r u	^ s e ] N t o r a r u $	0
-ja	なにやら	n a n i y a r a	^ n a ] n i y a r a $	1
+ja	阿	o m o n e	^ o [ m o n e $	1
 ja	恐る恐る	o s o r u o s o r u	^ o [ s o r u o ] s o r u $	0
 ja	製剤	s e e z a i	^ s e [ e z a i $	0
 ja	土台	d o d a i	^ d o [ d a i $	0
@@ -4588,7 +4588,7 @@ ja	陶芸	t o o g e e	^ t o [ o g e e $	0
 ja	直せる	n a o s e r u	^ n a [ o s e ] r u $	0
 ja	山根	y a m a n e	^ y a [ m a n e $	0
 ja	トスカーナ	t o s u k a a n a	^ t o [ s u k a ] a n a $	0
-ja	防弾チョッキ	b o o d a N ch o cl k i	^ b o [ o d a N ch o ] cl k i $	1
+ja	そのうえで	s o n o u e d e	^ s o [ n o u e ] d e $	1
 ja	気仙沼	k e s e N n u m a	^ k e [ s e N n u m a $	0
 ja	広かっ	h i r o k a cl	^ h i [ r o ] k a cl $	0
 ja	悔い改め	k u i a r a t a m e	^ k u [ i a r a t a m e $	0
@@ -4601,14 +4601,14 @@ ja	テラフォーマーズ	t e r a f o o m a a z u	^ t e [ r a ] f o o # m a ] 
 ja	山木	y a m a k i	^ y a ] m a k i $	0
 ja	ムヒ	m u h i	^ m u ] h i $	0
 ja	受け取っ	u k e t o cl	^ u [ k e t o ] cl $	0
-ja	抱か	k a k a e k a	^ k a ] k a e k a $	1
+ja	どうにか	d o o n i k a	^ d o ] o n i k a $	1
 ja	クッソワロタ	k u cl s o w a r o t a	^ k u ] cl s o w a # r o ] t a $	1
 ja	箒	h o o k i	^ h o ] o k i $	0
 ja	リドル	r i d o r u	^ r i ] d o r u $	0
 ja	北海道新聞	h o cl k a i d o o sh i N b u N	^ h o [ cl k a i d o o sh i ] N b u N $	0
 ja	廃棄	h a i k i	^ h a ] i k i $	0
 ja	平ら	t a i r a	^ t a [ i r a $	0
-ja	おわび	o w a b i	^ o [ w a b i $	1
+ja	乗り遅れる	n o r i o k u r e r u	^ n o [ r i o k u r e ] r u $	1
 ja	州	sh u u	^ sh u ] u $	0
 ja	局地	ky o k u ch i	^ ky o ] k u ch i $	0
 ja	言質	g e N ch i	^ g e [ N ch i $	0
@@ -4620,23 +4620,23 @@ ja	春風	sh u N p u u	^ sh u [ N p u u $	0
 ja	勧善懲悪	k a N z e N ch o o a k u	^ k a [ N z e N ch o o a k u $	0
 ja	ハンプトン	h a N p u t o N	^ h a ] N p u t o N $	0
 ja	伊丹空港	i t a m i k u u k o o	^ i [ t a m i k u ] u k o o $	0
-ja	三日月	m i k a z u k i	^ m i [ k a z u k i $	1
+ja	ット	cl t o	^ cl [ t o $	1
 ja	闘う	t a t a k a u	^ t a [ t a k a u $	0
 ja	月別	ts u k i b e ts u	^ ts u [ k i b e ts u $	0
 ja	文集	b u N sh u u	^ b u [ N sh u u $	0
 ja	入植	ny u u sh o k u	^ ny u [ u sh o k u $	0
 ja	総領事	s o o ry o o j i	^ s o [ o ry o ] o j i $	0
-ja	マツエク	m a ts u e k u	^ m a [ ts u e ] k u $	1
+ja	ゴメンナサイ	g o m e N n a s a i	^ g o [ m e N # n a # s a ] i $	1
 ja	世に	y o n i	^ y o ] n i $	1
 ja	巻き	m a k i	^ m a [ k i $	0
 ja	官	k a N	^ k a ] N $	0
 ja	おや	o y a	^ o ] y a $	0
-ja	ドッ	d o cl	^ d o ] cl $	1
-ja	結論づけ	k e ts u r o N z u k e	^ k e [ ts u r o N z u k e $	1
+ja	しす	sh i s u	^ sh i ] s u $	1
+ja	六	r o k u	^ r o [ k u $	1
 ja	唯一	y u i i ts u	^ y u ] i i ts u $	0
 ja	フラッド	f u r a cl d o	^ f u [ r a ] cl d o $	0
 ja	方程式	h o o t e e sh i k i	^ h o [ o t e ] e sh i k i $	0
-ja	ぶっこ	b u cl k o	^ b u ] cl k o $	1
+ja	ニャ	ny a	^ ny a $	1
 ja	区別	k u b e ts u	^ k u ] b e ts u $	0
 ja	カミングアウト	k a m i N g u a u t o	^ k a [ m i N g u a ] u t o $	0
 ja	トーテム	t o o t e m u	^ t o ] o t e m u $	0
@@ -4645,31 +4645,31 @@ ja	死ぬ	sh i n u	^ sh i [ n u $	0
 ja	云え	i e	^ i [ e $	0
 ja	跡地	a t o ch i	^ a [ t o ] ch i $	0
 ja	メンタルヘルス	m e N t a r u h e r u s u	^ m e [ N t a r u h e ] r u s u $	0
-ja	おして	o sh i t e	^ o [ sh i t e $	1
+ja	ばらさ	b a r a s a	^ b a [ r a ] s a $	1
 ja	え	e	^ e $	0
 ja	大腸菌	d a i ch o o k i N	^ d a [ i ch o o k i N $	0
 ja	ボタン	b o t a N	^ b o [ t a N $	0
 ja	シェルター	sh e r u t a a	^ sh e ] r u t a a $	0
-ja	イニエスタ	i n i e s u t a	^ i # n i # e ] s u t a $	1
-ja	ぁあああああ	a a a a a a	^ a ] a # a ] a # a ] a $	1
+ja	キャブ	ky a b u	^ ky a ] b u $	1
+ja	伊勢湾	i s e w a N	^ i [ s e ] w a N $	1
 ja	真骨頂	sh i N k o cl ch o o	^ sh i [ N k o ] cl ch o o $	0
 ja	プロテクター	p u r o t e k u t a a	^ p u [ r o t e ] k u t a a $	0
-ja	金メッキ	k i N m e cl k i	^ k i [ N m e ] cl k i $	1
-ja	矧	h a g i	^ h a [ g i $	1
+ja	ツッコ	ts u cl k o	^ ts u ] cl # k o $	1
+ja	せつな	s e ts u n a	^ s e ] ts u n a $	1
 ja	縁	e N	^ e ] N $	0
-ja	おしおき	o sh i o k i	^ o [ sh i o k i $	1
+ja	寄	y o s e	^ y o ] s e $	1
 ja	今後	k o N g o	^ k o [ N g o $	0
 ja	軟体	n a N t a i	^ n a [ N t a i $	0
-ja	その間	s o n o k a N	^ s o [ n o k a ] N $	1
+ja	結論づけ	k e ts u r o N z u k e	^ k e [ ts u r o N z u k e $	1
 ja	チャーチル	ch a a ch i r u	^ ch a ] a ch i r u $	0
 ja	宇賀	u g a	^ u ] g a $	0
 ja	ニュアンス	ny u a N s u	^ ny u ] a N s u $	0
-ja	ヌ	n u	^ n u $	1
+ja	セフ	s e f u	^ s e ] f u $	1
 ja	農	n o o	^ n o ] o $	0
 ja	タタリ	t a t a r i	^ t a ] t a r i $	0
 ja	一馬	k a z u m a	^ k a ] z u m a $	0
 ja	ロカビリー	r o k a b i r i i	^ r o [ k a ] b i r i i $	0
-ja	ページビュー	p e e j i by u u	^ p e [ e j i # by u ] u $	1
+ja	北大西洋	k i t a t a i s e e y o o	^ k i [ t a t a i s e ] e y o o $	1
 ja	カ年	k a n e N	^ k a ] n e N $	0
 ja	主役	sh u y a k u	^ sh u [ y a k u $	0
 ja	打ち上げ	u ch i a g e	^ u [ ch i a g e $	0
@@ -4680,7 +4680,7 @@ ja	酔っ払う	y o cl p a r a u	^ y o [ cl p a r a u $	0
 ja	本社	h o N sh a	^ h o ] N sh a $	0
 ja	学べる	m a n a b e r u	^ m a [ n a b e r u $	0
 ja	田舎町	i n a k a m a ch i	^ i [ n a k a m a ch i $	0
-ja	ビッグコミックス	b i cl g u k o m i cl k u s u	^ b i [ cl g u k o ] m i cl k u s u $	1
+ja	つまらない	ts u m a r a n a i	^ ts u [ m a r a ] n a i $	1
 ja	小口	o g u ch i	^ o [ g u ch i $	0
 ja	物陰	m o n o k a g e	^ m o [ n o k a g e $	0
 ja	離反	r i h a N	^ r i [ h a N $	0
@@ -4689,23 +4689,23 @@ ja	繰り	k u r i	^ k u [ r i $	0
 ja	パウロ	p a u r o	^ p a ] u r o $	0
 ja	遣わし	ts u k a w a sh i	^ ts u [ k a w a sh i $	0
 ja	記憶	k i o k u	^ k i [ o k u $	0
-ja	アップダウン	a cl p u d a u N	^ a [ cl p u d a ] u N $	1
+ja	フリマアプリ	f u r i m a a p u r i	^ f u [ r i m a a ] p u r i $	1
 ja	旨味	u m a m i	^ u [ m a m i $	0
 ja	従業	j u u gy o o	^ j u [ u gy o o $	0
 ja	部門	b u m o N	^ b u ] m o N $	0
 ja	アルキル	a r u k i r u	^ a ] r u k i r u $	0
-ja	気持ち良い	k i m o ch i y o i	^ k i [ m o ch i y o ] i $	1
-ja	ジェ	j e	^ j e $	1
+ja	季節外れ	k i s e ts u h a z u r e	^ k i [ s e ts u h a ] z u r e $	1
+ja	オープニングセレモニー	o o p u n i N g u s e r e m o n i i	^ o [ o p u n i N g u s e r e ] m o n i i $	1
 ja	ヨドバシ	y o d o b a sh i	^ y o [ d o b a sh i $	0
 ja	揺らぐ	y u r a g u	^ y u [ r a g u $	0
-ja	東京競馬場	t o o ky o o k e e b a j o o	^ t o [ o ky o o k e e b a j o o $	1
+ja	尖閣諸島	s e N k a k u sh o t o o	^ s e [ N k a k u sh o ] t o o $	1
 ja	ブルペン	b u r u p e N	^ b u ] r u p e N $	0
 ja	事変	j i h e N	^ j i ] h e N $	0
 ja	身長	sh i N ch o o	^ sh i [ N ch o o $	0
 ja	トム	t o m u	^ t o ] m u $	0
 ja	日進	n i cl sh i N	^ n i [ cl sh i N $	0
 ja	制動	s e e d o o	^ s e [ e d o o $	0
-ja	南西諸島	n a N s e e sh o t o o	^ n a [ N s e e sh o ] t o o $	1
+ja	優しき	y a s a sh i k i	^ y a [ s a sh i k i $	1
 ja	謹慎	k i N sh i N	^ k i [ N sh i N $	0
 ja	しゃがん	sh a g a N	^ sh a ] g a N $	0
 ja	経ち	t a ch i	^ t a ] ch i $	0
@@ -4723,7 +4723,7 @@ ja	水蒸気	s u i j o o k i	^ s u [ i j o ] o k i $	0
 ja	エウレカ	e u r e k a	^ e [ u r e k a $	1
 ja	トップ	t o cl p u	^ t o ] cl p u $	0
 ja	ネタ	n e t a	^ n e [ t a $	0
-ja	見損なっ	m i s o k o n a cl	^ m i [ s o k o n a ] cl $	1
+ja	使い勝手	ts u k a i g a cl t e	^ ts u [ k a i g a ] cl t e $	1
 ja	いじくっ	i j i k u cl	^ i [ j i k u ] cl $	0
 ja	国軍	k o k u g u N	^ k o [ k u g u N $	0
 ja	聖	k i y o sh i	^ k i ] y o sh i $	0
@@ -4737,9 +4737,9 @@ ja	オペレーティングシステム	o p e r e e t i N g u sh i s u t e m u	^
 ja	引き締め	h i k i sh i m e	^ h i [ k i sh i m e $	0
 ja	ヴェネチア	v e n e ch i a	^ v e [ n e ch i a $	0
 ja	だらけ	d a r a k e	^ d a [ r a k e $	0
-ja	メンタリスト	m e N t a r i s u t o	^ m e [ N t a r i ] s u t o $	1
+ja	ひろか	h i r o k a	^ h i ] r o k a $	1
 ja	スイマセン	s u i m a s e N	^ s u [ i m a s e N $	1
-ja	かいしゃ	k a i sh a	^ k a ] i sh a $	1
+ja	イ	i	^ i $	1
 ja	野良猫	n o r a n e k o	^ n o [ r a n e k o $	0
 ja	サマンサタバサ	s a m a N s a t a b a s a	^ s a [ m a ] N s a # t a ] b a s a $	0
 ja	決死	k e cl sh i	^ k e [ cl sh i $	0
@@ -4757,33 +4757,33 @@ ja	発症	h a cl sh o o	^ h a [ cl sh o o $	0
 ja	実利	j i ts u r i	^ j i ] ts u r i $	0
 ja	水元	m i z u m o t o	^ m i [ z u ] m o t o $	0
 ja	折りたたん	o r i t a t a N	^ o [ r i t a t a N $	0
-ja	宇都宮線	u ts u n o m i y a s e N	^ u [ ts u n o m i y a s e N $	1
-ja	清水寺	k i y o m i z u d e r a	^ k i [ y o m i z u d e r a $	1
+ja	坊さん	b o o s a N	^ b o [ o s a N $	1
+ja	ニュータウン	ny u u t a u N	^ ny u [ u t a ] u N $	1
 ja	垂れる	sh i d a r e r u	^ sh i [ d a r e ] r u $	0
-ja	セ	s e	^ s e $	1
+ja	河出書房新社	k a w a d e sh o b o o sh i N sh a	^ k a [ w a d e sh o b o o sh i ] N sh a $	1
 ja	直江津	n a o e ts u	^ n a [ o ] e ts u $	0
-ja	トラックボール	t o r a cl k u b o o r u	^ t o [ r a cl k u b o ] o r u $	1
+ja	イニエスタ	i n i e s u t a	^ i # n i # e ] s u t a $	1
 ja	年内	n e N n a i	^ n e ] N n a i $	0
 ja	所持	sh o j i	^ sh o ] j i $	0
 ja	収まり	o s a m a r i	^ o [ s a m a r i $	0
-ja	試さ	k o k o r o m i s a	^ k o [ k o r o ] m i s a $	1
+ja	漠然と	b a k u z e N t o	^ b a [ k u z e ] N t o $	1
 ja	フリー	f u r i i	^ f u [ r i ] i $	0
 ja	ゴスペラーズ	g o s u p e r a a z u	^ g o ] s u p e r a a z u $	0
 ja	うつ	u ts u	^ u ] ts u $	0
 ja	嬉	u r e sh i	^ u ] r e sh i $	0
 ja	含有	g a N y u u	^ g a [ N y u u $	0
 ja	長老	ch o o r o o	^ ch o [ o r o o $	0
-ja	関西テレビ	k a N s a i t e r e b i	^ k a [ N s a i t e ] r e b i $	1
+ja	見つけ出せ	m i ts u k e d a s e	^ m i [ ts u k e d a s e $	1
 ja	作戦	s a k u s e N	^ s a [ k u s e N $	0
 ja	俊哉	t o sh i y a	^ t o ] sh i y a $	0
-ja	かばい	k a b a i	^ k a [ b a ] i $	1
+ja	飛騨高山	h i d a t a k a y a m a	^ h i ] d a # t a [ k a ] y a m a $	1
 ja	天真爛漫	t e N sh i N r a N m a N	^ t e [ N sh i N r a N m a N $	0
-ja	お手玉	o t e d a m a	^ o [ t e ] d a m a $	1
+ja	遊亭	y u u t e e	^ y u [ u t e e $	1
 ja	インディゴ	i N d i g o	^ i ] N d i g o $	0
 ja	パートナーシップ	p a a t o n a a sh i cl p u	^ p a [ a t o n a a sh i ] cl p u $	0
 ja	ネイティブ	n e i t i b u	^ n e ] i t i b u $	0
-ja	スチャダラパー	s u ch a d a r a p a a	^ s u # ch a [ d a r a p a a $	1
-ja	お許し	o y u r u sh i	^ o [ y u r u sh i $	1
+ja	とてつもなく	t o t e ts u m o n a k u	^ t o [ t e ts u m o n a ] k u $	1
+ja	ロズベルグ	r o z u b e r u g u	^ r o ] z u # b e ] r u g u $	1
 ja	むっちゃ	m u cl ch a	^ m u ] cl ch a $	0
 ja	ジンクス	j i N k u s u	^ j i ] N k u s u $	0
 ja	癒え	i e	^ i [ e $	0

@@ -18,6 +18,8 @@
 - `docs/eval/eval_scripts.md` 評価スクリプト仕様
 - `docs/eval/baseline_results.md` ベースライン評価結果
 - `docs/eval/neural_baseline_results.md` ニューラルベースライン評価結果
+- `docs/eval/marine_failures.tsv` marine失敗語の一覧
 
 ## 5. Plans
 - `docs/plans/next_steps.md` 次の具体タスク
+- `docs/plans/training_pipeline.md` 学習パイプライン設計

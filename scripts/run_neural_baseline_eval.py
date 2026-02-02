@@ -195,6 +195,9 @@ def _tokenize_openphonemizer(
     i = 0
     while i < len(s):
         ch = s[i]
+        if ch == "-":
+            i += 1
+            continue
         if ch in ("ˈ", "ˌ"):
             pending_stress = "1" if ch == "ˈ" else "2"
             i += 1
@@ -206,6 +209,21 @@ def _tokenize_openphonemizer(
                 break
         if match is None:
             match = ch
+
+        # normalize tokens to target IPA set
+        if match == "ɡ":
+            match = "g"
+        elif match == "ᵻ":
+            match = "ɨ"
+        elif match == "e":
+            match = "eɪ"
+        elif match == "o":
+            match = "oʊ"
+        elif match == "ɐ":
+            match = "ʌ" if pending_stress else "ə"
+        elif match == "ɜ":
+            match = "ɝ" if pending_stress else "ɚ"
+
         tokens.append(match)
         if match in vowel_tokens:
             stress_seq.append(pending_stress or "0")
@@ -261,8 +279,9 @@ def _run_openphonemizer(
 
 def _run_ja_marine(
     rows: List[dict],
-) -> Tuple[Tuple[float, float, float, float] | None, int, str | None]:
+) -> Tuple[Tuple[float, float, float, float] | None, int, str | None, List[Tuple[str, str]]]:
     failed = 0
+    failures: List[Tuple[str, str]] = []
     ref_phones: List[List[str]] = []
     ref_prosody: List[List[str]] = []
     hyp_phones: List[List[str]] = []
@@ -273,10 +292,12 @@ def _run_ja_marine(
             prosody = pyopenjtalk_g2p_prosody(text, run_marine=True)
         except Exception:
             failed += 1
+            failures.append((text, "exception"))
             continue
         phones = [t for t in prosody if t not in PROSODY_SYMBOLS]
         if not phones:
             failed += 1
+            failures.append((text, "empty"))
             continue
         ref_phones.append(row["phones"].split())
         ref_prosody.append(row["prosody_or_stress"].split())
@@ -284,10 +305,10 @@ def _run_ja_marine(
         hyp_prosody.append(prosody)
 
     if not hyp_phones:
-        return None, failed, "no valid outputs"
+        return None, failed, "no valid outputs", failures
     per, _, _ = _eval_per(ref_phones, hyp_phones)
     f1, p, r = _eval_prosody(ref_prosody, hyp_prosody)
-    return (per, f1, p, r), failed, None
+    return (per, f1, p, r), failed, None, failures
 
 
 def _write_report(
@@ -303,6 +324,7 @@ def _write_report(
     marine_result: Tuple[float, float, float, float] | None,
     marine_failed: int,
     marine_note: str | None,
+    marine_failures_path: str | None,
 ) -> None:
     os.makedirs(os.path.dirname(path), exist_ok=True)
     today = dt.date.today().isoformat()
@@ -342,6 +364,8 @@ def _write_report(
             f.write(f"- marine PER: {per:.6f}\n")
             f.write(f"- marine Prosody F1: {f1:.6f} (P={p:.6f}, R={r:.6f})\n")
             f.write(f"- marine 失敗件数: {marine_failed}\n")
+            if marine_failures_path and marine_failed:
+                f.write(f"- 失敗一覧: {marine_failures_path}\n")
         else:
             f.write("- marine: 取得失敗\n")
             if marine_note:
@@ -362,6 +386,11 @@ def main() -> None:
         default="docs/eval/neural_baseline_results.md",
         help="Report output path",
     )
+    ap.add_argument(
+        "--marine-failures",
+        default="docs/eval/marine_failures.tsv",
+        help="Write marine failure list to this path",
+    )
     args = ap.parse_args()
 
     mapping = _load_mapping(args.mapping)
@@ -376,7 +405,15 @@ def main() -> None:
     open_result, open_failed, open_note = _run_openphonemizer(en_rows, mapping)
 
     # Japanese marine
-    marine_result, marine_failed, marine_note = _run_ja_marine(ja_rows)
+    marine_result, marine_failed, marine_note, marine_failures = _run_ja_marine(ja_rows)
+
+    if args.marine_failures:
+        os.makedirs(os.path.dirname(args.marine_failures), exist_ok=True)
+        with open(args.marine_failures, "w", encoding="utf-8", newline="") as f:
+            writer = csv.writer(f, delimiter="\t", lineterminator="\n")
+            writer.writerow(["grapheme", "reason"])
+            for text, reason in marine_failures:
+                writer.writerow([text, reason])
 
     _write_report(
         args.report,
@@ -391,6 +428,7 @@ def main() -> None:
         marine_result,
         marine_failed,
         marine_note,
+        args.marine_failures,
     )
     print(f"Wrote report to {args.report}")
 

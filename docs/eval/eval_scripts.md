@@ -98,3 +98,4 @@ python scripts/run_neural_baseline_eval.py
 
 ### 出力
 - `docs/eval/neural_baseline_results.md`
+- `docs/eval/marine_failures.tsv`（marine失敗語がある場合）

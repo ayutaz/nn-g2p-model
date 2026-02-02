@@ -25,6 +25,8 @@ def _is_japanese_word(word: str, min_len: int, max_len: int) -> bool:
         return False
     if len(word) < min_len or len(word) > max_len:
         return False
+    if "・" in word:
+        return False
     return JAPANESE_RE.match(word) is not None
 
 
@@ -50,7 +52,12 @@ def _classify_word(tokenizer_obj, mode, word: str, allow_multi_oov: bool) -> str
     return "oov" if morpheme.is_oov() else "known"
 
 
-def _make_entry(word: str) -> Tuple[str, str, str] | None:
+def _make_entry(word: str, require_marine: bool) -> Tuple[str, str, str] | None:
+    if require_marine:
+        try:
+            pyopenjtalk_g2p_prosody(word, run_marine=True)
+        except Exception:
+            return None
     try:
         prosody = pyopenjtalk_g2p_prosody(word)
     except Exception:
@@ -87,6 +94,12 @@ def main() -> None:
         default=True,
         help="Treat multi-token words as OOV (default: true)",
     )
+    ap.add_argument(
+        "--require-marine",
+        action=argparse.BooleanOptionalAction,
+        default=False,
+        help="Only keep samples that succeed with marine (default: false)",
+    )
     args = ap.parse_args()
 
     wordlist_path = args.wordlist or None
@@ -111,7 +124,7 @@ def main() -> None:
         cls = _classify_word(tokenizer_obj, mode, word, args.allow_multi_token_oov)
         if cls is None:
             continue
-        entry = _make_entry(word)
+        entry = _make_entry(word, args.require_marine)
         if entry is None:
             continue
         if cls == "known" and len(known_entries) < args.known_size:

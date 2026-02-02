@@ -21,6 +21,7 @@
 - 評価スクリプト仕様: `docs/eval/eval_scripts.md`
 - ベースライン結果: `docs/eval/baseline_results.md`
 - ニューラルベースライン結果: `docs/eval/neural_baseline_results.md`
+- 学習パイプライン設計: `docs/plans/training_pipeline.md`
 
 ## 3. 出力仕様（確定）
 - **内部標準**: IPA音素列 + プロソディ記号
