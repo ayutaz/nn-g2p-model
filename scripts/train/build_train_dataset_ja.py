@@ -4,11 +4,15 @@ import csv
 import os
 import random
 import re
+import sys
 from typing import Iterable, List, Set, Tuple
 
 from sudachipy import dictionary
 from sudachipy import tokenizer as sudachi_tokenizer
 from wordfreq import top_n_list
+
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+sys.path.append(os.path.join(SCRIPT_DIR, ".."))
 
 from jp_prosody import PROSODY_SYMBOLS, pyopenjtalk_g2p_prosody
 
