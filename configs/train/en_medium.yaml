@@ -22,12 +22,12 @@ model:
   num_encoder_layers: 6
   num_decoder_layers: 6
   dim_feedforward: 1536
-  dropout: 0.1
+  dropout: 0.15
 
 train:
   batch_size: 1024
-  epochs: 10
-  lr: 1.6e-3
+  epochs: 30
+  lr: 5.0e-4
   weight_decay: 0.01
   label_smoothing: 0.1
   grad_clip: 1.0
@@ -40,15 +40,15 @@ train:
   save_dir: checkpoints/en_medium
   save_name: model.pt
   scheduler:
-    warmup_steps: 100
+    warmup_steps: 300
     min_lr: 1.0e-6
   early_stopping:
-    patience: 3
+    patience: 5
     min_delta: 0.0
   wandb:
     enabled: true
     project: nn-g2p
-    name: en_medium_4gpu
+    name: en_medium_v4
 
 decode:
   max_len: 128

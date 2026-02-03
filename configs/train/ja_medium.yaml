@@ -26,8 +26,8 @@ model:
 
 train:
   batch_size: 512
-  epochs: 30
-  lr: 1.0e-3
+  epochs: 60
+  lr: 1.6e-3
   weight_decay: 0.01
   label_smoothing: 0.05
   grad_clip: 1.0
@@ -40,7 +40,7 @@ train:
   save_dir: checkpoints/ja_medium
   save_name: model.pt
   scheduler:
-    warmup_steps: 200
+    warmup_steps: 300
     min_lr: 1.0e-6
   early_stopping:
     patience: 5
@@ -48,7 +48,7 @@ train:
   wandb:
     enabled: true
     project: nn-g2p
-    name: ja_medium_v2
+    name: ja_medium_v6
 
 decode:
   max_len: 128
