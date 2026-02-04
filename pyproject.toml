@@ -4,7 +4,10 @@ version = "0.1.0"
 description = "G2P research utilities"
 requires-python = ">=3.13"
 dependencies = [
+    "datasets>=2.0.0",
     "g2p-en>=2.1.0",
+    "onnx<1.19",
+    "onnxruntime>=1.23.2",
     "openphonemizer>=0.1.2",
     "pyopenjtalk-plus[marine]>=0.4.1.post7",
     "pyyaml>=6.0.3",
