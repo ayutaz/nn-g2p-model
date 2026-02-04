@@ -20,6 +20,7 @@ from g2p_utils import (  # noqa: E402
     compute_per,
     compute_prosody_f1,
     compute_stress_accuracy,
+    ctc_greedy_decode,
     greedy_decode,
     init_distributed,
     load_env,
@@ -82,6 +83,9 @@ def main() -> None:
     phone_vocab = Vocab.from_file(vocab_cfg["phones"])
     prosody_vocab = Vocab.from_file(vocab_cfg["prosody_or_stress"])
 
+    use_rope = bool(model_cfg.get("rope", False))
+    use_ctc = bool(model_cfg.get("ctc", False))
+
     tsv_path = args.tsv or _select_split(config, args.split)
     max_samples = int(args.max_samples or 0)
     dataset = G2PDataset(tsv_path, lang=lang, max_samples=max_samples)
@@ -109,6 +113,8 @@ def main() -> None:
         num_decoder_layers=int(model_cfg.get("num_decoder_layers", 4)),
         dim_feedforward=int(model_cfg.get("dim_feedforward", 1024)),
         dropout=float(model_cfg.get("dropout", 0.1)),
+        use_rope=use_rope,
+        use_ctc=use_ctc,
     ).to(device)
 
     ckpt = torch.load(args.checkpoint, map_location=device)
@@ -138,53 +144,84 @@ def main() -> None:
     hyp_prosody: List[List[str]] = []
     hyp_rows: List[Dict[str, str]] = []
 
+    # Determine blank_id for CTC decoding
+    phone_blank_id = phone_vocab.blank_id if phone_vocab.blank_id is not None else phone_vocab.pad_id
+    prosody_blank_id = prosody_vocab.blank_id if prosody_vocab.blank_id is not None else prosody_vocab.pad_id
+
     with torch.no_grad():
         for batch in loader:
             src = batch["src"].to(device)
             src_key_padding_mask = src == src_vocab.pad_id
 
-            phone_pred_ids = greedy_decode(
-                model,
-                src,
-                src_key_padding_mask,
-                phone_vocab.bos_id,
-                phone_vocab.eos_id,
-                max_len,
-                stream="phones",
-            )
-            prosody_pred_ids = greedy_decode(
-                model,
-                src,
-                src_key_padding_mask,
-                prosody_vocab.bos_id,
-                prosody_vocab.eos_id,
-                max_len,
-                stream="prosody",
-            )
+            if use_ctc:
+                phone_logits, prosody_logits = model(src)
+                phone_decoded_ids = ctc_greedy_decode(phone_logits, phone_blank_id)
+                prosody_decoded_ids = ctc_greedy_decode(prosody_logits, prosody_blank_id)
 
-            for i in range(src.size(0)):
-                phone_tokens = phone_vocab.decode(phone_pred_ids[i].tolist())
-                prosody_tokens = prosody_vocab.decode(prosody_pred_ids[i].tolist())
+                for i in range(src.size(0)):
+                    phone_tokens = phone_vocab.decode(phone_decoded_ids[i])
+                    prosody_tokens = prosody_vocab.decode(prosody_decoded_ids[i])
 
-                ref_phone_tokens = batch["phones"][i].tolist()
-                ref_phone_tokens = phone_vocab.decode(ref_phone_tokens)
-                ref_prosody_tokens = batch["prosody"][i].tolist()
-                ref_prosody_tokens = prosody_vocab.decode(ref_prosody_tokens)
+                    ref_phone_tokens = phone_vocab.decode(batch["phones"][i].tolist())
+                    ref_prosody_tokens = prosody_vocab.decode(batch["prosody"][i].tolist())
 
-                ref_phones.append(ref_phone_tokens)
-                hyp_phones.append(phone_tokens)
-                ref_prosody.append(ref_prosody_tokens)
-                hyp_prosody.append(prosody_tokens)
+                    ref_phones.append(ref_phone_tokens)
+                    hyp_phones.append(phone_tokens)
+                    ref_prosody.append(ref_prosody_tokens)
+                    hyp_prosody.append(prosody_tokens)
 
-                hyp_rows.append(
-                    {
-                        "lang": lang,
-                        "grapheme": batch["grapheme"][i],
-                        "phones": " ".join(phone_tokens),
-                        "prosody_or_stress": " ".join(prosody_tokens),
-                        "is_oov": batch["is_oov"][i],
-                    }
+                    hyp_rows.append(
+                        {
+                            "lang": lang,
+                            "grapheme": batch["grapheme"][i],
+                            "phones": " ".join(phone_tokens),
+                            "prosody_or_stress": " ".join(prosody_tokens),
+                            "is_oov": batch["is_oov"][i],
+                        }
+                    )
+            else:
+                phone_pred_ids = greedy_decode(
+                    model,
+                    src,
+                    src_key_padding_mask,
+                    phone_vocab.bos_id,
+                    phone_vocab.eos_id,
+                    max_len,
+                    stream="phones",
                 )
+                prosody_pred_ids = greedy_decode(
+                    model,
+                    src,
+                    src_key_padding_mask,
+                    prosody_vocab.bos_id,
+                    prosody_vocab.eos_id,
+                    max_len,
+                    stream="prosody",
+                )
+
+                for i in range(src.size(0)):
+                    phone_tokens = phone_vocab.decode(phone_pred_ids[i].tolist())
+                    prosody_tokens = prosody_vocab.decode(prosody_pred_ids[i].tolist())
+
+                    ref_phone_tokens = batch["phones"][i].tolist()
+                    ref_phone_tokens = phone_vocab.decode(ref_phone_tokens)
+                    ref_prosody_tokens = batch["prosody"][i].tolist()
+                    ref_prosody_tokens = prosody_vocab.decode(ref_prosody_tokens)
+
+                    ref_phones.append(ref_phone_tokens)
+                    hyp_phones.append(phone_tokens)
+                    ref_prosody.append(ref_prosody_tokens)
+                    hyp_prosody.append(prosody_tokens)
+
+                    hyp_rows.append(
+                        {
+                            "lang": lang,
+                            "grapheme": batch["grapheme"][i],
+                            "phones": " ".join(phone_tokens),
+                            "prosody_or_stress": " ".join(prosody_tokens),
+                            "is_oov": batch["is_oov"][i],
+                        }
+                    )
 
     per, per_dist, per_len = compute_per(ref_phones, hyp_phones)
     print(f"PER: {per:.6f} ({per_dist}/{per_len})")
