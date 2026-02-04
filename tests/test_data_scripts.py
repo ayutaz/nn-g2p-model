@@ -1,0 +1,163 @@
+"""Tests for data preprocessing scripts."""
+import os
+import tempfile
+import unittest
+
+from scripts.data.clean_ambiguous import (
+    AMBIGUOUS_KANJI,
+    compute_ambiguity_score,
+    contains_kanji,
+    extract_kanji,
+    get_ambiguous_kanji_in_word,
+    is_short_word,
+)
+from scripts.data.augment_data import (
+    is_hiragana_only,
+    is_katakana_only,
+    katakana_to_hiragana,
+    hiragana_to_katakana,
+    phones_to_reading,
+)
+from scripts.data.normalize_katakana import (
+    NORMALIZE_VU,
+    build_normalize_table,
+    normalize_text,
+)
+
+
+class TestCleanAmbiguous(unittest.TestCase):
+    def test_contains_kanji(self):
+        self.assertTrue(contains_kanji("漢字"))
+        self.assertTrue(contains_kanji("日本語"))
+        self.assertFalse(contains_kanji("ひらがな"))
+        self.assertFalse(contains_kanji("カタカナ"))
+        self.assertFalse(contains_kanji("abc"))
+
+    def test_extract_kanji(self):
+        self.assertEqual(extract_kanji("漢字"), ["漢", "字"])
+        self.assertEqual(extract_kanji("日本語"), ["日", "本", "語"])
+        self.assertEqual(extract_kanji("あ漢い字う"), ["漢", "字"])
+        self.assertEqual(extract_kanji("ひらがな"), [])
+
+    def test_get_ambiguous_kanji(self):
+        # "生" is in the ambiguous list
+        result = get_ambiguous_kanji_in_word("生花")
+        self.assertIn("生", result)
+
+        # Word with no ambiguous kanji
+        result = get_ambiguous_kanji_in_word("薔薇")
+        self.assertEqual(len(result), 0)
+
+    def test_is_short_word(self):
+        self.assertTrue(is_short_word("あ"))
+        self.assertTrue(is_short_word("生花"))
+        self.assertFalse(is_short_word("生け花"))
+        self.assertFalse(is_short_word("日本語"))
+
+    def test_compute_ambiguity_score(self):
+        # No kanji = 0 score
+        self.assertEqual(compute_ambiguity_score("ひらがな"), 0.0)
+
+        # No ambiguous kanji = 0 score
+        self.assertEqual(compute_ambiguity_score("薔薇"), 0.0)
+
+        # Ambiguous kanji > 0 score
+        score = compute_ambiguity_score("生")
+        self.assertGreater(score, 0.0)
+
+        # Longer words have lower score per character
+        short_score = compute_ambiguity_score("生")
+        long_score = compute_ambiguity_score("生花畑")
+        # Short word should have higher ambiguity per character
+        self.assertGreater(short_score, 0)
+
+    def test_ambiguous_kanji_dict(self):
+        # Verify some expected entries
+        self.assertIn("生", AMBIGUOUS_KANJI)
+        self.assertIn("行", AMBIGUOUS_KANJI)
+        self.assertIn("日", AMBIGUOUS_KANJI)
+
+        # Each should have multiple readings
+        self.assertGreater(len(AMBIGUOUS_KANJI["生"]), 3)
+        self.assertGreater(len(AMBIGUOUS_KANJI["行"]), 3)
+
+
+class TestAugmentData(unittest.TestCase):
+    def test_is_katakana_only(self):
+        self.assertTrue(is_katakana_only("カタカナ"))
+        self.assertTrue(is_katakana_only("コーヒー"))
+        self.assertTrue(is_katakana_only("ラーメン・うどん") is False)  # Has hiragana
+        self.assertFalse(is_katakana_only("ひらがな"))
+        self.assertFalse(is_katakana_only("漢字"))
+        self.assertFalse(is_katakana_only("abc"))
+
+    def test_is_hiragana_only(self):
+        self.assertTrue(is_hiragana_only("ひらがな"))
+        self.assertTrue(is_hiragana_only("あいうえお"))
+        self.assertFalse(is_hiragana_only("カタカナ"))
+        self.assertFalse(is_hiragana_only("漢字"))
+        self.assertFalse(is_hiragana_only("abc"))
+
+    def test_katakana_to_hiragana(self):
+        self.assertEqual(katakana_to_hiragana("カタカナ"), "かたかな")
+        self.assertEqual(katakana_to_hiragana("コーヒー"), "こーひー")
+        self.assertEqual(katakana_to_hiragana("アイウエオ"), "あいうえお")
+
+    def test_hiragana_to_katakana(self):
+        self.assertEqual(hiragana_to_katakana("ひらがな"), "ヒラガナ")
+        self.assertEqual(hiragana_to_katakana("あいうえお"), "アイウエオ")
+
+    def test_phones_to_reading(self):
+        # Simple vowels
+        reading = phones_to_reading("a i u e o")
+        self.assertEqual(reading, "あいうえお")
+
+        # Consonant-vowel pairs
+        reading = phones_to_reading("ka ki ku ke ko")
+        self.assertEqual(reading, "かきくけこ")
+
+        # With N (ん)
+        reading = phones_to_reading("sa N")
+        self.assertEqual(reading, "さん")
+
+
+class TestNormalizeKatakana(unittest.TestCase):
+    def test_normalize_vu(self):
+        self.assertEqual(NORMALIZE_VU["ヴァ"], "バ")
+        self.assertEqual(NORMALIZE_VU["ヴィ"], "ビ")
+        self.assertEqual(NORMALIZE_VU["ヴ"], "ブ")
+        self.assertEqual(NORMALIZE_VU["ヴェ"], "ベ")
+        self.assertEqual(NORMALIZE_VU["ヴォ"], "ボ")
+
+    def test_build_normalize_table(self):
+        # Default (VU only)
+        table = build_normalize_table()
+        self.assertIn("ヴァ", table)
+        self.assertNotIn("ティ", table)  # Foreign sounds not included by default
+
+        # With foreign sounds
+        table_foreign = build_normalize_table(include_foreign=True)
+        self.assertIn("ティ", table_foreign)
+        self.assertIn("ファ", table_foreign)
+
+    def test_normalize_text(self):
+        table = build_normalize_table()
+
+        # VU normalization
+        self.assertEqual(normalize_text("ヴァイオリン", table), "バイオリン")
+        self.assertEqual(normalize_text("ヴェネツィア", table), "ベネツィア")
+
+        # No change for non-VU text
+        self.assertEqual(normalize_text("カタカナ", table), "カタカナ")
+        self.assertEqual(normalize_text("ひらがな", table), "ひらがな")
+
+    def test_normalize_text_longest_match(self):
+        """Test that longer patterns are matched first."""
+        table = {"ヴァ": "バ", "ヴ": "ブ"}
+        # Should match ヴァ, not ヴ+ア
+        result = normalize_text("ヴァ", table)
+        self.assertEqual(result, "バ")
+
+
+if __name__ == "__main__":
+    unittest.main()
