@@ -33,6 +33,18 @@ python scripts/train/eval_g2p.py --config configs/train/en_small.yaml \
 
 # ボキャブラリ再構築
 python scripts/train/build_vocab.py --input data/train/en_train.tsv data/eval/en_*.tsv --lang en
+
+# 文レベルデータセット生成（日本語）
+python scripts/train/build_sentence_dataset_ja.py \
+    --source wikipedia \
+    --max-sentences 1000000 \
+    --workers 80 \
+    --output data/train/ja_sentence_train.tsv \
+    --dev-split 0.02 \
+    --dev-output data/eval/ja_sentence_dev.tsv
+
+# 文レベル学習（日本語）
+python scripts/train/train_g2p.py --config configs/train/ja_sentence_focal.yaml
 ```
 
 学習時に `--device cpu|cuda|mps`、`--max-samples N`、`--epochs N` でオーバーライド可能。
