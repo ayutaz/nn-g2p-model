@@ -1,0 +1,54 @@
+seed: 13
+device: auto
+
+lang: ja
+
+data:
+  train_tsv: data/train/ja_train.tsv
+  dev_tsv: data/eval/ja_dev.tsv
+  test_tsv: data/eval/ja_test.tsv
+  max_samples: 0
+  num_workers: 4
+  shuffle: true
+
+vocab:
+  grapheme: configs/vocab/ja_grapheme.txt
+  phones: configs/vocab/ja_phones.txt
+  prosody_or_stress: configs/vocab/ja_prosody_or_stress.txt
+
+model:
+  d_model: 256
+  nhead: 4
+  num_encoder_layers: 4
+  num_decoder_layers: 4
+  dim_feedforward: 1024
+  dropout: 0.1
+
+train:
+  batch_size: 512
+  epochs: 60
+  lr: 1.6e-3
+  weight_decay: 0.01
+  label_smoothing: 0.05
+  grad_clip: 1.0
+  max_steps: 0
+  amp: true
+  loss_weights:
+    phones: 1.0
+    prosody_or_stress: 0.5
+  log_every: 50
+  save_dir: checkpoints/ja_small_v2
+  save_name: model.pt
+  scheduler:
+    warmup_steps: 300
+    min_lr: 1.0e-6
+  early_stopping:
+    patience: 5
+    min_delta: 0.0
+  wandb:
+    enabled: true
+    project: nn-g2p
+    name: ja_small_v2
+
+decode:
+  max_len: 128
