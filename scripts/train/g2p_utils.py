@@ -2,15 +2,126 @@ import csv
 import math
 import os
 import random
+import re
 from dataclasses import dataclass
-from typing import Dict, Iterable, List, Sequence, Tuple
+from typing import Callable, Dict, Iterable, List, Optional, Sequence, Tuple
 
 import torch
+import torch.nn.functional as F
 from torch import nn
 from torch import distributed as dist
 from torch.utils.data import Dataset
 
 SPECIAL_TOKENS = ("<pad>", "<unk>", "<s>", "</s>")
+CTC_BLANK_TOKEN = "<blank>"
+
+
+class FocalLoss(nn.Module):
+    """
+    Focal Loss for handling class imbalance and hard examples.
+
+    Focal loss down-weights easy examples and focuses on hard ones.
+    FL(p_t) = -alpha_t * (1 - p_t)^gamma * log(p_t)
+
+    Args:
+        gamma: Focusing parameter. Higher values focus more on hard examples.
+               gamma=0 is equivalent to cross-entropy. Default: 2.0
+        alpha: Class weighting factor. Can be a scalar or per-class weights.
+               Default: None (no class weighting)
+        label_smoothing: Label smoothing factor. Default: 0.0
+        ignore_index: Index to ignore in loss computation. Default: -100
+        reduction: Reduction method ('mean', 'sum', 'none'). Default: 'mean'
+    """
+
+    def __init__(
+        self,
+        gamma: float = 2.0,
+        alpha: Optional[float] = None,
+        label_smoothing: float = 0.0,
+        ignore_index: int = -100,
+        reduction: str = "mean",
+    ):
+        super().__init__()
+        self.gamma = gamma
+        self.alpha = alpha
+        self.label_smoothing = label_smoothing
+        self.ignore_index = ignore_index
+        self.reduction = reduction
+
+    def forward(self, inputs: torch.Tensor, targets: torch.Tensor) -> torch.Tensor:
+        """
+        Compute focal loss.
+
+        Args:
+            inputs: Logits of shape (N, C) or (N, C, ...) where C is num_classes
+            targets: Target labels of shape (N,) or (N, ...)
+
+        Returns:
+            Focal loss value
+        """
+        # Flatten if needed
+        if inputs.dim() > 2:
+            # (N, C, d1, d2, ...) -> (N * d1 * d2 * ..., C)
+            inputs = inputs.transpose(1, -1).contiguous().view(-1, inputs.size(1))
+            targets = targets.contiguous().view(-1)
+
+        # Get valid mask
+        valid_mask = targets != self.ignore_index
+        if not valid_mask.any():
+            return inputs.new_zeros(())
+
+        # Filter to valid samples
+        inputs = inputs[valid_mask]
+        targets = targets[valid_mask]
+
+        num_classes = inputs.size(-1)
+
+        # Apply label smoothing
+        if self.label_smoothing > 0:
+            with torch.no_grad():
+                smooth_targets = torch.zeros_like(inputs)
+                smooth_targets.fill_(self.label_smoothing / (num_classes - 1))
+                smooth_targets.scatter_(
+                    1, targets.unsqueeze(1), 1.0 - self.label_smoothing
+                )
+        else:
+            smooth_targets = F.one_hot(targets, num_classes).float()
+
+        # Compute probabilities
+        log_probs = F.log_softmax(inputs, dim=-1)
+        probs = log_probs.exp()
+
+        # Compute focal weight: (1 - p_t)^gamma
+        p_t = (probs * smooth_targets).sum(dim=-1)
+        focal_weight = (1 - p_t) ** self.gamma
+
+        # Compute cross-entropy
+        ce_loss = -(smooth_targets * log_probs).sum(dim=-1)
+
+        # Apply focal weight
+        focal_loss = focal_weight * ce_loss
+
+        # Apply alpha weighting if provided
+        if self.alpha is not None:
+            focal_loss = self.alpha * focal_loss
+
+        # Apply reduction
+        if self.reduction == "mean":
+            return focal_loss.mean()
+        elif self.reduction == "sum":
+            return focal_loss.sum()
+        else:
+            return focal_loss
+
+
+def contains_kanji(text: str) -> bool:
+    """Check if text contains kanji characters."""
+    return bool(re.search(r"[\u4e00-\u9fff]", text))
+
+
+def is_kana_only(text: str) -> bool:
+    """Check if text contains only hiragana/katakana."""
+    return bool(re.match(r"^[\u3040-\u309f\u30a0-\u30ffー・]+$", text))
 
 
 class Vocab:
@@ -26,6 +137,7 @@ class Vocab:
         self.unk_id = self.token_to_id["<unk>"]
         self.bos_id = self.token_to_id["<s>"]
         self.eos_id = self.token_to_id["</s>"]
+        self.blank_id: Optional[int] = self.token_to_id.get(CTC_BLANK_TOKEN)
 
     @classmethod
     def from_file(cls, path: str) -> "Vocab":
@@ -56,17 +168,47 @@ class Sample:
 
 
 class G2PDataset(Dataset):
+    """
+    G2P Dataset with support for curriculum learning.
+
+    Args:
+        path: Path to TSV file
+        lang: Language code ('ja' or 'en')
+        max_samples: Maximum samples to load (0 = no limit)
+        curriculum_stage: Curriculum learning stage for Japanese:
+            - None: Use all data (default)
+            - "kana_only": Only hiragana/katakana words (easiest)
+            - "simple_kanji": Kana + simple kanji words (OOV=0, short)
+            - "all": All data (hardest)
+        sample_filter: Optional custom filter function
+    """
+
     def __init__(
         self,
         path: str,
         lang: str,
         max_samples: int = 0,
+        curriculum_stage: Optional[str] = None,
+        sample_filter: Optional[Callable[[str, str], bool]] = None,
     ) -> None:
         self.samples: List[Sample] = []
+        self.lang = lang
+        self.curriculum_stage = curriculum_stage
+
         with open(path, "r", encoding="utf-8") as f:
             reader = csv.DictReader(f, delimiter="\t")
             for row in reader:
                 grapheme = row["grapheme"]
+
+                # Apply curriculum filtering for Japanese
+                if lang == "ja" and curriculum_stage:
+                    if not self._passes_curriculum_filter(grapheme, curriculum_stage):
+                        continue
+
+                # Apply custom filter if provided
+                if sample_filter and not sample_filter(grapheme, row.get("is_oov", "0")):
+                    continue
+
                 src_tokens = tokenize_grapheme(lang, grapheme)
                 phone_tokens = parse_target(row["phones"])
                 prosody_tokens = parse_target(row["prosody_or_stress"])
@@ -82,11 +224,71 @@ class G2PDataset(Dataset):
                 if max_samples and len(self.samples) >= max_samples:
                     break
 
+    def _passes_curriculum_filter(self, grapheme: str, stage: str) -> bool:
+        """Check if sample passes curriculum stage filter."""
+        if stage == "kana_only":
+            # Only hiragana/katakana (no kanji)
+            return is_kana_only(grapheme)
+        elif stage == "simple_kanji":
+            # Kana or simple kanji (short words, typically single reading)
+            if is_kana_only(grapheme):
+                return True
+            # Include short kanji words (1-2 chars) which are more predictable
+            if contains_kanji(grapheme) and len(grapheme) <= 2:
+                return True
+            return False
+        elif stage == "all":
+            return True
+        else:
+            # Unknown stage, include everything
+            return True
+
     def __len__(self) -> int:
         return len(self.samples)
 
     def __getitem__(self, idx: int) -> Sample:
         return self.samples[idx]
+
+
+class CurriculumScheduler:
+    """
+    Curriculum learning scheduler for G2P training.
+
+    Schedules curriculum stages based on epoch number:
+    - Stage 1 (epochs 1 to stage1_epochs): kana_only
+    - Stage 2 (epochs stage1_epochs+1 to stage2_epochs): simple_kanji
+    - Stage 3 (epochs > stage2_epochs): all
+
+    Args:
+        stage1_epochs: Number of epochs for kana-only stage
+        stage2_epochs: Number of epochs for simple kanji stage (cumulative)
+    """
+
+    def __init__(
+        self,
+        stage1_epochs: int = 30,
+        stage2_epochs: int = 60,
+    ):
+        self.stage1_epochs = stage1_epochs
+        self.stage2_epochs = stage2_epochs
+
+    def get_stage(self, epoch: int) -> str:
+        """Get curriculum stage for given epoch (1-indexed)."""
+        if epoch <= self.stage1_epochs:
+            return "kana_only"
+        elif epoch <= self.stage2_epochs:
+            return "simple_kanji"
+        else:
+            return "all"
+
+    def get_stage_name(self, stage: str) -> str:
+        """Get human-readable stage name."""
+        names = {
+            "kana_only": "Stage 1: Kana only",
+            "simple_kanji": "Stage 2: + Simple kanji",
+            "all": "Stage 3: All data",
+        }
+        return names.get(stage, stage)
 
 
 def tokenize_grapheme(lang: str, text: str) -> List[str]:
@@ -157,6 +359,8 @@ class PositionalEncoding(nn.Module):
 
 
 class G2PModel(nn.Module):
+    """G2P Transformer model using standard PyTorch nn.Transformer components."""
+
     def __init__(
         self,
         src_vocab: Vocab,
@@ -168,11 +372,15 @@ class G2PModel(nn.Module):
         num_decoder_layers: int = 4,
         dim_feedforward: int = 1024,
         dropout: float = 0.1,
+        use_rope: bool = False,  # Ignored, kept for config compatibility
+        use_ctc: bool = False,
     ) -> None:
         super().__init__()
         self.src_vocab = src_vocab
         self.phone_vocab = phone_vocab
         self.prosody_vocab = prosody_vocab
+        self.use_ctc = use_ctc
+        self.d_model = d_model
 
         self.src_embed = nn.Embedding(len(src_vocab.tokens), d_model, padding_idx=src_vocab.pad_id)
         self.src_pos = PositionalEncoding(d_model, dropout=dropout)
@@ -188,35 +396,39 @@ class G2PModel(nn.Module):
             enc_layer, num_layers=num_encoder_layers, enable_nested_tensor=False
         )
 
-        dec_layer_phone = nn.TransformerDecoderLayer(
-            d_model=d_model,
-            nhead=nhead,
-            dim_feedforward=dim_feedforward,
-            dropout=dropout,
-            batch_first=True,
-        )
-        self.phone_embed = nn.Embedding(
-            len(phone_vocab.tokens), d_model, padding_idx=phone_vocab.pad_id
-        )
-        self.phone_pos = PositionalEncoding(d_model, dropout=dropout)
-        self.phone_decoder = nn.TransformerDecoder(dec_layer_phone, num_layers=num_decoder_layers)
-        self.phone_out = nn.Linear(d_model, len(phone_vocab.tokens))
+        if use_ctc:
+            self.phone_ctc_head = nn.Linear(d_model, len(phone_vocab.tokens))
+            self.prosody_ctc_head = nn.Linear(d_model, len(prosody_vocab.tokens))
+        else:
+            dec_layer_phone = nn.TransformerDecoderLayer(
+                d_model=d_model,
+                nhead=nhead,
+                dim_feedforward=dim_feedforward,
+                dropout=dropout,
+                batch_first=True,
+            )
+            self.phone_embed = nn.Embedding(
+                len(phone_vocab.tokens), d_model, padding_idx=phone_vocab.pad_id
+            )
+            self.phone_pos = PositionalEncoding(d_model, dropout=dropout)
+            self.phone_decoder = nn.TransformerDecoder(dec_layer_phone, num_layers=num_decoder_layers)
+            self.phone_out = nn.Linear(d_model, len(phone_vocab.tokens))
 
-        dec_layer_prosody = nn.TransformerDecoderLayer(
-            d_model=d_model,
-            nhead=nhead,
-            dim_feedforward=dim_feedforward,
-            dropout=dropout,
-            batch_first=True,
-        )
-        self.prosody_embed = nn.Embedding(
-            len(prosody_vocab.tokens), d_model, padding_idx=prosody_vocab.pad_id
-        )
-        self.prosody_pos = PositionalEncoding(d_model, dropout=dropout)
-        self.prosody_decoder = nn.TransformerDecoder(
-            dec_layer_prosody, num_layers=num_decoder_layers
-        )
-        self.prosody_out = nn.Linear(d_model, len(prosody_vocab.tokens))
+            dec_layer_prosody = nn.TransformerDecoderLayer(
+                d_model=d_model,
+                nhead=nhead,
+                dim_feedforward=dim_feedforward,
+                dropout=dropout,
+                batch_first=True,
+            )
+            self.prosody_embed = nn.Embedding(
+                len(prosody_vocab.tokens), d_model, padding_idx=prosody_vocab.pad_id
+            )
+            self.prosody_pos = PositionalEncoding(d_model, dropout=dropout)
+            self.prosody_decoder = nn.TransformerDecoder(
+                dec_layer_prosody, num_layers=num_decoder_layers
+            )
+            self.prosody_out = nn.Linear(d_model, len(prosody_vocab.tokens))
 
     def encode(self, src: torch.Tensor, src_key_padding_mask: torch.Tensor) -> torch.Tensor:
         src_emb = self.src_pos(self.src_embed(src))
@@ -228,6 +440,8 @@ class G2PModel(nn.Module):
         memory: torch.Tensor,
         src_key_padding_mask: torch.Tensor,
     ) -> torch.Tensor:
+        if self.use_ctc:
+            raise RuntimeError("decode_phones not available in CTC mode")
         tgt_mask = generate_square_subsequent_mask(tgt.size(1), tgt.device)
         tgt_emb = self.phone_pos(self.phone_embed(tgt))
         out = self.phone_decoder(
@@ -245,6 +459,8 @@ class G2PModel(nn.Module):
         memory: torch.Tensor,
         src_key_padding_mask: torch.Tensor,
     ) -> torch.Tensor:
+        if self.use_ctc:
+            raise RuntimeError("decode_prosody not available in CTC mode")
         tgt_mask = generate_square_subsequent_mask(tgt.size(1), tgt.device)
         tgt_emb = self.prosody_pos(self.prosody_embed(tgt))
         out = self.prosody_decoder(
@@ -259,11 +475,17 @@ class G2PModel(nn.Module):
     def forward(
         self,
         src: torch.Tensor,
-        phones_in: torch.Tensor,
-        prosody_in: torch.Tensor,
+        phones_in: Optional[torch.Tensor] = None,
+        prosody_in: Optional[torch.Tensor] = None,
     ) -> Tuple[torch.Tensor, torch.Tensor]:
         src_key_padding_mask = src == self.src_vocab.pad_id
         memory = self.encode(src, src_key_padding_mask)
+
+        if self.use_ctc:
+            phone_logits = self.phone_ctc_head(memory)
+            prosody_logits = self.prosody_ctc_head(memory)
+            return phone_logits, prosody_logits
+
         phone_logits = self.decode_phones(phones_in, memory, src_key_padding_mask)
         prosody_logits = self.decode_prosody(prosody_in, memory, src_key_padding_mask)
         return phone_logits, prosody_logits
@@ -271,6 +493,51 @@ class G2PModel(nn.Module):
 
 def generate_square_subsequent_mask(size: int, device: torch.device) -> torch.Tensor:
     return torch.triu(torch.ones(size, size, device=device), diagonal=1).bool()
+
+
+def ctc_greedy_decode(logits: torch.Tensor, blank_id: int) -> List[List[int]]:
+    """Greedy CTC decoding: collapse repeats and remove blanks."""
+    pred_ids = logits.argmax(dim=-1)
+    results = []
+    for seq in pred_ids:
+        decoded = []
+        prev = -1
+        for tok in seq.tolist():
+            if tok != blank_id and tok != prev:
+                decoded.append(tok)
+            prev = tok
+        results.append(decoded)
+    return results
+
+
+def greedy_decode(
+    model: G2PModel,
+    src: torch.Tensor,
+    src_key_padding_mask: torch.Tensor,
+    bos_id: int,
+    eos_id: int,
+    max_len: int,
+    stream: str,
+) -> torch.Tensor:
+    memory = model.encode(src, src_key_padding_mask)
+    batch_size = src.size(0)
+    ys = torch.full((batch_size, 1), bos_id, dtype=torch.long, device=src.device)
+    finished = torch.zeros(batch_size, dtype=torch.bool, device=src.device)
+    for _ in range(max_len):
+        if stream == "phones":
+            logits = model.decode_phones(ys, memory, src_key_padding_mask)
+        elif stream == "prosody":
+            logits = model.decode_prosody(ys, memory, src_key_padding_mask)
+        else:
+            raise ValueError(f"Unknown stream: {stream}")
+        next_token = logits[:, -1, :].argmax(-1)
+        # Mask finished sequences to keep generating eos_id
+        next_token = torch.where(finished, torch.full_like(next_token, eos_id), next_token)
+        ys = torch.cat([ys, next_token[:, None]], dim=1)
+        finished |= next_token == eos_id
+        if finished.all():
+            break
+    return ys
 
 
 def resolve_device(device_str: str | None = None) -> torch.device:
@@ -386,31 +653,3 @@ def compute_prosody_f1(
     recall = tp / (tp + fn) if (tp + fn) else 1.0
     f1 = (2 * precision * recall / (precision + recall)) if (precision + recall) else 0.0
     return f1, precision, recall
-
-
-def greedy_decode(
-    model: G2PModel,
-    src: torch.Tensor,
-    src_key_padding_mask: torch.Tensor,
-    bos_id: int,
-    eos_id: int,
-    max_len: int,
-    stream: str,
-) -> torch.Tensor:
-    memory = model.encode(src, src_key_padding_mask)
-    batch_size = src.size(0)
-    ys = torch.full((batch_size, 1), bos_id, dtype=torch.long, device=src.device)
-    finished = torch.zeros(batch_size, dtype=torch.bool, device=src.device)
-    for _ in range(max_len):
-        if stream == "phones":
-            logits = model.decode_phones(ys, memory, src_key_padding_mask)
-        elif stream == "prosody":
-            logits = model.decode_prosody(ys, memory, src_key_padding_mask)
-        else:
-            raise ValueError(f"Unknown stream: {stream}")
-        next_token = logits[:, -1, :].argmax(-1)
-        ys = torch.cat([ys, next_token[:, None]], dim=1)
-        finished |= next_token == eos_id
-        if finished.all():
-            break
-    return ys

@@ -16,6 +16,8 @@ SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 sys.path.append(SCRIPT_DIR)
 
 from g2p_utils import (  # noqa: E402
+    CurriculumScheduler,
+    FocalLoss,
     G2PDataset,
     G2PModel,
     Vocab,
@@ -66,7 +68,7 @@ def _build_scheduler(optimizer, train_cfg, steps_per_epoch, epochs):
 
 @torch.no_grad()
 def _validate(model, val_loader, phone_loss_fn, prosody_loss_fn,
-              w_phone, w_prosody, device, use_amp):
+              w_phone, w_prosody, device, use_amp, use_ctc):
     """Run validation and return (avg_loss, avg_phone_loss, avg_prosody_loss)."""
     model.eval()
     total_loss = 0.0
@@ -77,21 +79,61 @@ def _validate(model, val_loader, phone_loss_fn, prosody_loss_fn,
         src = batch["src"].to(device)
         phones = batch["phones"].to(device)
         prosody = batch["prosody"].to(device)
-        phones_in = phones[:, :-1]
-        phones_out = phones[:, 1:]
-        prosody_in = prosody[:, :-1]
-        prosody_out = prosody[:, 1:]
 
         with torch.cuda.amp.autocast(enabled=use_amp):
-            phone_logits, prosody_logits = model(src, phones_in, prosody_in)
-            phone_loss = phone_loss_fn(
-                phone_logits.reshape(-1, phone_logits.size(-1)),
-                phones_out.reshape(-1),
-            )
-            prosody_loss = prosody_loss_fn(
-                prosody_logits.reshape(-1, prosody_logits.size(-1)),
-                prosody_out.reshape(-1),
-            )
+            if use_ctc:
+                phone_logits, prosody_logits = model(src)
+                # CTC loss
+                src_pad_mask = src == model.src_vocab.pad_id
+                input_lengths = (~src_pad_mask).sum(dim=1)
+
+                # Phone CTC target: strip bos/eos
+                phone_targets = []
+                phone_target_lengths = []
+                for i in range(phones.size(0)):
+                    toks = phones[i].tolist()
+                    toks = [t for t in toks if t not in (model.phone_vocab.pad_id, model.phone_vocab.bos_id, model.phone_vocab.eos_id)]
+                    phone_targets.extend(toks)
+                    phone_target_lengths.append(len(toks))
+
+                prosody_targets = []
+                prosody_target_lengths = []
+                for i in range(prosody.size(0)):
+                    toks = prosody[i].tolist()
+                    toks = [t for t in toks if t not in (model.prosody_vocab.pad_id, model.prosody_vocab.bos_id, model.prosody_vocab.eos_id)]
+                    prosody_targets.extend(toks)
+                    prosody_target_lengths.append(len(toks))
+
+                phone_log_probs = phone_logits.log_softmax(2).permute(1, 0, 2)
+                prosody_log_probs = prosody_logits.log_softmax(2).permute(1, 0, 2)
+
+                phone_loss = phone_loss_fn(
+                    phone_log_probs,
+                    torch.tensor(phone_targets, dtype=torch.long, device=device),
+                    input_lengths,
+                    torch.tensor(phone_target_lengths, dtype=torch.long, device=device),
+                )
+                prosody_loss = prosody_loss_fn(
+                    prosody_log_probs,
+                    torch.tensor(prosody_targets, dtype=torch.long, device=device),
+                    input_lengths,
+                    torch.tensor(prosody_target_lengths, dtype=torch.long, device=device),
+                )
+            else:
+                phones_in = phones[:, :-1]
+                phones_out = phones[:, 1:]
+                prosody_in = prosody[:, :-1]
+                prosody_out = prosody[:, 1:]
+
+                phone_logits, prosody_logits = model(src, phones_in, prosody_in)
+                phone_loss = phone_loss_fn(
+                    phone_logits.reshape(-1, phone_logits.size(-1)),
+                    phones_out.reshape(-1),
+                )
+                prosody_loss = prosody_loss_fn(
+                    prosody_logits.reshape(-1, prosody_logits.size(-1)),
+                    prosody_out.reshape(-1),
+                )
             loss = w_phone * phone_loss + w_prosody * prosody_loss
 
         total_loss += loss.item()
@@ -141,27 +183,50 @@ def main() -> None:
     phone_vocab = Vocab.from_file(vocab_cfg["phones"])
     prosody_vocab = Vocab.from_file(vocab_cfg["prosody_or_stress"])
 
+    use_rope = bool(model_cfg.get("rope", False))
+    use_ctc = bool(model_cfg.get("ctc", False))
+
     train_path = data_cfg["train_tsv"]
     max_samples = int(data_cfg.get("max_samples", 0) or 0)
-    dataset = G2PDataset(train_path, lang=lang, max_samples=max_samples)
+
+    # Curriculum learning config
+    curriculum_cfg = train_cfg.get("curriculum", {})
+    use_curriculum = bool(curriculum_cfg.get("enabled", False)) and lang == "ja"
+    curriculum_scheduler = None
+    if use_curriculum:
+        curriculum_scheduler = CurriculumScheduler(
+            stage1_epochs=int(curriculum_cfg.get("stage1_epochs", 30)),
+            stage2_epochs=int(curriculum_cfg.get("stage2_epochs", 60)),
+        )
+        if is_main_process(rank):
+            print(f"Curriculum learning enabled: stages at {curriculum_cfg.get('stage1_epochs', 30)}/{curriculum_cfg.get('stage2_epochs', 60)} epochs")
+
+    # Initial dataset (curriculum stage will be set per epoch if enabled)
+    initial_stage = curriculum_scheduler.get_stage(1) if curriculum_scheduler else None
+    dataset = G2PDataset(train_path, lang=lang, max_samples=max_samples, curriculum_stage=initial_stage)
 
     batch_size = int(train_cfg.get("batch_size", 64))
     shuffle = bool(data_cfg.get("shuffle", True))
     num_workers = int(data_cfg.get("num_workers", 0))
 
     collate_fn = make_collate_fn(src_vocab, phone_vocab, prosody_vocab)
-    sampler = None
-    if dist_enabled:
-        sampler = DistributedSampler(dataset, num_replicas=world_size, rank=rank, shuffle=shuffle)
-        shuffle = False
-    loader = DataLoader(
-        dataset,
-        batch_size=batch_size,
-        shuffle=shuffle,
-        sampler=sampler,
-        num_workers=num_workers,
-        collate_fn=collate_fn,
-    )
+
+    def create_loader(ds, dist_enabled, world_size, rank, shuffle_flag):
+        sampler = None
+        actual_shuffle = shuffle_flag
+        if dist_enabled:
+            sampler = DistributedSampler(ds, num_replicas=world_size, rank=rank, shuffle=shuffle_flag)
+            actual_shuffle = False
+        return DataLoader(
+            ds,
+            batch_size=batch_size,
+            shuffle=actual_shuffle,
+            sampler=sampler,
+            num_workers=num_workers,
+            collate_fn=collate_fn,
+        ), sampler
+
+    loader, sampler = create_loader(dataset, dist_enabled, world_size, rank, shuffle)
 
     # Validation loader
     val_loader = None
@@ -186,7 +251,14 @@ def main() -> None:
         num_decoder_layers=int(model_cfg.get("num_decoder_layers", 4)),
         dim_feedforward=int(model_cfg.get("dim_feedforward", 1024)),
         dropout=float(model_cfg.get("dropout", 0.1)),
+        use_rope=use_rope,
+        use_ctc=use_ctc,
     ).to(device)
+
+    if is_main_process(rank):
+        param_count = sum(p.numel() for p in model.parameters())
+        print(f"Model parameters: {param_count:,}")
+
     if dist_enabled:
         model = torch.nn.parallel.DistributedDataParallel(
             model,
@@ -195,12 +267,39 @@ def main() -> None:
         )
 
     label_smoothing = float(train_cfg.get("label_smoothing", 0.0))
-    phone_loss_fn = nn.CrossEntropyLoss(
-        ignore_index=phone_vocab.pad_id, label_smoothing=label_smoothing
-    )
-    prosody_loss_fn = nn.CrossEntropyLoss(
-        ignore_index=prosody_vocab.pad_id, label_smoothing=label_smoothing
-    )
+
+    # Focal loss config
+    focal_cfg = train_cfg.get("focal_loss", {})
+    use_focal = bool(focal_cfg.get("enabled", False))
+    focal_gamma = float(focal_cfg.get("gamma", 2.0))
+
+    if use_ctc:
+        # CTC uses blank_id=0 (we use pad_id=0 as blank for CTC)
+        phone_blank_id = phone_vocab.blank_id if phone_vocab.blank_id is not None else phone_vocab.pad_id
+        prosody_blank_id = prosody_vocab.blank_id if prosody_vocab.blank_id is not None else prosody_vocab.pad_id
+        phone_loss_fn = nn.CTCLoss(blank=phone_blank_id, zero_infinity=True)
+        prosody_loss_fn = nn.CTCLoss(blank=prosody_blank_id, zero_infinity=True)
+    elif use_focal:
+        # Use Focal Loss for harder samples
+        phone_loss_fn = FocalLoss(
+            gamma=focal_gamma,
+            label_smoothing=label_smoothing,
+            ignore_index=phone_vocab.pad_id,
+        )
+        prosody_loss_fn = FocalLoss(
+            gamma=focal_gamma,
+            label_smoothing=label_smoothing,
+            ignore_index=prosody_vocab.pad_id,
+        )
+        if is_main_process(rank):
+            print(f"Using Focal Loss with gamma={focal_gamma}")
+    else:
+        phone_loss_fn = nn.CrossEntropyLoss(
+            ignore_index=phone_vocab.pad_id, label_smoothing=label_smoothing
+        )
+        prosody_loss_fn = nn.CrossEntropyLoss(
+            ignore_index=prosody_vocab.pad_id, label_smoothing=label_smoothing
+        )
 
     loss_weights = train_cfg.get("loss_weights", {})
     w_phone = float(loss_weights.get("phones", 1.0))
@@ -256,8 +355,29 @@ def main() -> None:
     )
     scaler = torch.cuda.amp.GradScaler(enabled=use_amp)
 
+    # Get the raw model for CTC attribute access
+    raw_model = model.module if dist_enabled else model
+
     global_step = 0
+    current_curriculum_stage = initial_stage
     for epoch in range(1, epochs + 1):
+        # Update curriculum stage if enabled
+        if curriculum_scheduler:
+            new_stage = curriculum_scheduler.get_stage(epoch)
+            if new_stage != current_curriculum_stage:
+                current_curriculum_stage = new_stage
+                if is_main_process(rank):
+                    stage_name = curriculum_scheduler.get_stage_name(new_stage)
+                    print(f"Curriculum: switching to {stage_name}")
+                # Reload dataset with new stage
+                dataset = G2PDataset(
+                    train_path, lang=lang, max_samples=max_samples,
+                    curriculum_stage=current_curriculum_stage
+                )
+                loader, sampler = create_loader(dataset, dist_enabled, world_size, rank, shuffle)
+                if is_main_process(rank):
+                    print(f"Dataset size: {len(dataset):,} samples")
+
         model.train()
         if sampler is not None:
             sampler.set_epoch(epoch)
@@ -273,23 +393,62 @@ def main() -> None:
             phones = batch["phones"].to(device)
             prosody = batch["prosody"].to(device)
 
-            phones_in = phones[:, :-1]
-            phones_out = phones[:, 1:]
-            prosody_in = prosody[:, :-1]
-            prosody_out = prosody[:, 1:]
-
             optimizer.zero_grad(set_to_none=True)
             with torch.cuda.amp.autocast(enabled=use_amp):
-                phone_logits, prosody_logits = model(src, phones_in, prosody_in)
+                if use_ctc:
+                    phone_logits, prosody_logits = model(src)
 
-                phone_loss = phone_loss_fn(
-                    phone_logits.reshape(-1, phone_logits.size(-1)),
-                    phones_out.reshape(-1),
-                )
-                prosody_loss = prosody_loss_fn(
-                    prosody_logits.reshape(-1, prosody_logits.size(-1)),
-                    prosody_out.reshape(-1),
-                )
+                    src_pad_mask = src == raw_model.src_vocab.pad_id
+                    input_lengths = (~src_pad_mask).sum(dim=1)
+
+                    # Phone CTC targets: strip special tokens
+                    phone_targets = []
+                    phone_target_lengths = []
+                    for i in range(phones.size(0)):
+                        toks = phones[i].tolist()
+                        toks = [t for t in toks if t not in (raw_model.phone_vocab.pad_id, raw_model.phone_vocab.bos_id, raw_model.phone_vocab.eos_id)]
+                        phone_targets.extend(toks)
+                        phone_target_lengths.append(len(toks))
+
+                    prosody_targets = []
+                    prosody_target_lengths = []
+                    for i in range(prosody.size(0)):
+                        toks = prosody[i].tolist()
+                        toks = [t for t in toks if t not in (raw_model.prosody_vocab.pad_id, raw_model.prosody_vocab.bos_id, raw_model.prosody_vocab.eos_id)]
+                        prosody_targets.extend(toks)
+                        prosody_target_lengths.append(len(toks))
+
+                    phone_log_probs = phone_logits.log_softmax(2).permute(1, 0, 2)
+                    prosody_log_probs = prosody_logits.log_softmax(2).permute(1, 0, 2)
+
+                    phone_loss = phone_loss_fn(
+                        phone_log_probs,
+                        torch.tensor(phone_targets, dtype=torch.long, device=device),
+                        input_lengths,
+                        torch.tensor(phone_target_lengths, dtype=torch.long, device=device),
+                    )
+                    prosody_loss = prosody_loss_fn(
+                        prosody_log_probs,
+                        torch.tensor(prosody_targets, dtype=torch.long, device=device),
+                        input_lengths,
+                        torch.tensor(prosody_target_lengths, dtype=torch.long, device=device),
+                    )
+                else:
+                    phones_in = phones[:, :-1]
+                    phones_out = phones[:, 1:]
+                    prosody_in = prosody[:, :-1]
+                    prosody_out = prosody[:, 1:]
+
+                    phone_logits, prosody_logits = model(src, phones_in, prosody_in)
+
+                    phone_loss = phone_loss_fn(
+                        phone_logits.reshape(-1, phone_logits.size(-1)),
+                        phones_out.reshape(-1),
+                    )
+                    prosody_loss = prosody_loss_fn(
+                        prosody_logits.reshape(-1, prosody_logits.size(-1)),
+                        prosody_out.reshape(-1),
+                    )
 
                 loss = w_phone * phone_loss + w_prosody * prosody_loss
 
@@ -353,7 +512,7 @@ def main() -> None:
             eval_model = model.module if dist_enabled else model
             val_loss, val_phone, val_prosody = _validate(
                 eval_model, val_loader, phone_loss_fn, prosody_loss_fn,
-                w_phone, w_prosody, device, use_amp,
+                w_phone, w_prosody, device, use_amp, use_ctc,
             )
             print(
                 f"epoch {epoch} val_loss {val_loss:.4f} "
