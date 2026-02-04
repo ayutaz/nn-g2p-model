@@ -6,3 +6,7 @@ wandb/
 outputs/
 *.pt
 *.ckpt
+
+# Large sentence-level datasets (regenerate with build_sentence_dataset_ja.py)
+data/train/ja_sentence_*.tsv
+data/eval/ja_sentence_*.tsv

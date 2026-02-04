@@ -80,18 +80,38 @@ def _iter_wikipedia_sentences(
         )
 
     # Load Japanese Wikipedia from Hugging Face
-    # Using streaming mode to avoid downloading full dataset
-    dataset = load_dataset(
-        "wikipedia",
-        "20220301.ja",
-        split="train",
-        streaming=streaming,
-        trust_remote_code=True,
-    )
+    # Using a maintained Japanese Wikipedia dataset (Parquet format)
+    # Try multiple dataset sources in order of preference
+    dataset_sources = [
+        ("hpprc/wikipedia-ja", None, "train"),
+        ("izumi-lab/wikipedia-ja-20230720", None, "train"),
+        ("singletongue/wikipedia-utils", "passages-c400-jawiki-20230403", "train"),
+    ]
+
+    dataset = None
+    for repo, config, split in dataset_sources:
+        try:
+            print(f"  Trying dataset: {repo} (config={config})...")
+            if config:
+                dataset = load_dataset(repo, config, split=split, streaming=streaming)
+            else:
+                dataset = load_dataset(repo, split=split, streaming=streaming)
+            print(f"  Successfully loaded: {repo}")
+            break
+        except Exception as e:
+            print(f"  Failed to load {repo}: {e}")
+            continue
+
+    if dataset is None:
+        raise RuntimeError(
+            "Could not load any Japanese Wikipedia dataset. "
+            "Please check your internet connection or use --source aozora."
+        )
 
     article_count = 0
     for article in dataset:
-        text = article.get("text", "")
+        # Handle different column names across datasets
+        text = article.get("text") or article.get("passage") or article.get("content", "")
         if not text:
             continue
 
