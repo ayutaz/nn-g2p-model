@@ -22,6 +22,7 @@ from g2p_utils import (  # noqa: E402
     compute_stress_accuracy,
     ctc_greedy_decode,
     greedy_decode,
+    greedy_decode_with_memory,
     init_distributed,
     load_env,
     make_collate_fn,
@@ -86,11 +87,12 @@ def main() -> None:
     use_rope = bool(model_cfg.get("rope", False))
     use_ctc = bool(model_cfg.get("ctc", False))
 
+    eval_cfg = config.get("eval", {})
     tsv_path = args.tsv or _select_split(config, args.split)
-    max_samples = int(args.max_samples or 0)
+    max_samples = int(args.max_samples or eval_cfg.get("max_samples", 0))
     dataset = G2PDataset(tsv_path, lang=lang, max_samples=max_samples)
 
-    batch_size = int(args.batch_size or config.get("train", {}).get("batch_size", 1))
+    batch_size = int(args.batch_size or eval_cfg.get("batch_size", config.get("train", {}).get("batch_size", 1)))
     collate_fn = make_collate_fn(src_vocab, phone_vocab, prosody_vocab)
     loader = DataLoader(dataset, batch_size=batch_size, shuffle=False, collate_fn=collate_fn)
 
@@ -148,8 +150,11 @@ def main() -> None:
     phone_blank_id = phone_vocab.blank_id if phone_vocab.blank_id is not None else phone_vocab.pad_id
     prosody_blank_id = prosody_vocab.blank_id if prosody_vocab.blank_id is not None else prosody_vocab.pad_id
 
+    num_batches = len(loader)
     with torch.no_grad():
-        for batch in loader:
+        for batch_idx, batch in enumerate(loader):
+            if batch_idx % 10 == 0:
+                print(f"  Batch {batch_idx+1}/{num_batches}", flush=True)
             src = batch["src"].to(device)
             src_key_padding_mask = src == src_vocab.pad_id
 
@@ -180,18 +185,21 @@ def main() -> None:
                         }
                     )
             else:
-                phone_pred_ids = greedy_decode(
+                # Encode once, reuse memory for both phone and prosody decoding
+                memory = model.encode(src, src_key_padding_mask)
+
+                phone_pred_ids = greedy_decode_with_memory(
                     model,
-                    src,
+                    memory,
                     src_key_padding_mask,
                     phone_vocab.bos_id,
                     phone_vocab.eos_id,
                     max_len,
                     stream="phones",
                 )
-                prosody_pred_ids = greedy_decode(
+                prosody_pred_ids = greedy_decode_with_memory(
                     model,
-                    src,
+                    memory,
                     src_key_padding_mask,
                     prosody_vocab.bos_id,
                     prosody_vocab.eos_id,

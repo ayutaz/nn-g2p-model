@@ -1,0 +1,1001 @@
+lang	grapheme	phones	prosody_or_stress	is_oov
+ja	あい	a i		1
+ja	あいきょう	a i ky o o		1
+ja	あいしゃ	a i sh a		1
+ja	あいじ	a i j i		1
+ja	あいだ	a i d a		1
+ja	あいち	a i ch i		1
+ja	あいつ	a i ts u		1
+ja	あかしか	a k a sh i k a		1
+ja	あかはらいもり	a k a h a r a i m o ry i		1
+ja	あかみ	a k a my i		1
+ja	あきらか	a ky i r a k a		1
+ja	あくじき	a k u j i ky i		1
+ja	あくろ	a k u r o		1
+ja	あげる	a g e r u		1
+ja	あさい	a s a i		1
+ja	あさねぼう	a s a n e b o o		1
+ja	あした	a sh i t a		1
+ja	あせり	a s e ry i		1
+ja	あそこ	a s o k o		1
+ja	あそびごころ	a s o by i g o k o r o		1
+ja	あそぶ	a s o b u		1
+ja	あたかも	a t a k a m o		1
+ja	あたたか	a t a t a k a		1
+ja	あたらしい	a t a r a sh i i		1
+ja	あたる	a t a r u		1
+ja	あてずっぽう	a t e z u p p o o		1
+ja	あてはまる	a t e h a m a r u		1
+ja	あなたがた	a n a t a g a t a		1
+ja	あのよ	a n o y o		1
+ja	あび	a by i		1
+ja	あほう	a h o o		1
+ja	あまがみ	a m a g a my i		1
+ja	あます	a m a s u		1
+ja	あまる	a m a r u		1
+ja	あやしい	a y a sh i i		1
+ja	あらためて	a r a t a m e t e		1
+ja	あらやしき	a r a y a sh i ky i		1
+ja	あられ	a r a r e		1
+ja	あんしんりつめい	a w sh i n ry i ts u m e e		1
+ja	あんどん	a n d o N		1
+ja	いかく	i k a k u		1
+ja	いかめしい	i k a m e sh i i		1
+ja	いきかえる	i ky i k a e r u		1
+ja	いきづまる	i ky i z u m a r u		1
+ja	いきぬき	i ky i n u ky i		1
+ja	いきる	i ky i r u		1
+ja	いきわかれ	i ky i w a k a r e		1
+ja	いくさ	i k u s a		1
+ja	いくつも	i k u ts u m o		1
+ja	いくら	i k u r a		1
+ja	いこう	i k o o		1
+ja	いささか	i s a s a k a		1
+ja	いじでも	i j i d e m o		1
+ja	いせいかとう	i s e e k a t o o		1
+ja	いたい	i t a i		1
+ja	いたみ	i t a my i		1
+ja	いためる	i t a m e r u		1
+ja	いたる	i t a r u		1
+ja	いたんしんもん	i t a w sh i m o N		1
+ja	いっしょくそくはつ	i sh o k ɯ̟̊ᵝ s o k ɯ̟̊ᵝ h a ts u		1
+ja	いっせつ	i s e ts u		1
+ja	いつわ	i ts u w a		1
+ja	いととんぼ	i t o t o m b o		1
+ja	いな	i n a		1
+ja	いぬく	i n u k u		1
+ja	いぬごや	i n u g o y a		1
+ja	いのぶた	i n o b u t a		1
+ja	いぶき	i b u ky i		1
+ja	いぶつ	i b u ts u		1
+ja	いまいち	i m a i ch i		1
+ja	いまがいままで	i m a g a i m a m a d e		1
+ja	いみしん	i my i sh i N		1
+ja	いもむし	i m o m u sh i		1
+ja	いる	i r u		1
+ja	いろめがね	i r o m e g a n e		1
+ja	いわた	i w a t a		1
+ja	いんじゅう	i ny j u		1
+ja	いんねん	i n e N		1
+ja	うぃゅ	w y u		1
+ja	うがん	u g a N		1
+ja	うけとめる	u k e t o m e r u		1
+ja	うしがえる	u sh i g a e r u		1
+ja	うしごや	u sh i g o y a		1
+ja	うすいほん	u s u i h o N		1
+ja	うすれる	u s u r e r u		1
+ja	うちあわせる	u ch i a w a s e r u		1
+ja	うちくび	u ch i k u by i		1
+ja	うちもらす	u ch i m o r a s u		1
+ja	うちゅうこうがく	u ch u k o o g a k u		1
+ja	うちゅうたんさ	u ch u t a w s a		1
+ja	うつす	u ts u s u		1
+ja	うてん	u t e N		1
+ja	うどん	u d o N		1
+ja	うなずく	u n a z u k u		1
+ja	うばい	u b a i		1
+ja	うま	u m a		1
+ja	うむ	u m u		1
+ja	うらめ	u r a m e		1
+ja	うんぬん	u n u N		1
+ja	えいこ	e e k o		1
+ja	えいごろう	e e g o r o o		1
+ja	えいじ	e e j i		1
+ja	えいぞく	e e z o k u		1
+ja	えず	e z u		1
+ja	えど	e d o		1
+ja	えもんふ	e m o w f u		1
+ja	えんがい	e N g a i		1
+ja	えんすいかくまく	e w s u i k a k u m a k u		1
+ja	えんだか	e n d a k a		1
+ja	えんりょ	e n ry o		1
+ja	おいで	o i d e		1
+ja	おうむ	o o m u		1
+ja	おおさか	o o s a k a		1
+ja	おおちがい	o o ch i g a i		1
+ja	おおまか	o o m a k a		1
+ja	おかえりなさい	o k a e ry i n a s a i		1
+ja	おくう	o k u u		1
+ja	おくさん	o k ɯ̟̊ᵝ s a N		1
+ja	おごる	o g o r u		1
+ja	おさななじみ	o s a n a n a j i my i		1
+ja	おしょう	o sh o o		1
+ja	おすすめ	o s u s u m e		1
+ja	おと	o t o		1
+ja	おとながい	o t o n a g a i		1
+ja	おのずから	o n o z u k a r a		1
+ja	おののく	o n o n o k u		1
+ja	おぼろ	o b o r o		1
+ja	おみやげ	o my i y a g e		1
+ja	おもい	o m o i		1
+ja	おもいがけない	o m o i g a k e n a i		1
+ja	おもらし	o m o r a sh i		1
+ja	おもろい	o m o r o i		1
+ja	おろがむ	o r o g a m u		1
+ja	おをひく	o o hy i k u		1
+ja	おんぞん	o n z o N		1
+ja	おんばん	o m b a N		1
+ja	かいかい	k a i k a i		1
+ja	かいけいし	k a i k e e sh i		1
+ja	かいしゃ	k a i sh a		1
+ja	かいり	k a i ry i		1
+ja	かおげい	k a o g e e		1
+ja	かがみる	k a g a my i r u		1
+ja	かがやき	k a g a y a ky i		1
+ja	かき	k a ky i		1
+ja	かきのき	k a ky i n o ky i		1
+ja	かくし	k a k u sh i		1
+ja	かくちゅう	k a k u ch u		1
+ja	かけひき	k a k e hy i ky i		1
+ja	かこうきりゅう	k a k o o ky i ry u		1
+ja	かこむ	k a k o m u		1
+ja	かごめもん	k a g o m e m o N		1
+ja	かごん	k a g o N		1
+ja	かささぎがん	k a s a s a gy i g a N		1
+ja	かざす	k a z a s u		1
+ja	かじょう	k a j o o		1
+ja	かすう	k a s u		1
+ja	かすか	k a s u k a		1
+ja	かずくに	k a z u k u ny i		1
+ja	かそくど	k a s o k u d o		1
+ja	かたくな	k a t a k u n a		1
+ja	かたくるしい	k a t a k u r u sh i i		1
+ja	かたむける	k a t a m u k e r u		1
+ja	かち	k a ch i		1
+ja	かちこみ	k a ch i k o my i		1
+ja	かなえ	k a n a e		1
+ja	かぶきちょう	k a b u ky i ch o o		1
+ja	かみのくに	k a my i n o k u ny i		1
+ja	かみのけ	k a my i n o k e		1
+ja	かめん	k a m e N		1
+ja	かもつ	k a m o ts u		1
+ja	かゆみ	k a y u my i		1
+ja	からくに	k a r a k u ny i		1
+ja	からし	k a r a sh i		1
+ja	からっぽ	k a r a p p o		1
+ja	かわるがわる	k a w a r u g a w a r u		1
+ja	かんかいん	k a N k a i N		1
+ja	かんこうち	k a N k o o ch i		1
+ja	かんしん	k a w sh i N		1
+ja	かんたいじちゅうごくご	k a n t a i j i ch u g o k u g o		1
+ja	かんでん	k a n d e N		1
+ja	かんぬし	k a n u sh i		1
+ja	かんのう	k a n o o		1
+ja	かんぶつや	k a m b u ts u y a		1
+ja	かんぽう	k a m p o o		1
+ja	かんまつ	k a m a ts u		1
+ja	かんわ	k a w w a		1
+ja	がいし	g a i sh i		1
+ja	がいしょう	g a i sh o o		1
+ja	がく	g a k u		1
+ja	がふ	g a f u		1
+ja	がらんどう	g a r a n d o o		1
+ja	がんじつ	g a ny j i ts u		1
+ja	がんばる	g a m b a r u		1
+ja	がんぼう	g a m b o o		1
+ja	きかがほう	ky i k a g a h o o		1
+ja	きかざる	ky i k a z a r u		1
+ja	ききて	ky i ky i t e		1
+ja	ききなし	ky i ky i n a sh i		1
+ja	ききもらす	ky i ky i m o r a s u		1
+ja	きぎ	ky i gy i		1
+ja	きこえる	ky i k o e r u		1
+ja	きこゆる	ky i k o y u r u		1
+ja	きじ	ky i j i		1
+ja	きずな	ky i z u n a		1
+ja	きっぷ	ky i p p u		1
+ja	きつ	ch i i		1
+ja	きどうしゃ	ky i d o o sh a		1
+ja	きゅうきょく	ky u ky o k u		1
+ja	きゅうじょうしょう	ky u j o o sh o o		1
+ja	きょうきゅうげん	ky o o ky u g e N		1
+ja	きょうげき	ky o o g e ky i		1
+ja	きょうしきょく	ky o o sh i ky o k u		1
+ja	きょうすいびょう	ky o o s u i by o o		1
+ja	きらり	ky i r a ry i		1
+ja	きりみ	ky i ry i my i		1
+ja	きれもの	ky i r e m o n o		1
+ja	きんぎゅうきゅう	ky i N gy u ky u		1
+ja	きんしょもくろく	ky i w sh o m o k u r o k u		1
+ja	きんみゃく	ky i m a k u		1
+ja	きんようび	ky i w y o o by i		1
+ja	き゚ょ	N o		1
+ja	ぎぼ	gy i b o		1
+ja	ぎゅうば	gy u b a		1
+ja	ぎょうしょうにん	gy o o sh o o ny i N		1
+ja	ぎょくざ	gy o k u z a		1
+ja	ぎんしょう	gy i w sh o o		1
+ja	くぃ	k w i		1
+ja	くい	k u i		1
+ja	くいな	k u i n a		1
+ja	くうどう	k u u d o o		1
+ja	くぎゅ	k u gy u		1
+ja	くげん	k u g e N		1
+ja	くさふかひ	k u s a f u k a hy i		1
+ja	くじゃく	k u j a k u		1
+ja	くじょ	k u j o		1
+ja	くすりや	k ɯ̟̊ᵝ s u ry i y a		1
+ja	くずり	k u z u ry i		1
+ja	くだける	k u d a k e r u		1
+ja	くだりざか	k u d a ry i z a k a		1
+ja	くちづける	k u ch i z u k e r u		1
+ja	くちをきく	k u ch i o ky i k u		1
+ja	くどく	k u d o k u		1
+ja	くへんとう	k u h e n t o o		1
+ja	くみ	k u my i		1
+ja	くみちょう	k u my i ch o o		1
+ja	くもん	k u m o N		1
+ja	くりだす	k u ry i d a s u		1
+ja	くれる	k u r e r u		1
+ja	くろがも	k u r o g a m o		1
+ja	くろんぼ	k u r o m b o		1
+ja	くわうるに	k u w a u r u ny i		1
+ja	ぐぉ	g w o		1
+ja	ぐらい	g u r a i		1
+ja	ぐんま	g u m a		1
+ja	けいこうかんせん	k e e k o o k a w s e N		1
+ja	けいちつ	k e e ch i ts u		1
+ja	けいつい	k e e ts u i		1
+ja	けいはく	k e e h a k u		1
+ja	けいば	k e e b a		1
+ja	けいもう	k e e m o o		1
+ja	けきぜん	k e ky i z e N		1
+ja	けしん	k e sh i N		1
+ja	けずる	k e z u r u		1
+ja	けっこんしき	k e k k o w sh i ky i		1
+ja	けっせいがく	k e s e e g a k u		1
+ja	けながいたち	k e n a g a i t a ch i		1
+ja	けんきゅうかいはつ	k e N ky u k a i h a ts u		1
+ja	けんない	k e n a i		1
+ja	けんぶん	k e m b u N		1
+ja	けんもほろろ	k e m o h o r o r o		1
+ja	げいこ	g e e k o		1
+ja	げきりん	g e ky i ry i N		1
+ja	げっそう	g e s o o		1
+ja	げんいん	g e w i N		1
+ja	げんごがく	g e N g o g a k u		1
+ja	こいのぼり	k o i n o b o ry i		1
+ja	こううつざい	k o o u ts u z a i		1
+ja	こうかがく	k o o k a g a k u		1
+ja	こうかん	k o o k a N		1
+ja	こうげい	k o o g e e		1
+ja	こうしゅうでんわ	k o o sh u d e w w a		1
+ja	こうしんえつ	k o o sh i w e ts u		1
+ja	こうち	k o o ch i		1
+ja	こうとう	k o o t o o		1
+ja	こうぶん	k o o b u N		1
+ja	こうぼう	k o o b o o		1
+ja	こうぼうにもふでのあやまり	k o o b o o ny i m o f u d e n o a y a m a ry i		1
+ja	こうみんか	k o o my i N k a		1
+ja	こうらいにんじん	k o o r a i ny i ny j i N		1
+ja	こくいっこく	k o k u i k k o k u		1
+ja	こくしょく	k o k u sh o k u		1
+ja	こけし	k o k e sh i		1
+ja	こけむし	k o k e m u sh i		1
+ja	ここ	k o k o		1
+ja	こじあける	k o j i a k e r u		1
+ja	こじいん	k o j i i N		1
+ja	こじつけ	k o j i ts u k e		1
+ja	こじん	k o j i N		1
+ja	こだわる	k o d a w a r u		1
+ja	こぢんまり	k o j i m a ry i		1
+ja	このましい	k o n o m a sh i i		1
+ja	こばん	k o b a N		1
+ja	こびる	k o by i r u		1
+ja	こぶし	k o b u sh i		1
+ja	こまごま	k o m a g o m a		1
+ja	こめる	k o m e r u		1
+ja	こもりうた	k o m o ry i u t a		1
+ja	こもんじょがく	k o m o ny j o g a k u		1
+ja	こらえる	k o r a e r u		1
+ja	こり	k o ry i		1
+ja	ころ	k o r o		1
+ja	ころも	k o r o m o		1
+ja	こわがる	k o w a g a r u		1
+ja	こんこん	k o N k o N		1
+ja	こんごうせき	k o N g o o s e ky i		1
+ja	こんとん	k o n t o N		1
+ja	こんにちは	k o ny ny i ch i w a		1
+ja	こんばんは	k o m b a w w a		1
+ja	こんよく	k o w y o k u		1
+ja	ごうかん	g o o k a N		1
+ja	ごくじょう	g o k u j o o		1
+ja	ごすんくぎ	g o s u N k u gy i		1
+ja	ごろく	g o r o k u		1
+ja	さいあく	s a i a k u		1
+ja	さいきせい	s a i ky i s e e		1
+ja	さいきどうし	s a i ky i d o o sh i		1
+ja	さいだい	s a i d a i		1
+ja	さいぼうがく	s a i b o o g a k u		1
+ja	さいゆうせん	s a i y u u s e N		1
+ja	さえのかみ	s a e n o k a my i		1
+ja	さおり	s a o ry i		1
+ja	さぎちょう	s a gy i ch o o		1
+ja	さくや	s a k u y a		1
+ja	さくらざわ	s a k u r a z a w a		1
+ja	さしつかえ	s a sh i ts u k a e		1
+ja	さしょう	s a sh o o		1
+ja	さする	s a s u r u		1
+ja	さそう	s a s o u		1
+ja	さっきん	s a k ky i N		1
+ja	さつまいも	s a ts u m a i m o		1
+ja	さとう	s a t o o		1
+ja	さばき	s a b a ky i		1
+ja	さほど	s a h o d o		1
+ja	さまざま	s a m a z a m a		1
+ja	さや	s a y a		1
+ja	さるくいわし	s a r u k u i w a sh i		1
+ja	さるもきからおちる	s a r u m o ky i k a r a o ch i r u		1
+ja	さわぎ	s a w a gy i		1
+ja	さわぐ	s a w a g u		1
+ja	さわこ	s a w a k o		1
+ja	さんかくじょうぎ	s a N k a k u j o o gy i		1
+ja	さんげき	s a N g e ky i		1
+ja	さんじゅうご	s a ny j u g o		1
+ja	さんぴ	s a m py i		1
+ja	さんるいしゅ	s a n r u i sh u		1
+ja	ざこ	z a k o		1
+ja	ざんきょう	z a N ky o o		1
+ja	ざんしょ	z a w sh o		1
+ja	しおん	sh i o N		1
+ja	しかくい	sh i k a k u i		1
+ja	しきち	sh i ky i ch i		1
+ja	しくかつよう	sh i k u k a ts u y o o		1
+ja	しくら	sh i k u r a		1
+ja	しこく	sh i k o k u		1
+ja	しずまりかえる	sh i z u m a ry i k a e r u		1
+ja	したぎ	sh i t a gy i		1
+ja	しだい	sh i d a i		1
+ja	しっかん	sh i k k a N		1
+ja	しっぽう	sh i p p o o		1
+ja	しつじゅん	sh i ts u j u N		1
+ja	しばる	sh i b a r u		1
+ja	しぶしぶ	sh i b u sh i b u		1
+ja	しほうしけん	sh i h o o sh i k e N		1
+ja	しみこむ	sh i my i k o m u		1
+ja	しもいちだんかつよう	sh i m o i ch i d a N k a ts u y o o		1
+ja	しゃじく	sh a j i k u		1
+ja	しゃっけい	sh a k k e e		1
+ja	しゃぶ	sh a b u		1
+ja	しゃへん	sh a h e N		1
+ja	しゃれ	sh a r e		1
+ja	しゅうと	sh u t o		1
+ja	しゅっかく	sh u k k a k u		1
+ja	しゅっぱん	sh u p p a N		1
+ja	しゅつらん	sh u ts u r a N		1
+ja	しゅとく	sh u t o k u		1
+ja	しゅらじょう	sh u r a j o o		1
+ja	しゅるい	sh u r u i		1
+ja	しょう	sh o o		1
+ja	しょううちゅう	sh o o u ch u		1
+ja	しょうえい	sh o o e e		1
+ja	しょうけい	sh o o k e e		1
+ja	しょうしんしょうめい	sh o o sh i w sh o o m e e		1
+ja	しょうせいぶどうさんえん	sh o o s e e b u d o o s a w e N		1
+ja	しょうちょく	sh o o ch o k u		1
+ja	しょうやきょく	sh o o y a ky o k u		1
+ja	しょうゆ	sh o o y u		1
+ja	しょくさがし	sh o k u s a g a sh i		1
+ja	しょくだい	sh o k u d a i		1
+ja	しょご	sh o g o		1
+ja	しよう	sh i y o o		1
+ja	しれる	sh i r e r u		1
+ja	しろうお	sh i r o u o		1
+ja	しわがれる	sh i w a g a r e r u		1
+ja	しんくう	sh i N k u u		1
+ja	しんこう	sh i N k o o		1
+ja	しんこうこく	sh i N k o o k o k u		1
+ja	しんじる	sh i ny j i r u		1
+ja	しんたい	sh i n t a i		1
+ja	しんたいげんご	sh i n t a i g e N g o		1
+ja	しんとう	sh i n t o o		1
+ja	しんど	sh i n d o		1
+ja	しんどう	sh i n d o o		1
+ja	しんぱん	sh i m p a N		1
+ja	しんみ	sh i m i		1
+ja	じじつこん	j i j i ts u k o N		1
+ja	じだいさくご	j i d a i s a k u g o		1
+ja	じてんしゃ	j i t e w sh a		1
+ja	じどうはんばいき	j i d o o h a m b a i ky i		1
+ja	じひ	j i hy i		1
+ja	じゃり	j a ry i		1
+ja	じゅうい	j u i		1
+ja	じゅういち	j u i ch i		1
+ja	じゅうしん	j u sh i N		1
+ja	じゅうたく	j u t a k u		1
+ja	じゅうでんち	j u d e ny ch i		1
+ja	じゅく	j u k u		1
+ja	じゅごん	j u g o N		1
+ja	じゅんじょう	j u ny j o o		1
+ja	じゅんようせんかん	j u w y o o s e N k a N		1
+ja	じょうかい	j o o k a i		1
+ja	じょうが	j o o g a		1
+ja	じょうこう	j o o k o o		1
+ja	じょうふ	j o o f u		1
+ja	じょちょう	j o ch o o		1
+ja	じょぶん	j o b u N		1
+ja	じんがい	j i N g a i		1
+ja	じんちくむがい	j i ny ch i k u m u g a i		1
+ja	じんどる	j i n d o r u		1
+ja	じんにん	j i ny ny i N		1
+ja	じんめいようかんじ	j i m e e y o o k a ny j i		1
+ja	じんめんぎょ	j i m e N gy o		1
+ja	すいおん	s u i o N		1
+ja	すいかわり	s u i k a w a ry i		1
+ja	すいぎょうざ	s u i gy o o z a		1
+ja	すいしょうきゅう	s u i sh o o ky u		1
+ja	すいじょうき	s u i j o o ky i		1
+ja	すくすく	s u k u s u k u		1
+ja	すこし	s ɨ̥ᵝ k o sh i		1
+ja	すこしずつ	s ɨ̥ᵝ k o sh i z u ts u		1
+ja	すさ	s u s a		1
+ja	すさぶ	s u s a b u		1
+ja	すじきんちょう	s u j i ky i ny ch o o		1
+ja	すじみち	s u j i my i ch i		1
+ja	すすむ	s u s u m u		1
+ja	すっと	s u t t o		1
+ja	すてき	s ɨ̥ᵝ t e ky i		1
+ja	すます	s u m a s u		1
+ja	するこ	s u r u k o		1
+ja	ずが	z u g a		1
+ja	ずし	z u sh i		1
+ja	ずばずば	z u b a z u b a		1
+ja	ずぼら	z u b o r a		1
+ja	せいいたいしょうぐん	s e i i		1
+ja	せいか	s e e k a		1
+ja	せいけいしゅじゅつ	s e e k e e sh u j u ts u		1
+ja	せいこう	s e e k o o		1
+ja	せいしょう	s e e sh o o		1
+ja	せいしんぶんれつびょう	s e e sh i m b u n r e ts u by o o		1
+ja	せいする	s e e s u r u		1
+ja	せいたいけい	s e e t a i k e e		1
+ja	せいどういつせい	s e e d o o i ts u s e e		1
+ja	せいふく	s e e f ɯ̟̊ᵝ k u		1
+ja	せいよく	s e e y o k u		1
+ja	せかいご	s e k a i g o		1
+ja	せきじゅん	s e ky i j u N		1
+ja	せきとめる	s e ky i t o m e r u		1
+ja	せきにん	s e ky i ny i N		1
+ja	せせらぎ	s e s e r a gy i		1
+ja	せっせと	s e s e t o		1
+ja	せっとうじ	s e t t o o j i		1
+ja	せつ	s e ts u		1
+ja	せつぞくじょし	s e ts u z o k u j o sh i		1
+ja	せり	s e ry i		1
+ja	せんかん	s e N k a N		1
+ja	せんてい	s e n t e e		1
+ja	せんでん	s e n d e N		1
+ja	せんねん	s e n e N		1
+ja	せんぺんいちりつ	s e m p e w i ch i ry i ts u		1
+ja	せんぽう	s e m p o o		1
+ja	せんりゅう	s e n ry u		1
+ja	ぜにがめ	z e ny i g a m e		1
+ja	ぜんきんせん	z e N ky i w s e N		1
+ja	ぜんしゃ	z e w sh a		1
+ja	ぜんそくぜんしん	z e w s o k u z e w sh i N		1
+ja	ぜんまい	z e m a i		1
+ja	そうしゅけん	s o o sh u k e N		1
+ja	そうそう	s o o s o o		1
+ja	そうそふ	s o o s o f u		1
+ja	そうべつ	s o o b e ts u		1
+ja	そえる	s o e r u		1
+ja	そくあつ	s o k u a ts u		1
+ja	そけいかん	s o k e e k a N		1
+ja	そごうこう	s o g o o k o o		1
+ja	そっとう	s o t t o o		1
+ja	そや	s o y a		1
+ja	そよう	s o y o o		1
+ja	それっぽく	s o r e p p o k u		1
+ja	それどころか	s o r e d o k o r o k a		1
+ja	そんなことより	s o n a k o t o y o ry i		1
+ja	そんのうじょうい	s o n o o j o o i		1
+ja	ぞうり	z o o ry i		1
+ja	ぞうりむし	z o o ry i m u sh i		1
+ja	たい	t a i		1
+ja	たいげん	t a i g e N		1
+ja	たいこく	t a i k o k u		1
+ja	たいじゅつ	t a i j u ts u		1
+ja	たいすいそう	t a i s u i s o o		1
+ja	たいせん	t a i s e N		1
+ja	たいひ	t a i hy i		1
+ja	たいへい	t a i h e e		1
+ja	たいへん	t a i h e N		1
+ja	たおやめ	t a o y a m e		1
+ja	たかし	t a k a sh i		1
+ja	たかのり	t a k a n o ry i		1
+ja	たかひこ	t a k a hy i k o		1
+ja	たけはる	t a k e h a r u		1
+ja	たずさわる	t a z u s a w a r u		1
+ja	たそん	t a s o N		1
+ja	ただいま	t a d a i m a		1
+ja	ただす	t a d a s u		1
+ja	たち	t a ch i		1
+ja	たちどまる	t a ch i d o m a r u		1
+ja	たちば	t a ch i b a		1
+ja	たばこ	t a b a k o		1
+ja	たまごやき	t a m a g o y a ky i		1
+ja	たより	t a y o ry i		1
+ja	たら	t a r a		1
+ja	たらい	t a r a i		1
+ja	たわむれる	t a w a m u r e r u		1
+ja	たんか	t a N k a		1
+ja	たんじかん	t a ny j i k a N		1
+ja	たんぴん	t a m py i N		1
+ja	だいげん	d a i g e N		1
+ja	だいし	d a i sh i		1
+ja	だいでんきん	d a i d e N ky i N		1
+ja	だいもく	d a i m o k u		1
+ja	だぉ	d a o		1
+ja	だきあう	d a ky i a u		1
+ja	だけ	d a k e		1
+ja	だつぼう	d a ts u b o o		1
+ja	だるい	d a r u i		1
+ja	だんごう	d a N g o o		1
+ja	だんしりょう	d a w sh i ry o o		1
+ja	ちかづく	ch i k a z u k u		1
+ja	ちがいほうけん	ch i g a i h o o k e N		1
+ja	ちきゅうぎ	ch i ky u gy i		1
+ja	ちく	ch i k u		1
+ja	ちば	ch i b a		1
+ja	ちゃくせき	ch a k u s e ky i		1
+ja	ちゃち	ch a ch i		1
+ja	ちゅ	ch u		1
+ja	ちゅうか	ch u k a		1
+ja	ちゅうがく	ch u g a k u		1
+ja	ちゅうばん	ch u b a N		1
+ja	ちゅうぶん	ch u b u N		1
+ja	ちゅうりんじょう	ch u ry i ny j o o		1
+ja	ちょうかんまく	ch o o k a m a k u		1
+ja	ちょうふゆうそう	ch o o f u y u u s o o		1
+ja	ちょくげん	ch o k u g e N		1
+ja	ちらっと	ch i r a t t o		1
+ja	ちんこんか	ch i N k o N k a		1
+ja	ちんぷんかんぷん	ch i m p u N k a m p u N		1
+ja	ついとうしき	ts u i t o o sh i ky i		1
+ja	つかいばしり	ts u k a i b a sh i ry i		1
+ja	つかむ	ts u k a m u		1
+ja	つきのわぐま	ts ɨ̥ᵝ ky i n o w a g u m a		1
+ja	つきる	ts u ky i r u		1
+ja	つくりかた	ts ɨ̥ᵝ k u ry i k a t a		1
+ja	つくりわらい	ts u k u ry i w a r a i		1
+ja	つじ	ts u j i		1
+ja	つづく	ts u z u k u		1
+ja	つばき	ts u b a ky i		1
+ja	つまらない	ts u m a r a n a i		1
+ja	つむ	ts u m u		1
+ja	つむじ	ts u m u j i		1
+ja	つよい	ts u y o i		1
+ja	つんどく	ts u n d o k u		1
+ja	てい	t e e		1
+ja	ていか	t e e k a		1
+ja	ていきゅうび	t e e ky u by i		1
+ja	ていと	t e e t o		1
+ja	ていねい	t e e n e e		1
+ja	てつり	t e ts u ry i		1
+ja	てぶくろ	t e b u k u r o		1
+ja	てらす	t e r a s u		1
+ja	てをきる	t e o ky i r u		1
+ja	てんきょ	t e N ky o		1
+ja	てんじょううら	t e ny j o o u r a		1
+ja	てんたいぶつりがく	t e n t a i b u ts u ry i g a k u		1
+ja	てんねんぼけ	t e n e m b o k e		1
+ja	てんばい	t e m b a i		1
+ja	でか	d e k a		1
+ja	できあい	d e ky i a i		1
+ja	でまわる	d e m a w a r u		1
+ja	でむかえ	d e m u k a e		1
+ja	でんしばん	d e w sh i b a N		1
+ja	でんたく	d e n t a k u		1
+ja	でんどう	d e n d o o		1
+ja	とうげんびょう	t o o g e m by o o		1
+ja	とうしょく	t o o sh o k u		1
+ja	とうじ	t o o j i		1
+ja	とうばつ	t o o b a ts u		1
+ja	とうべつ	t o o b e ts u		1
+ja	とうもろこし	t o o m o r o k o sh i		1
+ja	とおせんぼ	t o o s e m b o		1
+ja	とおり	t o o ry i		1
+ja	とかく	t o k a k u		1
+ja	とき	t o ky i		1
+ja	ときめき	t o ky i m e ky i		1
+ja	ときょう	t o ky o o		1
+ja	とくと	t o k u t o		1
+ja	とくとう	t o k ɯ̟̊ᵝ t o o		1
+ja	とくほん	t o k ɯ̟̊ᵝ h o N		1
+ja	とこじらみ	t o k o j i r a my i		1
+ja	としか	t o sh i k a		1
+ja	とじょうこく	t o j o o k o k u		1
+ja	とちぎべん	t o ch i gy i b e N		1
+ja	とっか	t o k k a		1
+ja	とっこ	t o k k o		1
+ja	とっさ	t o s a		1
+ja	ととく	t o t o k u		1
+ja	となり	t o n a ry i		1
+ja	とにかく	t o ny i k a k u		1
+ja	とびらえ	t o by i r a e		1
+ja	とまどい	t o m a d o i		1
+ja	ともなう	t o m o n a u		1
+ja	ともや	t o m o y a		1
+ja	とや	t o y a		1
+ja	とりあう	t o ry i a u		1
+ja	とりかえ	t o ry i k a e		1
+ja	とりしらべ	t o ry i sh i r a b e		1
+ja	とりもつ	t o ry i m o ts u		1
+ja	とりょう	t o ry o o		1
+ja	とろ	t o r o		1
+ja	とんぼ	t o m b o		1
+ja	どうしんえん	d o o sh i w e N		1
+ja	どうじ	d o o j i		1
+ja	どうぶつせいひん	d o o b u ts u s e e hy i N		1
+ja	どくじゃ	d o k u j a		1
+ja	どくせいがく	d o k ɯ̟̊ᵝ s e e g a k u		1
+ja	どこか	d o k o k a		1
+ja	どことなく	d o k o t o n a k u		1
+ja	どて	d o t e		1
+ja	どてみち	d o t e my i ch i		1
+ja	どようび	d o y o o by i		1
+ja	どりょうこう	d o ry o o k o o		1
+ja	どろん	d o r o N		1
+ja	どろんこ	d o r o N k o		1
+ja	どん	d o N		1
+ja	どんこう	d o N k o o		1
+ja	どんよく	d o w y o k u		1
+ja	どんりょく	d o n ry o k u		1
+ja	なあなあ	n a a n a a		1
+ja	ないじゅ	n a i j u		1
+ja	なえ	n a e		1
+ja	ながめ	n a g a m e		1
+ja	なぎさ	n a gy i s a		1
+ja	なぞ	n a z o		1
+ja	なぞる	n a z o r u		1
+ja	なでしこ	n a d e sh i k o		1
+ja	なにか	n a ny i k a		1
+ja	なにとぞ	n a ny i t o z o		1
+ja	なびく	n a by i k u		1
+ja	なみのり	n a my i n o ry i		1
+ja	なめ	n a m e		1
+ja	なわとび	n a w a t o by i		1
+ja	なんちょう	n a ny ch o o		1
+ja	なんでも	n a n d e m o		1
+ja	なんばん	n a m b a N		1
+ja	にくしょくどうぶつ	ny i k u sh o k u d o o b u ts u		1
+ja	にくたらしい	ny i k u t a r a sh i i		1
+ja	にくばなれ	ny i k u b a n a r e		1
+ja	にこり	ny i k o ry i		1
+ja	にし	ny i sh i		1
+ja	にしき	ny i sh i ky i		1
+ja	にしはんきゅう	ny i sh i h a N ky u		1
+ja	にじゅうきゅう	ny i j u ky u		1
+ja	にせもの	ny i s e m o n o		1
+ja	にっしゃびょう	ny i sh a by o o		1
+ja	にふ	ny i f u		1
+ja	にほんごきょういく	ny i h o N g o ky o o i k u		1
+ja	にゅうしょく	ny u u sh o k u		1
+ja	にゅうじゃく	ny u u j a k u		1
+ja	にょらい	ny o r a i		1
+ja	にんぎょ	ny i N gy o		1
+ja	ぬかにくぎ	n u k a ny i k u gy i		1
+ja	ぬく	n u k u		1
+ja	ぬめぬめ	n u m e n u m e		1
+ja	ねがわくは	n e g a w a k u w a		1
+ja	ねじ	n e j i		1
+ja	ねっけつ	n e k k e ts u		1
+ja	ねったい	n e t t a i		1
+ja	ねんえき	n e w e ky i		1
+ja	ねんれい	n e n r e e		1
+ja	のうしんとう	n o o sh i n t o o		1
+ja	のうすいさん	n o o s u i s a N		1
+ja	のきした	n o ky i sh i t a		1
+ja	のこった	n o k o t t a		1
+ja	のぞみ	n o z o my i		1
+ja	のばしぼう	n o b a sh i b o o		1
+ja	のび	n o by i		1
+ja	のれん	n o r e N		1
+ja	はいえん	h a i e N		1
+ja	はいべん	h a i b e N		1
+ja	はいまみれ	h a i m a my i r e		1
+ja	はう	h a u		1
+ja	はかる	h a k a r u		1
+ja	はがき	h a g a ky i		1
+ja	はぐくむ	h a g u k u m u		1
+ja	はげます	h a g e m a s u		1
+ja	はさみむしもく	h a s a my i m u sh i m o k u		1
+ja	はしゃぐ	h a sh a g u		1
+ja	はじめ	h a j i m e		1
+ja	はじめて	h a j i m e t e		1
+ja	はすうしょり	h a s u sh o ry i		1
+ja	はたおりぎょう	h a t a o ry i gy o o		1
+ja	はたき	h a t a ky i		1
+ja	はっか	h a k k a		1
+ja	はっき	h a k ky i		1
+ja	はっきん	h a k ky i N		1
+ja	はっちゃく	h a t ch a k u		1
+ja	はなことば	h a n a k o t o b a		1
+ja	はなしかける	h a n a sh i k a k e r u		1
+ja	はなたば	h a n a t a b a		1
+ja	はなつ	h a n a ts u		1
+ja	ははうえ	h a h a u e		1
+ja	はまし	h a m a sh i		1
+ja	はまゆみ	h a m a y u my i		1
+ja	はらう	h a r a u		1
+ja	はらじゅく	h a r a j u k u		1
+ja	はり	h a ry i		1
+ja	はりあい	h a ry i a i		1
+ja	はりもぐら	h a ry i m o g u r a		1
+ja	はるかぜ	h a r u k a z e		1
+ja	はるみ	h a r u my i		1
+ja	はるやすみ	h a r u y a s u my i		1
+ja	はんさてつがく	h a w s a t e ts u g a k u		1
+ja	はんだくおん	h a n d a k u o N		1
+ja	ばかやろう	b a k a y a r o o		1
+ja	ばかり	b a k a ry i		1
+ja	ばけもの	b a k e m o n o		1
+ja	ばっさい	b a s a i		1
+ja	ばったり	b a t t a ry i		1
+ja	ばら	b a r a		1
+ja	ひか	hy i k a		1
+ja	ひきとる	hy i ky i t o r u		1
+ja	ひさしぶり	hy i s a sh i b u ry i		1
+ja	ひせいしき	hy i s e e sh i ky i		1
+ja	ひだり	hy i d a ry i		1
+ja	ひちら	hy i ch i r a		1
+ja	ひっかかる	hy i k k a k a r u		1
+ja	ひっかける	hy i k k a k e r u		1
+ja	ひっこみ	hy i k k o my i		1
+ja	ひっすしぼうさん	hy i s u sh i b o o s a N		1
+ja	ひつじ	hy i ts u j i		1
+ja	ひではる	hy i d e h a r u		1
+ja	ひとしれず	hy i t o sh i r e z u		1
+ja	ひとりっこ	hy i t o ry i k k o		1
+ja	ひなたぼっこ	hy i n a t a b o k k o		1
+ja	ひはん	hy i h a N		1
+ja	ひま	hy i m a		1
+ja	ひめ	hy i m e		1
+ja	ひゃっかじてん	hy a k k a j i t e N		1
+ja	ひょうげんしゅぎ	hy o o g e w sh u gy i		1
+ja	ひより	hy i y o ry i		1
+ja	ひらたい	hy i r a t a i		1
+ja	ひらち	hy i r a ch i		1
+ja	ひらめ	hy i r a m e		1
+ja	ひりゅう	hy i ry u		1
+ja	ひりょう	hy i ry o o		1
+ja	ひろい	hy i r o i		1
+ja	ひんしゅく	hy i w sh u k u		1
+ja	びぼう	by i b o o		1
+ja	びやく	by i y a k u		1
+ja	びょういん	by o o i N		1
+ja	びろう	by i r o o		1
+ja	ふうふう	f u u f u u		1
+ja	ふくいけん	f u k u i k e N		1
+ja	ふくおか	f ɯ̟̊ᵝ k u o k a		1
+ja	ふくしゃ	f u k u sh a		1
+ja	ふくそすう	f ɯ̟̊ᵝ k u s o s u		1
+ja	ふたば	f u t a b a		1
+ja	ふだらく	f u d a r a k u		1
+ja	ふちどり	f u ch i d o ry i		1
+ja	ふちゅうい	f u ch u i		1
+ja	ふっとぶ	f u t t o b u		1
+ja	ふつう	f u ts u		1
+ja	ふと	f ɯ̟̊ᵝ t o		1
+ja	ふとる	f u t o r u		1
+ja	ふめつ	f u m e ts u		1
+ja	ふゆ	f u y u		1
+ja	ふらつく	f u r a ts u k u		1
+ja	ふりかけ	f u ry i k a k e		1
+ja	ふりがな	f u ry i g a n a		1
+ja	ふりだし	f u ry i d a sh i		1
+ja	ふるさと	f u r u s a t o		1
+ja	ふろ	f u r o		1
+ja	ふんす	f u w s u		1
+ja	ぶつける	b u ts u k e r u		1
+ja	ぶぶんかんし	b u b u N k a w sh i		1
+ja	ぶらぶら	b u r a b u r a		1
+ja	ぶれる	b u r e r u		1
+ja	ぶんか	b u N k a		1
+ja	ぶんかい	b u N k a i		1
+ja	ぶんしかんりょく	b u w sh i k a n ry o k u		1
+ja	ぶんりょう	b u n ry o o		1
+ja	へいじ	h e e j i		1
+ja	へこみ	h e k o my i		1
+ja	へをこく	h e o k o k u		1
+ja	へんがん	h e N g a N		1
+ja	へんせいがん	h e w s e e g a N		1
+ja	へんせいき	h e w s e e ky i		1
+ja	へんてこ	h e n t e k o		1
+ja	べつじん	b e ts u j i N		1
+ja	べつに	b e ts u ny i		1
+ja	べんがく	b e N g a k u		1
+ja	べんがら	b e N g a r a		1
+ja	ぺろぺろ	p e r o p e r o		1
+ja	ほうかい	h o o k a i		1
+ja	ほうかいせき	h o o k a i s e ky i		1
+ja	ほうかご	h o o k a g o		1
+ja	ほうだい	h o o d a i		1
+ja	ほこ	h o k o		1
+ja	ほしゃくきん	h o sh a k u ky i N		1
+ja	ほっぺた	h o p p e t a		1
+ja	ほっぽうりょうど	h o p p o o ry o o d o		1
+ja	ほどこし	h o d o k o sh i		1
+ja	ほどとおい	h o d o t o o i		1
+ja	ほようち	h o y o o ch i		1
+ja	ほんあん	h o w a N		1
+ja	ほんだい	h o n d a i		1
+ja	ほんまつてんとう	h o m a ts u t e n t o o		1
+ja	ぼうや	b o o y a		1
+ja	ぼくふ	b o k u f u		1
+ja	ぼぜん	b o z e N		1
+ja	ぼたん	b o t a N		1
+ja	ぼんおどり	b o w o d o ry i		1
+ja	まいとし	m a i t o sh i		1
+ja	まいり	m a i ry i		1
+ja	まえじたぼいん	m a e j i t a b o i N		1
+ja	まがも	m a g a m o		1
+ja	まきょう	m a ky o o		1
+ja	まくらぎ	m a k u r a gy i		1
+ja	まさお	m a s a o		1
+ja	まさこ	m a s a k o		1
+ja	まさに	m a s a ny i		1
+ja	まさみ	m a s a my i		1
+ja	まじん	m a j i N		1
+ja	またぐ	m a t a g u		1
+ja	まっさき	m a s a ky i		1
+ja	まっただなか	m a t t a d a n a k a		1
+ja	まっぴらごめん	m a p py i r a g o m e N		1
+ja	まつばづえ	m a ts u b a z u e		1
+ja	まどろこい	m a d o r o k o i		1
+ja	まね	m a n e		1
+ja	まねき	m a n e ky i		1
+ja	まねごと	m a n e g o t o		1
+ja	ままごと	m a m a g o t o		1
+ja	まめきゅう	m a m e ky u		1
+ja	まよいこむ	m a y o i k o m u		1
+ja	まるい	m a r u i		1
+ja	まるごと	m a r u g o t o		1
+ja	まわし	m a w a sh i		1
+ja	まんまる	m a m a r u		1
+ja	みあう	my i a u		1
+ja	みぐるしい	my i g u r u sh i i		1
+ja	みちくさをくう	my i ch i k u s a o k u u		1
+ja	みなと	my i n a t o		1
+ja	みにつける	my i ny i ts u k e r u		1
+ja	みゃくうつ	my a k u u ts u		1
+ja	みよ	my i y o		1
+ja	みりょくてき	my i ry o k u t e ky i		1
+ja	みりん	my i ry i N		1
+ja	みんぞくがく	my i n z o k u g a k u		1
+ja	みんぞくし	my i n z o k u sh i		1
+ja	みんな	my i n a		1
+ja	みんわ	my i w w a		1
+ja	むきず	m u ky i z u		1
+ja	むぎょう	m u gy o o		1
+ja	むこ	m u k o		1
+ja	むしめがね	m u sh i m e g a n e		1
+ja	むだばなし	m u d a b a n a sh i		1
+ja	むだん	m u d a N		1
+ja	むっつ	m u t ts u		1
+ja	むてっぽう	m u t e p p o o		1
+ja	むなもと	m u n a m o t o		1
+ja	むねあて	m u n e a t e		1
+ja	むほう	m u h o o		1
+ja	むるい	m u r u i		1
+ja	めい	m e e		1
+ja	めいさん	m e e s a N		1
+ja	めいしん	m e e sh i N		1
+ja	めいじ	m e e j i		1
+ja	めいわく	m e e w a k u		1
+ja	めがたかい	m e g a t a k a i		1
+ja	めす	m e s u		1
+ja	めずらしい	m e z u r a sh i i		1
+ja	めつぼう	m e ts u b o o		1
+ja	もう	m o o		1
+ja	もうたくとうしそう	m o o t a k u t o o sh i s o o		1
+ja	もうろく	m o o r o k u		1
+ja	もくたんし	m o k ɯ̟̊ᵝ t a w sh i		1
+ja	もぐり	m o g u ry i		1
+ja	もちろん	m o ch i r o N		1
+ja	もの	m o n o		1
+ja	ものしり	m o n o sh i ry i		1
+ja	もらう	m o r a u		1
+ja	もり	m o ry i		1
+ja	もんと	m o n t o		1
+ja	やがて	y a g a t e		1
+ja	やきとり	y a ky i t o ry i		1
+ja	やけに	y a k e ny i		1
+ja	やしゃ	y a sh a		1
+ja	やっこ	y a k k o		1
+ja	やっつける	y a t ts u k e r u		1
+ja	やぶからぼうに	y a b u k a r a b o o ny i		1
+ja	やり	y a ry i		1
+ja	やりこめる	y a ry i k o m e r u		1
+ja	やりとり	y a ry i t o ry i		1
+ja	やれ	y a r e		1
+ja	ゆうえん	y u u e N		1
+ja	ゆうびんはがき	y u u by i w h a g a ky i		1
+ja	ゆうりょう	y u u ry o o		1
+ja	ゆうれい	y u u r e e		1
+ja	ゆきひょう	y u ky i hy o o		1
+ja	ゆずる	y u z u r u		1
+ja	ゆっくり	y u k k u ry i		1
+ja	ゆとうよみ	y u t o o y o my i		1
+ja	ゆぶね	y u b u n e		1
+ja	ゆめ	y u m e		1
+ja	ゆめみ	y u m e my i		1
+ja	ゆれる	y u r e r u		1
+ja	よあけ	y o a k e		1
+ja	ようしゅってん	y o o sh u t t e N		1
+ja	ようふ	y o o f u		1
+ja	よかつ	y o k a ts u		1
+ja	よこく	y o k o k u		1
+ja	よつ	y o t ts u		1
+ja	よなき	y o n a ky i		1
+ja	よのなか	y o n o n a k a		1
+ja	よみじ	y o my i j i		1
+ja	よんじゅういち	y o ny j u i ch i		1
+ja	らいうん	r a i u N		1
+ja	らいきょう	r a i ky o o		1
+ja	らしょうもん	r a sh o o m o N		1
+ja	らたい	r a t a i		1
+ja	りがいかんけい	ry i g a i k a N k e e		1
+ja	りこん	ry i k o N		1
+ja	りさい	ry i s a i		1
+ja	りす	ry i s u		1
+ja	りったいは	ry i t t a i h a		1
+ja	りゃ	ry a		1
+ja	りゅうおう	ry u o o		1
+ja	りょうおもい	ry o o o m o i		1
+ja	りょうき	ry o o ky i		1
+ja	りょうはんてん	ry o o h a n t e N		1
+ja	りょこうばと	ry o k o o b a t o		1
+ja	りょてい	ry o t e e		1
+ja	りんけい	ry i N k e e		1
+ja	りんご	ry i N g o		1
+ja	りんびょう	ry i m by o o		1
+ja	るいようしょうま	r u i y o o sh o o m a		1
+ja	れいしょく	r e e sh o k u		1
+ja	れいとうこ	r e e t o o k o		1
+ja	れいはい	r e e h a i		1
+ja	れいめい	r e e m e e		1
+ja	れお	r e o		1
+ja	ろう	r o o		1
+ja	ろうく	r o o k u		1
+ja	ろうにん	r o o ny i N		1
+ja	ろうねん	r o o n e N		1
+ja	ろうはいぶつ	r o o h a i b u ts u		1
+ja	ろか	r o k a		1
+ja	ろくでなし	r o k u d e n a sh i		1
+ja	ろじうら	r o j i u r a		1
+ja	わかて	w a k a t e		1
+ja	わかめ	w a k a m e		1
+ja	わかもの	w a k a m o n o		1
+ja	わが	w a g a		1
+ja	わきあいあい	w a ky i a i a i		1
+ja	わご	w a g o		1
+ja	わざあり	w a z a a ry i		1
+ja	わずらい	w a z u r a i		1
+ja	わたし	w a t a sh i		1
+ja	わたす	w a t a s u		1
+ja	わな	w a n a		1
+ja	わぶん	w a b u N		1
+ja	わめく	w a m e k u		1
+ja	ゐゃ	w y a		1
+ja	をして	o sh i t e		1

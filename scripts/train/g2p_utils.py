@@ -520,9 +520,25 @@ def greedy_decode(
     stream: str,
 ) -> torch.Tensor:
     memory = model.encode(src, src_key_padding_mask)
-    batch_size = src.size(0)
-    ys = torch.full((batch_size, 1), bos_id, dtype=torch.long, device=src.device)
-    finished = torch.zeros(batch_size, dtype=torch.bool, device=src.device)
+    return greedy_decode_with_memory(
+        model, memory, src_key_padding_mask, bos_id, eos_id, max_len, stream,
+    )
+
+
+def greedy_decode_with_memory(
+    model: G2PModel,
+    memory: torch.Tensor,
+    src_key_padding_mask: torch.Tensor,
+    bos_id: int,
+    eos_id: int,
+    max_len: int,
+    stream: str,
+) -> torch.Tensor:
+    """Greedy decode using pre-computed encoder memory."""
+    batch_size = memory.size(0)
+    device = memory.device
+    ys = torch.full((batch_size, 1), bos_id, dtype=torch.long, device=device)
+    finished = torch.zeros(batch_size, dtype=torch.bool, device=device)
     for _ in range(max_len):
         if stream == "phones":
             logits = model.decode_phones(ys, memory, src_key_padding_mask)
