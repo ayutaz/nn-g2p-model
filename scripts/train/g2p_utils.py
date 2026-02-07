@@ -4,7 +4,8 @@ import os
 import random
 import re
 from dataclasses import dataclass
-from typing import Callable, Dict, Iterable, List, Optional, Sequence, Tuple
+from collections import Counter
+from typing import Any, Callable, Dict, Iterable, List, Optional, Sequence, Tuple
 
 import torch
 import torch.nn.functional as F
@@ -629,6 +630,48 @@ def levenshtein(a: Sequence[str], b: Sequence[str]) -> int:
     return dp[n]
 
 
+def levenshtein_with_backtrace(
+    a: Sequence[str], b: Sequence[str]
+) -> Tuple[int, List[Tuple[str, Optional[str], Optional[str]]]]:
+    """Full DP levenshtein with backtrace for alignment analysis.
+
+    Returns (distance, alignment) where alignment is a list of
+    (op, ref_token, hyp_token) tuples.
+    op is one of: "match", "sub", "ins", "del".
+    """
+    m, n = len(a), len(b)
+    # Build full DP matrix
+    dp = [[0] * (n + 1) for _ in range(m + 1)]
+    for i in range(m + 1):
+        dp[i][0] = i
+    for j in range(n + 1):
+        dp[0][j] = j
+    for i in range(1, m + 1):
+        for j in range(1, n + 1):
+            cost = 0 if a[i - 1] == b[j - 1] else 1
+            dp[i][j] = min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost)
+
+    # Backtrace
+    alignment: List[Tuple[str, Optional[str], Optional[str]]] = []
+    i, j = m, n
+    while i > 0 or j > 0:
+        if i > 0 and j > 0 and dp[i][j] == dp[i - 1][j - 1] + (0 if a[i - 1] == b[j - 1] else 1):
+            if a[i - 1] == b[j - 1]:
+                alignment.append(("match", a[i - 1], b[j - 1]))
+            else:
+                alignment.append(("sub", a[i - 1], b[j - 1]))
+            i -= 1
+            j -= 1
+        elif i > 0 and dp[i][j] == dp[i - 1][j] + 1:
+            alignment.append(("del", a[i - 1], None))
+            i -= 1
+        else:
+            alignment.append(("ins", None, b[j - 1]))
+            j -= 1
+    alignment.reverse()
+    return dp[m][n], alignment
+
+
 def compute_per(refs: List[List[str]], hyps: List[List[str]]) -> Tuple[float, int, int]:
     total_dist = 0
     total_len = 0
@@ -637,6 +680,57 @@ def compute_per(refs: List[List[str]], hyps: List[List[str]]) -> Tuple[float, in
         total_len += len(r)
     per = total_dist / total_len if total_len else 0.0
     return per, total_dist, total_len
+
+
+def compute_wer(refs: List[List[str]], hyps: List[List[str]]) -> Tuple[float, int, int]:
+    """Word Error Rate: fraction of words with any phoneme error."""
+    errors = sum(1 for r, h in zip(refs, hyps) if r != h)
+    total = len(refs)
+    wer = errors / total if total else 0.0
+    return wer, errors, total
+
+
+def compute_alignment_stats(
+    refs: List[List[str]], hyps: List[List[str]], top_n: int = 20
+) -> Dict[str, Any]:
+    """Compute edit operation breakdown and top phone confusions in one pass.
+
+    Returns dict with keys:
+        insertions, deletions, substitutions, total_ref_len: int
+        top_confusions: [(ref_phone, hyp_phone, count), ...]
+    """
+    insertions = 0
+    deletions = 0
+    substitutions = 0
+    total_ref_len = 0
+    confusion_counts: Counter = Counter()
+
+    for r, h in zip(refs, hyps):
+        total_ref_len += len(r)
+        _, alignment = levenshtein_with_backtrace(r, h)
+        for op, ref_tok, hyp_tok in alignment:
+            if op == "sub":
+                substitutions += 1
+                confusion_counts[(ref_tok, hyp_tok)] += 1
+            elif op == "ins":
+                insertions += 1
+                confusion_counts[("<eps>", hyp_tok)] += 1
+            elif op == "del":
+                deletions += 1
+                confusion_counts[(ref_tok, "<del>")] += 1
+
+    top_confusions = [
+        (ref_p, hyp_p, cnt)
+        for (ref_p, hyp_p), cnt in confusion_counts.most_common(top_n)
+    ]
+
+    return {
+        "insertions": insertions,
+        "deletions": deletions,
+        "substitutions": substitutions,
+        "total_ref_len": total_ref_len,
+        "top_confusions": top_confusions,
+    }
 
 
 def compute_stress_accuracy(
@@ -669,3 +763,83 @@ def compute_prosody_f1(
     recall = tp / (tp + fn) if (tp + fn) else 1.0
     f1 = (2 * precision * recall / (precision + recall)) if (precision + recall) else 0.0
     return f1, precision, recall
+
+
+def compute_per_symbol_prosody_f1(
+    refs: List[List[str]],
+    hyps: List[List[str]],
+    symbols: str = "^$?_#[]",
+) -> Dict[str, Tuple[float, float, float, int]]:
+    """Per-symbol prosody F1 using position-based matching.
+
+    Returns {symbol: (f1, precision, recall, support)} where support
+    is the number of occurrences in the reference.
+    """
+    sym_list = list(symbols)
+    # Per-symbol TP/FP/FN
+    tp: Dict[str, int] = {s: 0 for s in sym_list}
+    fp: Dict[str, int] = {s: 0 for s in sym_list}
+    fn: Dict[str, int] = {s: 0 for s in sym_list}
+    support: Dict[str, int] = {s: 0 for s in sym_list}
+
+    sym_set = set(sym_list)
+    for r, h in zip(refs, hyps):
+        r_set = {(i, t) for i, t in enumerate(r) if t in sym_set}
+        h_set = {(i, t) for i, t in enumerate(h) if t in sym_set}
+        matched = r_set & h_set
+        for _, t in matched:
+            tp[t] += 1
+        for _, t in (h_set - r_set):
+            fp[t] += 1
+        for _, t in (r_set - h_set):
+            fn[t] += 1
+        for _, t in r_set:
+            support[t] += 1
+
+    result: Dict[str, Tuple[float, float, float, int]] = {}
+    for s in sym_list:
+        p = tp[s] / (tp[s] + fp[s]) if (tp[s] + fp[s]) else 1.0
+        r = tp[s] / (tp[s] + fn[s]) if (tp[s] + fn[s]) else 1.0
+        f = (2 * p * r / (p + r)) if (p + r) else 0.0
+        result[s] = (f, p, r, support[s])
+    return result
+
+
+def compute_length_stratified_per(
+    refs: List[List[str]],
+    hyps: List[List[str]],
+    buckets: Optional[List[Tuple[int, int]]] = None,
+) -> List[Tuple[str, float, int, int, int]]:
+    """PER stratified by reference phoneme length.
+
+    Returns [(bucket_label, per, edit_dist, ref_len, num_samples), ...].
+    """
+    if buckets is None:
+        buckets = [(1, 3), (4, 6), (7, 10), (11, 999)]
+
+    # Group by bucket
+    bucket_data: Dict[str, List[Tuple[List[str], List[str]]]] = {}
+    for lo, hi in buckets:
+        label = f"{lo}-{hi}" if hi < 999 else f"{lo}+"
+        bucket_data[label] = []
+
+    for r, h in zip(refs, hyps):
+        rlen = len(r)
+        for lo, hi in buckets:
+            if lo <= rlen <= hi:
+                label = f"{lo}-{hi}" if hi < 999 else f"{lo}+"
+                bucket_data[label].append((r, h))
+                break
+
+    results: List[Tuple[str, float, int, int, int]] = []
+    for lo, hi in buckets:
+        label = f"{lo}-{hi}" if hi < 999 else f"{lo}+"
+        pairs = bucket_data[label]
+        if not pairs:
+            results.append((label, 0.0, 0, 0, 0))
+            continue
+        bucket_refs = [p[0] for p in pairs]
+        bucket_hyps = [p[1] for p in pairs]
+        per, dist, ref_len = compute_per(bucket_refs, bucket_hyps)
+        results.append((label, per, dist, ref_len, len(pairs)))
+    return results

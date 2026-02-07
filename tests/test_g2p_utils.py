@@ -10,14 +10,19 @@ from scripts.train.g2p_utils import (
     G2PModel,
     Sample,
     Vocab,
+    compute_alignment_stats,
+    compute_length_stratified_per,
     compute_per,
+    compute_per_symbol_prosody_f1,
     compute_prosody_f1,
     compute_stress_accuracy,
+    compute_wer,
     contains_kanji,
     ctc_greedy_decode,
     generate_square_subsequent_mask,
     greedy_decode,
     is_kana_only,
+    levenshtein_with_backtrace,
     make_collate_fn,
     parse_target,
     tokenize_grapheme,
@@ -272,6 +277,147 @@ class TestJapaneseUtils(unittest.TestCase):
         self.assertFalse(is_kana_only("漢字"))
         self.assertFalse(is_kana_only("abc"))
         self.assertFalse(is_kana_only("あ漢"))
+
+
+class TestDetailedMetrics(unittest.TestCase):
+    def test_levenshtein_with_backtrace(self):
+        """Test backtrace with known substitution/insertion/deletion."""
+        # Substitution: a->x
+        dist, alignment = levenshtein_with_backtrace(["a", "b"], ["x", "b"])
+        self.assertEqual(dist, 1)
+        ops = [op for op, _, _ in alignment]
+        self.assertIn("sub", ops)
+        self.assertEqual(ops.count("match"), 1)
+
+        # Insertion
+        dist, alignment = levenshtein_with_backtrace(["a"], ["a", "b"])
+        self.assertEqual(dist, 1)
+        ops = [op for op, _, _ in alignment]
+        self.assertIn("ins", ops)
+
+        # Deletion
+        dist, alignment = levenshtein_with_backtrace(["a", "b"], ["a"])
+        self.assertEqual(dist, 1)
+        ops = [op for op, _, _ in alignment]
+        self.assertIn("del", ops)
+
+        # Perfect match
+        dist, alignment = levenshtein_with_backtrace(["a", "b"], ["a", "b"])
+        self.assertEqual(dist, 0)
+        self.assertTrue(all(op == "match" for op, _, _ in alignment))
+
+    def test_compute_wer(self):
+        """Test WER with mix of correct and incorrect words."""
+        refs = [["a", "b"], ["c", "d"], ["e"]]
+        hyps = [["a", "b"], ["c", "x"], ["e"]]
+        wer, errors, total = compute_wer(refs, hyps)
+        self.assertEqual(errors, 1)
+        self.assertEqual(total, 3)
+        self.assertAlmostEqual(wer, 1 / 3)
+
+        # All correct
+        wer, errors, total = compute_wer(refs, refs)
+        self.assertEqual(errors, 0)
+        self.assertAlmostEqual(wer, 0.0)
+
+    def test_compute_alignment_stats(self):
+        """Test I/D/S counts and confusion matrix."""
+        refs = [["a", "b", "c"]]
+        hyps = [["x", "b"]]  # sub a->x, match b, del c
+        stats = compute_alignment_stats(refs, hyps)
+        self.assertEqual(stats["substitutions"], 1)
+        self.assertEqual(stats["deletions"], 1)
+        self.assertEqual(stats["insertions"], 0)
+        self.assertEqual(stats["total_ref_len"], 3)
+        # Check confusion entries exist
+        confusion_pairs = [(r, h) for r, h, _ in stats["top_confusions"]]
+        self.assertIn(("a", "x"), confusion_pairs)
+        self.assertIn(("c", "<del>"), confusion_pairs)
+
+    def test_compute_per_symbol_prosody_f1(self):
+        """Test per-symbol F1 matches hand calculation."""
+        # ^ at pos 0: ref=^, hyp=^ -> TP
+        # ] at pos 2: ref=], hyp=[ -> FN for ], FP for [
+        refs = [["^", "a", "]"]]
+        hyps = [["^", "a", "["]]
+        result = compute_per_symbol_prosody_f1(refs, hyps)
+
+        # ^ : TP=1, FP=0, FN=0 -> P=1, R=1, F1=1
+        self.assertAlmostEqual(result["^"][0], 1.0)  # F1
+        self.assertEqual(result["^"][3], 1)  # support
+
+        # ] : TP=0, FP=0, FN=1 -> P=1.0 (no predictions), R=0, F1=0
+        self.assertAlmostEqual(result["]"][2], 0.0)  # recall=0
+
+        # [ : TP=0, FP=1, FN=0 -> P=0, R=1.0 (no refs), F1=0
+        self.assertAlmostEqual(result["["][1], 0.0)  # precision=0
+
+    def test_compute_length_stratified_per(self):
+        """Test bucket assignment is correct."""
+        refs = [["a"], ["a", "b", "c", "d"], ["a", "b", "c", "d", "e", "f", "g", "h"]]
+        hyps = [["a"], ["a", "b", "c", "x"], ["a", "b", "c", "d", "e", "f", "g", "h"]]
+        result = compute_length_stratified_per(refs, hyps)
+        labels = [r[0] for r in result]
+        self.assertIn("1-3", labels)
+        self.assertIn("4-6", labels)
+        self.assertIn("7-10", labels)
+        self.assertIn("11+", labels)
+
+        # 1-3 bucket: ["a"] vs ["a"] -> PER=0
+        bucket_1_3 = [r for r in result if r[0] == "1-3"][0]
+        self.assertAlmostEqual(bucket_1_3[1], 0.0)
+        self.assertEqual(bucket_1_3[4], 1)  # 1 sample
+
+        # 4-6 bucket: ["a","b","c","d"] vs ["a","b","c","x"] -> PER=0.25
+        bucket_4_6 = [r for r in result if r[0] == "4-6"][0]
+        self.assertAlmostEqual(bucket_4_6[1], 0.25)
+        self.assertEqual(bucket_4_6[4], 1)
+
+        # 7-10 bucket: perfect match -> PER=0
+        bucket_7_10 = [r for r in result if r[0] == "7-10"][0]
+        self.assertAlmostEqual(bucket_7_10[1], 0.0)
+
+    def test_oov_stratification(self):
+        """Test that IV/OOV split works correctly with flag lists."""
+        flags = ["0", "1", "0", "1", "0"]
+        iv_idx = [i for i, f in enumerate(flags) if f == "0"]
+        oov_idx = [i for i, f in enumerate(flags) if f != "0"]
+        self.assertEqual(iv_idx, [0, 2, 4])
+        self.assertEqual(oov_idx, [1, 3])
+
+        # All OOV (like SIGMORPHON/WikiPron with is_oov=1)
+        flags_all_oov = ["1", "1", "1"]
+        iv_idx = [i for i, f in enumerate(flags_all_oov) if f == "0"]
+        oov_idx = [i for i, f in enumerate(flags_all_oov) if f != "0"]
+        self.assertEqual(iv_idx, [])
+        self.assertEqual(oov_idx, [0, 1, 2])
+
+    def test_edge_cases(self):
+        """Test empty inputs, all-match, and no OOV."""
+        # Empty inputs
+        wer, errors, total = compute_wer([], [])
+        self.assertAlmostEqual(wer, 0.0)
+        self.assertEqual(total, 0)
+
+        # All match
+        refs = [["a", "b"], ["c"]]
+        dist, alignment = levenshtein_with_backtrace(["a", "b"], ["a", "b"])
+        self.assertEqual(dist, 0)
+
+        # Empty ref and hyp
+        dist, alignment = levenshtein_with_backtrace([], [])
+        self.assertEqual(dist, 0)
+        self.assertEqual(alignment, [])
+
+        # compute_alignment_stats with empty
+        stats = compute_alignment_stats([], [])
+        self.assertEqual(stats["insertions"], 0)
+        self.assertEqual(stats["total_ref_len"], 0)
+
+        # compute_length_stratified_per with empty
+        result = compute_length_stratified_per([], [])
+        for _, s_per, _, _, n_samples in result:
+            self.assertEqual(n_samples, 0)
 
 
 if __name__ == "__main__":

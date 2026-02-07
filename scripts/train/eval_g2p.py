@@ -17,9 +17,13 @@ from g2p_utils import (  # noqa: E402
     G2PModel,
     Vocab,
     cleanup_distributed,
+    compute_alignment_stats,
+    compute_length_stratified_per,
     compute_per,
+    compute_per_symbol_prosody_f1,
     compute_prosody_f1,
     compute_stress_accuracy,
+    compute_wer,
     ctc_greedy_decode,
     greedy_decode,
     greedy_decode_with_memory,
@@ -66,6 +70,8 @@ def main() -> None:
     ap.add_argument("--batch-size", type=int, default=0, help="Batch size override")
     ap.add_argument("--device", default="", help="Override device (cpu/cuda/mps)")
     ap.add_argument("--wandb", action="store_true", help="Log metrics to wandb")
+    ap.add_argument("--detailed", action="store_true",
+                    help="Print extended metrics (edit breakdown, confusion matrix, etc.)")
     args = ap.parse_args()
 
     config = _load_config(args.config)
@@ -144,6 +150,7 @@ def main() -> None:
     hyp_phones: List[List[str]] = []
     ref_prosody: List[List[str]] = []
     hyp_prosody: List[List[str]] = []
+    is_oov_flags: List[str] = []
     hyp_rows: List[Dict[str, str]] = []
 
     # Determine blank_id for CTC decoding
@@ -174,6 +181,7 @@ def main() -> None:
                     hyp_phones.append(phone_tokens)
                     ref_prosody.append(ref_prosody_tokens)
                     hyp_prosody.append(prosody_tokens)
+                    is_oov_flags.append(batch["is_oov"][i])
 
                     hyp_rows.append(
                         {
@@ -220,6 +228,7 @@ def main() -> None:
                     hyp_phones.append(phone_tokens)
                     ref_prosody.append(ref_prosody_tokens)
                     hyp_prosody.append(prosody_tokens)
+                    is_oov_flags.append(batch["is_oov"][i])
 
                     hyp_rows.append(
                         {
@@ -234,17 +243,97 @@ def main() -> None:
     per, per_dist, per_len = compute_per(ref_phones, hyp_phones)
     print(f"PER: {per:.6f} ({per_dist}/{per_len})")
 
+    wer, wer_errors, wer_total = compute_wer(ref_phones, hyp_phones)
+    print(f"WER: {wer:.6f} ({wer_errors}/{wer_total})")
+
+    wandb_metrics: Dict[str, float] = {"per": per, "wer": wer}
+
     if lang == "en":
         ser, acc = compute_stress_accuracy(ref_prosody, hyp_prosody)
         print(f"Stress Error Rate: {ser:.6f}")
         print(f"Stress Accuracy: {acc:.6f}")
-        if use_wandb and wandb_run:
-            wandb_run.log({"per": per, "stress_acc": acc, "stress_ser": ser})
+        wandb_metrics.update({"stress_acc": acc, "stress_ser": ser})
     else:
         f1, precision, recall = compute_prosody_f1(ref_prosody, hyp_prosody)
         print(f"Prosody F1: {f1:.6f} (P={precision:.6f}, R={recall:.6f})")
-        if use_wandb and wandb_run:
-            wandb_run.log({"per": per, "prosody_f1": f1, "precision": precision, "recall": recall})
+        wandb_metrics.update({"prosody_f1": f1, "precision": precision, "recall": recall})
+
+    # --- Detailed metrics (--detailed) ---
+    if args.detailed:
+        print("\n=== Detailed Metrics ===")
+
+        # Edit operation breakdown
+        align_stats = compute_alignment_stats(ref_phones, hyp_phones)
+        total_ref = align_stats["total_ref_len"]
+        ins = align_stats["insertions"]
+        dels = align_stats["deletions"]
+        subs = align_stats["substitutions"]
+        print("\n--- Edit Operation Breakdown ---")
+        print(f"  Insertions:    {ins:>6d} ({ins/total_ref*100:.2f}%)" if total_ref else f"  Insertions:    {ins:>6d}")
+        print(f"  Deletions:     {dels:>6d} ({dels/total_ref*100:.2f}%)" if total_ref else f"  Deletions:     {dels:>6d}")
+        print(f"  Substitutions: {subs:>6d} ({subs/total_ref*100:.2f}%)" if total_ref else f"  Substitutions: {subs:>6d}")
+        wandb_metrics.update({
+            "ins_rate": ins / total_ref if total_ref else 0,
+            "del_rate": dels / total_ref if total_ref else 0,
+            "sub_rate": subs / total_ref if total_ref else 0,
+        })
+
+        # OOV-stratified analysis
+        iv_idx = [i for i, f in enumerate(is_oov_flags) if f == "0"]
+        oov_idx = [i for i, f in enumerate(is_oov_flags) if f != "0"]
+        print("\n--- OOV-Stratified Analysis ---")
+        if iv_idx:
+            iv_refs = [ref_phones[i] for i in iv_idx]
+            iv_hyps = [hyp_phones[i] for i in iv_idx]
+            iv_per, _, _ = compute_per(iv_refs, iv_hyps)
+            iv_line = f"  IV  (n={len(iv_idx):>5d}): PER={iv_per:.4f}"
+            if lang != "en":
+                iv_pros_refs = [ref_prosody[i] for i in iv_idx]
+                iv_pros_hyps = [hyp_prosody[i] for i in iv_idx]
+                iv_f1, _, _ = compute_prosody_f1(iv_pros_refs, iv_pros_hyps)
+                iv_line += f", Prosody F1={iv_f1:.3f}"
+            print(iv_line)
+            wandb_metrics["per_iv"] = iv_per
+        else:
+            print("  IV:  N/A (no in-vocabulary samples)")
+
+        if oov_idx:
+            oov_refs = [ref_phones[i] for i in oov_idx]
+            oov_hyps = [hyp_phones[i] for i in oov_idx]
+            oov_per, _, _ = compute_per(oov_refs, oov_hyps)
+            oov_line = f"  OOV (n={len(oov_idx):>5d}): PER={oov_per:.4f}"
+            if lang != "en":
+                oov_pros_refs = [ref_prosody[i] for i in oov_idx]
+                oov_pros_hyps = [hyp_prosody[i] for i in oov_idx]
+                oov_f1, _, _ = compute_prosody_f1(oov_pros_refs, oov_pros_hyps)
+                oov_line += f", Prosody F1={oov_f1:.3f}"
+            print(oov_line)
+            wandb_metrics["per_oov"] = oov_per
+        else:
+            print("  OOV: N/A (no out-of-vocabulary samples)")
+
+        # Per-symbol prosody F1 (Japanese only)
+        if lang != "en":
+            sym_f1 = compute_per_symbol_prosody_f1(ref_prosody, hyp_prosody)
+            print("\n--- Per-Symbol Prosody F1 ---")
+            print(f"  {'Symbol':<8s} {'F1':<8s} {'Prec':<8s} {'Rec':<8s} {'Support':<8s}")
+            for sym, (sf1, sp, sr, sup) in sym_f1.items():
+                print(f"  {sym:<8s} {sf1:<8.3f} {sp:<8.3f} {sr:<8.3f} {sup:<8d}")
+
+        # Word-length-stratified PER
+        strat = compute_length_stratified_per(ref_phones, hyp_phones)
+        print("\n--- Word-Length-Stratified PER ---")
+        print(f"  {'Length':<10s} {'PER':<10s} {'Samples':<10s}")
+        for label, s_per, _, _, n_samples in strat:
+            if n_samples > 0:
+                print(f"  {label:<10s} {s_per:<10.4f} {n_samples:<10d}")
+            else:
+                print(f"  {label:<10s} {'N/A':<10s} {n_samples:<10d}")
+
+        # Top phone confusions
+        print("\n--- Top Phone Confusions (Top 20) ---")
+        for ref_p, hyp_p, cnt in align_stats["top_confusions"]:
+            print(f"  {ref_p:>5s} -> {hyp_p:<5s} : {cnt}")
 
     if args.out:
         out_path = args.out
@@ -254,6 +343,7 @@ def main() -> None:
     print(f"Wrote hypotheses to {out_path}")
 
     if use_wandb and wandb_run:
+        wandb_run.log(wandb_metrics)
         wandb_run.finish()
 
     cleanup_distributed()
