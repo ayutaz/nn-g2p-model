@@ -10,6 +10,7 @@ from scripts.train.g2p_utils import (
     G2PModel,
     Sample,
     Vocab,
+    beam_search_decode_with_memory,
     compute_alignment_stats,
     compute_length_stratified_per,
     compute_per,
@@ -21,11 +22,17 @@ from scripts.train.g2p_utils import (
     ctc_greedy_decode,
     generate_square_subsequent_mask,
     greedy_decode,
+    greedy_decode_with_memory,
     is_kana_only,
     levenshtein_with_backtrace,
     make_collate_fn,
     parse_target,
     tokenize_grapheme,
+)
+from scripts.data.normalize_ipa import (
+    normalize_phones,
+    phones_to_normalized_string,
+    compute_normalized_per,
 )
 
 
@@ -418,6 +425,351 @@ class TestDetailedMetrics(unittest.TestCase):
         result = compute_length_stratified_per([], [])
         for _, s_per, _, _, n_samples in result:
             self.assertEqual(n_samples, 0)
+
+
+class TestIPANormalization(unittest.TestCase):
+    """Tests for Phase 0: IPA normalization."""
+
+    def test_palatalized_decomposition(self):
+        """Test ky -> k y, ry -> r y, etc."""
+        self.assertEqual(normalize_phones(["ky", "o"]), ["k", "y", "o"])
+        self.assertEqual(normalize_phones(["ry", "u"]), ["r", "y", "u"])
+        self.assertEqual(normalize_phones(["my", "a"]), ["m", "y", "a"])
+        self.assertEqual(normalize_phones(["gy", "u"]), ["g", "y", "u"])
+        self.assertEqual(normalize_phones(["ny", "a"]), ["n", "y", "a"])
+        self.assertEqual(normalize_phones(["hy", "a"]), ["h", "y", "a"])
+        self.assertEqual(normalize_phones(["by", "o"]), ["b", "y", "o"])
+        self.assertEqual(normalize_phones(["py", "o"]), ["p", "y", "o"])
+
+    def test_labialized_decomposition(self):
+        """Test kw -> k w, gw -> g w."""
+        self.assertEqual(normalize_phones(["kw", "a"]), ["k", "w", "a"])
+        self.assertEqual(normalize_phones(["gw", "a"]), ["g", "w", "a"])
+
+    def test_gemination_cl(self):
+        """Test cl -> Q."""
+        self.assertEqual(normalize_phones(["cl", "k", "a"]), ["Q", "k", "a"])
+        self.assertEqual(normalize_phones(["cl"]), ["Q"])
+
+    def test_gemination_doubled(self):
+        """Test doubled consonants -> Q C."""
+        self.assertEqual(normalize_phones(["k", "k", "a"]), ["Q", "k", "a"])
+        self.assertEqual(normalize_phones(["s", "s", "a"]), ["Q", "s", "a"])
+        self.assertEqual(normalize_phones(["t", "t", "a"]), ["Q", "t", "a"])
+
+    def test_consonant_normalization(self):
+        """Test IPA consonants mapped to model conventions."""
+        self.assertEqual(normalize_phones(["ɕ"]), ["sh"])
+        self.assertEqual(normalize_phones(["tɕ"]), ["ch"])
+        self.assertEqual(normalize_phones(["ɾ"]), ["r"])
+        self.assertEqual(normalize_phones(["ɸ"]), ["f"])
+
+    def test_nasal_normalization(self):
+        """Test moraic nasal variants."""
+        self.assertEqual(normalize_phones(["ɴ"]), ["N"])
+
+    def test_vowel_normalization(self):
+        """Test devoiced and modified vowels."""
+        self.assertEqual(normalize_phones(["ɯ"]), ["u"])
+
+    def test_long_vowel_expansion(self):
+        """Test long vowel with length mark."""
+        self.assertEqual(normalize_phones(["aː"]), ["a", "a"])
+        self.assertEqual(normalize_phones(["iː"]), ["i", "i"])
+
+    def test_model_and_wikipron_match(self):
+        """Test that model and WikiPron representations normalize to the same form."""
+        # Model uses 'cl k', WikiPron uses 'k k'
+        model = normalize_phones(["cl", "k", "a"])
+        wp = normalize_phones(["k", "k", "a"])
+        self.assertEqual(model, wp)
+
+        # Model uses 'ky', WikiPron uses 'k y'
+        model = normalize_phones(["ky", "o"])
+        wp = normalize_phones(["k", "y", "o"])
+        self.assertEqual(model, wp)
+
+        # Model uses 'sh', WikiPron uses 'ɕ'
+        model = normalize_phones(["sh", "i"])
+        wp = normalize_phones(["ɕ", "i"])
+        self.assertEqual(model, wp)
+
+    def test_phones_to_normalized_string(self):
+        """Test string convenience function."""
+        self.assertEqual(phones_to_normalized_string("ky o"), "k y o")
+        self.assertEqual(phones_to_normalized_string("cl k a"), "Q k a")
+
+    def test_compute_normalized_per(self):
+        """Test PER with normalization (should be lower than raw PER)."""
+        # Without normalization, 'ky' vs 'k y' would be an error
+        ref = [["k", "y", "o"]]
+        hyp = [["ky", "o"]]
+        per, dist, length = compute_normalized_per(ref, hyp)
+        self.assertAlmostEqual(per, 0.0)
+
+    def test_empty_input(self):
+        """Test edge cases."""
+        self.assertEqual(normalize_phones([]), [])
+        self.assertEqual(normalize_phones([""]), [])
+
+    def test_glottal_stop_removed(self):
+        """Test that glottal stop is removed."""
+        self.assertEqual(normalize_phones(["ʔ", "a"]), ["a"])
+
+
+class TestPhase2Architecture(unittest.TestCase):
+    """Tests for Phase 2: Pre-LN, shared decoder, Conformer, joint CTC."""
+
+    def test_preln_model(self):
+        """Test Pre-LN model forward pass."""
+        src_vocab = Vocab(["<pad>", "<unk>", "<s>", "</s>", "A", "B"])
+        phone_vocab = Vocab(["<pad>", "<unk>", "<s>", "</s>", "p", "q"])
+        prosody_vocab = Vocab(["<pad>", "<unk>", "<s>", "</s>", "0", "1"])
+        model = G2PModel(
+            src_vocab, phone_vocab, prosody_vocab,
+            d_model=16, nhead=2,
+            num_encoder_layers=2, num_decoder_layers=2,
+            dim_feedforward=32, dropout=0.0,
+            norm_first=True,
+        )
+        src = torch.tensor([[4, 5]])
+        phones_in = torch.tensor([[2, 4]])  # <s> p
+        prosody_in = torch.tensor([[2, 4]])  # <s> 0
+        phone_logits, prosody_logits = model(src, phones_in, prosody_in)
+        self.assertEqual(phone_logits.shape[0], 1)
+        self.assertEqual(phone_logits.shape[2], len(phone_vocab.tokens))
+
+    def test_shared_decoder_model(self):
+        """Test shared decoder with dual heads."""
+        src_vocab = Vocab(["<pad>", "<unk>", "<s>", "</s>", "A", "B"])
+        phone_vocab = Vocab(["<pad>", "<unk>", "<s>", "</s>", "p", "q"])
+        prosody_vocab = Vocab(["<pad>", "<unk>", "<s>", "</s>", "0", "1"])
+        model = G2PModel(
+            src_vocab, phone_vocab, prosody_vocab,
+            d_model=16, nhead=2,
+            num_encoder_layers=2, num_decoder_layers=2,
+            dim_feedforward=32, dropout=0.0,
+            norm_first=True, shared_decoder=True,
+        )
+        src = torch.tensor([[4, 5]])
+        phones_in = torch.tensor([[2, 4]])
+        prosody_in = torch.tensor([[2, 4]])
+        phone_logits, prosody_logits = model(src, phones_in, prosody_in)
+        self.assertEqual(phone_logits.shape[2], len(phone_vocab.tokens))
+        self.assertEqual(prosody_logits.shape[2], len(prosody_vocab.tokens))
+        # Verify shared decoder exists
+        self.assertTrue(hasattr(model, "shared_dec"))
+        self.assertFalse(hasattr(model, "phone_decoder"))
+
+    def test_shared_decoder_greedy_decode(self):
+        """Test greedy decode with shared decoder."""
+        src_vocab = Vocab(["<pad>", "<unk>", "<s>", "</s>", "A"])
+        phone_vocab = Vocab(["<pad>", "<unk>", "<s>", "</s>", "p"])
+        prosody_vocab = Vocab(["<pad>", "<unk>", "<s>", "</s>", "0"])
+        model = G2PModel(
+            src_vocab, phone_vocab, prosody_vocab,
+            d_model=16, nhead=2,
+            num_encoder_layers=1, num_decoder_layers=1,
+            dim_feedforward=32, dropout=0.0,
+            shared_decoder=True, norm_first=True,
+        )
+        src = torch.tensor([[4]])
+        src_pad = src == src_vocab.pad_id
+        out = greedy_decode(
+            model, src, src_pad,
+            phone_vocab.bos_id, phone_vocab.eos_id,
+            max_len=4, stream="phones",
+        )
+        self.assertEqual(out.shape[0], 1)
+        self.assertEqual(out[0, 0].item(), phone_vocab.bos_id)
+
+    def test_conformer_model(self):
+        """Test Conformer convolution module integration."""
+        src_vocab = Vocab(["<pad>", "<unk>", "<s>", "</s>", "A", "B"])
+        phone_vocab = Vocab(["<pad>", "<unk>", "<s>", "</s>", "p", "q"])
+        prosody_vocab = Vocab(["<pad>", "<unk>", "<s>", "</s>", "0", "1"])
+        model = G2PModel(
+            src_vocab, phone_vocab, prosody_vocab,
+            d_model=16, nhead=2,
+            num_encoder_layers=2, num_decoder_layers=2,
+            dim_feedforward=32, dropout=0.0,
+            norm_first=True, conformer=True, conformer_kernel=7,
+        )
+        src = torch.tensor([[4, 5]])
+        phones_in = torch.tensor([[2, 4]])
+        prosody_in = torch.tensor([[2, 4]])
+        phone_logits, prosody_logits = model(src, phones_in, prosody_in)
+        self.assertEqual(phone_logits.shape[0], 1)
+        self.assertIsNotNone(model.conformer_modules)
+        self.assertEqual(len(model.conformer_modules), 2)
+
+    def test_joint_ctc_model(self):
+        """Test joint CTC/Attention model."""
+        src_vocab = Vocab(["<pad>", "<unk>", "<s>", "</s>", "A", "B"])
+        phone_vocab = Vocab(["<pad>", "<unk>", "<s>", "</s>", "p", "q"])
+        prosody_vocab = Vocab(["<pad>", "<unk>", "<s>", "</s>", "0", "1"])
+        model = G2PModel(
+            src_vocab, phone_vocab, prosody_vocab,
+            d_model=16, nhead=2,
+            num_encoder_layers=1, num_decoder_layers=1,
+            dim_feedforward=32, dropout=0.0,
+            norm_first=True, shared_decoder=True,
+            joint_ctc=True,
+        )
+        src = torch.tensor([[4, 5]])
+        phones_in = torch.tensor([[2, 4]])
+        prosody_in = torch.tensor([[2, 4]])
+
+        # Forward with decoder inputs -> 4 outputs
+        result = model(src, phones_in, prosody_in)
+        self.assertEqual(len(result), 4)
+        phone_logits, prosody_logits, phone_ctc, prosody_ctc = result
+        self.assertEqual(phone_logits.shape[2], len(phone_vocab.tokens))
+        self.assertEqual(phone_ctc.shape[1], 2)  # src_len
+
+        # Forward without decoder inputs (CTC-only inference)
+        result_ctc = model(src)
+        self.assertEqual(len(result_ctc), 2)
+
+    def test_param_count_under_25m(self):
+        """Test that improved v2 architecture stays under 25M params."""
+        src_vocab = Vocab(["<pad>", "<unk>", "<s>", "</s>"] + [chr(i) for i in range(0x3040, 0x3040 + 4854)])
+        phone_vocab = Vocab(["<pad>", "<unk>", "<s>", "</s>"] + [f"p{i}" for i in range(41)])
+        prosody_vocab = Vocab(["<pad>", "<unk>", "<s>", "</s>"] + [f"s{i}" for i in range(47)])
+        model = G2PModel(
+            src_vocab, phone_vocab, prosody_vocab,
+            d_model=384, nhead=6,
+            num_encoder_layers=6, num_decoder_layers=4,
+            dim_feedforward=1536, dropout=0.15,
+            norm_first=True, shared_decoder=True,
+            joint_ctc=True,
+        )
+        param_count = sum(p.numel() for p in model.parameters())
+        self.assertLessEqual(param_count, 25_000_000,
+                             f"Model has {param_count:,} params, exceeds 25M budget")
+
+    def test_backward_compat_default_args(self):
+        """Test that default args produce same architecture as before."""
+        src_vocab = Vocab(["<pad>", "<unk>", "<s>", "</s>", "A"])
+        phone_vocab = Vocab(["<pad>", "<unk>", "<s>", "</s>", "p"])
+        prosody_vocab = Vocab(["<pad>", "<unk>", "<s>", "</s>", "0"])
+        model = G2PModel(
+            src_vocab, phone_vocab, prosody_vocab,
+            d_model=16, nhead=2,
+            num_encoder_layers=1, num_decoder_layers=1,
+            dim_feedforward=32, dropout=0.0,
+        )
+        # Should have dual decoders (old behavior)
+        self.assertTrue(hasattr(model, "phone_decoder"))
+        self.assertTrue(hasattr(model, "prosody_decoder"))
+        self.assertFalse(hasattr(model, "shared_dec"))
+
+
+class TestBeamSearch(unittest.TestCase):
+    """Tests for Phase 1: Beam search decoding."""
+
+    def _make_model(self):
+        src_vocab = Vocab(["<pad>", "<unk>", "<s>", "</s>", "A", "B"])
+        phone_vocab = Vocab(["<pad>", "<unk>", "<s>", "</s>", "p", "q"])
+        prosody_vocab = Vocab(["<pad>", "<unk>", "<s>", "</s>", "0", "1"])
+        model = G2PModel(
+            src_vocab, phone_vocab, prosody_vocab,
+            d_model=16, nhead=2,
+            num_encoder_layers=1, num_decoder_layers=1,
+            dim_feedforward=32, dropout=0.0,
+        )
+        return model, src_vocab, phone_vocab, prosody_vocab
+
+    def test_beam_search_basic(self):
+        """Test beam search returns valid output."""
+        model, src_vocab, phone_vocab, _ = self._make_model()
+        src = torch.tensor([[4, 5]])  # "A", "B"
+        src_pad = src == src_vocab.pad_id
+        memory = model.encode(src, src_pad)
+
+        out = beam_search_decode_with_memory(
+            model, memory, src_pad,
+            phone_vocab.bos_id, phone_vocab.eos_id,
+            max_len=6, stream="phones", beam_size=3,
+        )
+        self.assertEqual(out.shape[0], 1)
+        self.assertEqual(out[0, 0].item(), phone_vocab.bos_id)
+
+    def test_beam_size_1_matches_greedy(self):
+        """Test beam_size=1 produces same output as greedy."""
+        model, src_vocab, phone_vocab, _ = self._make_model()
+        model.eval()
+        torch.manual_seed(42)
+        src = torch.tensor([[4, 5]])
+        src_pad = src == src_vocab.pad_id
+
+        with torch.no_grad():
+            memory = model.encode(src, src_pad)
+
+            greedy_out = greedy_decode_with_memory(
+                model, memory, src_pad,
+                phone_vocab.bos_id, phone_vocab.eos_id,
+                max_len=6, stream="phones",
+            )
+            beam_out = beam_search_decode_with_memory(
+                model, memory, src_pad,
+                phone_vocab.bos_id, phone_vocab.eos_id,
+                max_len=6, stream="phones", beam_size=1,
+                length_penalty=0.0,
+            )
+
+        # Decode both and compare (excluding padding)
+        greedy_tokens = phone_vocab.decode(greedy_out[0].tolist())
+        beam_tokens = phone_vocab.decode(beam_out[0].tolist())
+        self.assertEqual(greedy_tokens, beam_tokens)
+
+    def test_max_len_ratio_constraint(self):
+        """Test that max_len_ratio constrains output length."""
+        model, src_vocab, phone_vocab, _ = self._make_model()
+        src = torch.tensor([[4]])  # Length 1
+        src_pad = src == src_vocab.pad_id
+
+        with torch.no_grad():
+            memory = model.encode(src, src_pad)
+            out = greedy_decode_with_memory(
+                model, memory, src_pad,
+                phone_vocab.bos_id, phone_vocab.eos_id,
+                max_len=100, stream="phones",
+                max_len_ratio=2.0,  # max output = 1*2+5 = 7
+            )
+        # Output should be at most 7+1 (including BOS) = 8 tokens
+        self.assertLessEqual(out.shape[1], 8)
+
+    def test_repetition_penalty(self):
+        """Test that repetition penalty runs without error."""
+        model, src_vocab, phone_vocab, _ = self._make_model()
+        src = torch.tensor([[4, 5]])
+        src_pad = src == src_vocab.pad_id
+
+        with torch.no_grad():
+            memory = model.encode(src, src_pad)
+            out = greedy_decode_with_memory(
+                model, memory, src_pad,
+                phone_vocab.bos_id, phone_vocab.eos_id,
+                max_len=6, stream="phones",
+                repetition_penalty=1.2,
+            )
+        self.assertEqual(out.shape[0], 1)
+
+    def test_beam_search_batch(self):
+        """Test beam search with batch_size > 1."""
+        model, src_vocab, phone_vocab, _ = self._make_model()
+        src = torch.tensor([[4, 5], [4, 0]])  # batch=2
+        src_pad = src == src_vocab.pad_id
+
+        with torch.no_grad():
+            memory = model.encode(src, src_pad)
+            out = beam_search_decode_with_memory(
+                model, memory, src_pad,
+                phone_vocab.bos_id, phone_vocab.eos_id,
+                max_len=6, stream="phones", beam_size=3,
+            )
+        self.assertEqual(out.shape[0], 2)
 
 
 if __name__ == "__main__":

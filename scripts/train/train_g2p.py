@@ -7,6 +7,7 @@ from pathlib import Path
 from typing import Any, Dict
 
 import torch
+import torch.nn.functional as F
 import yaml
 from torch import nn
 from torch.utils.data import DataLoader
@@ -20,6 +21,7 @@ from g2p_utils import (  # noqa: E402
     FocalLoss,
     G2PDataset,
     G2PModel,
+    MixedG2PDataset,
     Vocab,
     cleanup_distributed,
     init_distributed,
@@ -68,7 +70,8 @@ def _build_scheduler(optimizer, train_cfg, steps_per_epoch, epochs):
 
 @torch.no_grad()
 def _validate(model, val_loader, phone_loss_fn, prosody_loss_fn,
-              w_phone, w_prosody, device, use_amp, use_ctc):
+              w_phone, w_prosody, device, use_amp, use_ctc,
+              joint_ctc=False):
     """Run validation and return (avg_loss, avg_phone_loss, avg_prosody_loss)."""
     model.eval()
     total_loss = 0.0
@@ -81,7 +84,7 @@ def _validate(model, val_loader, phone_loss_fn, prosody_loss_fn,
         prosody = batch["prosody"].to(device)
 
         with torch.cuda.amp.autocast(enabled=use_amp):
-            if use_ctc:
+            if use_ctc and not joint_ctc:
                 phone_logits, prosody_logits = model(src)
                 # CTC loss
                 src_pad_mask = src == model.src_vocab.pad_id
@@ -125,7 +128,10 @@ def _validate(model, val_loader, phone_loss_fn, prosody_loss_fn,
                 prosody_in = prosody[:, :-1]
                 prosody_out = prosody[:, 1:]
 
-                phone_logits, prosody_logits = model(src, phones_in, prosody_in)
+                if joint_ctc:
+                    phone_logits, prosody_logits, _, _ = model(src, phones_in, prosody_in)
+                else:
+                    phone_logits, prosody_logits = model(src, phones_in, prosody_in)
                 phone_loss = phone_loss_fn(
                     phone_logits.reshape(-1, phone_logits.size(-1)),
                     phones_out.reshape(-1),
@@ -201,9 +207,32 @@ def main() -> None:
         if is_main_process(rank):
             print(f"Curriculum learning enabled: stages at {curriculum_cfg.get('stage1_epochs', 30)}/{curriculum_cfg.get('stage2_epochs', 60)} epochs")
 
+    # Mixed dataset (word + sentence level)
+    word_tsv = data_cfg.get("word_tsv")
+    word_ratio = float(data_cfg.get("word_ratio", 0.0))
+
+    # Knowledge distillation: pseudo-label dataset
+    kd_cfg = train_cfg.get("kd", {})
+    pseudo_label_tsv = kd_cfg.get("pseudo_label_tsv", "")
+    kd_alpha = float(kd_cfg.get("alpha", 0.0))
+    kd_loader = None
+
+    if pseudo_label_tsv and os.path.exists(pseudo_label_tsv) and kd_alpha > 0:
+        kd_dataset = G2PDataset(pseudo_label_tsv, lang=lang, max_samples=max_samples)
+        if is_main_process(rank):
+            print(f"KD pseudo-label dataset: {len(kd_dataset):,} samples (alpha={kd_alpha})")
+
     # Initial dataset (curriculum stage will be set per epoch if enabled)
     initial_stage = curriculum_scheduler.get_stage(1) if curriculum_scheduler else None
-    dataset = G2PDataset(train_path, lang=lang, max_samples=max_samples, curriculum_stage=initial_stage)
+    if word_tsv and os.path.exists(word_tsv) and word_ratio > 0:
+        dataset = MixedG2PDataset(
+            word_path=word_tsv, sentence_path=train_path,
+            lang=lang, word_ratio=word_ratio, max_samples=max_samples,
+        )
+        if is_main_process(rank):
+            print(f"Mixed dataset: {len(dataset):,} samples (word_ratio={word_ratio})")
+    else:
+        dataset = G2PDataset(train_path, lang=lang, max_samples=max_samples, curriculum_stage=initial_stage)
 
     batch_size = int(train_cfg.get("batch_size", 64))
     shuffle = bool(data_cfg.get("shuffle", True))
@@ -228,6 +257,10 @@ def main() -> None:
 
     loader, sampler = create_loader(dataset, dist_enabled, world_size, rank, shuffle)
 
+    # KD pseudo-label loader
+    if pseudo_label_tsv and os.path.exists(pseudo_label_tsv) and kd_alpha > 0:
+        kd_loader, _ = create_loader(kd_dataset, dist_enabled, world_size, rank, shuffle)
+
     # Validation loader
     val_loader = None
     dev_tsv = data_cfg.get("dev_tsv")
@@ -241,6 +274,12 @@ def main() -> None:
             collate_fn=collate_fn,
         )
 
+    norm_first = bool(model_cfg.get("norm_first", False))
+    shared_decoder = bool(model_cfg.get("shared_decoder", False))
+    conformer = bool(model_cfg.get("conformer", False))
+    conformer_kernel = int(model_cfg.get("conformer_kernel", 31))
+    joint_ctc = bool(model_cfg.get("joint_ctc", False))
+
     model = G2PModel(
         src_vocab,
         phone_vocab,
@@ -253,11 +292,69 @@ def main() -> None:
         dropout=float(model_cfg.get("dropout", 0.1)),
         use_rope=use_rope,
         use_ctc=use_ctc,
+        norm_first=norm_first,
+        shared_decoder=shared_decoder,
+        conformer=conformer,
+        conformer_kernel=conformer_kernel,
+        joint_ctc=joint_ctc,
     ).to(device)
+
+    # Load pretrained encoder weights (Phase 4: encoder pretraining)
+    pretrained_encoder = train_cfg.get("pretrained_encoder")
+    if pretrained_encoder and os.path.exists(pretrained_encoder):
+        if is_main_process(rank):
+            print(f"Loading pretrained encoder from {pretrained_encoder}")
+        enc_ckpt = torch.load(pretrained_encoder, map_location=device)
+        enc_state = enc_ckpt.get("model_state", enc_ckpt)
+        # Only load src_embed + encoder weights
+        model_state = model.state_dict()
+        loaded = 0
+        for k, v in enc_state.items():
+            if k.startswith("src_embed.") or k.startswith("src_pos.") or k.startswith("encoder.") or k.startswith("encoder_final_norm."):
+                if k in model_state and model_state[k].shape == v.shape:
+                    model_state[k] = v
+                    loaded += 1
+        model.load_state_dict(model_state)
+        if is_main_process(rank):
+            print(f"Loaded {loaded} encoder parameters from pretrained checkpoint")
+
+    # Load pretrained checkpoint if specified (for fine-tuning)
+    resume_from = train_cfg.get("resume_from")
+    if resume_from and os.path.exists(resume_from):
+        if is_main_process(rank):
+            print(f"Loading pretrained weights from {resume_from}")
+        ckpt = torch.load(resume_from, map_location=device)
+        model.load_state_dict(ckpt["model_state"])
+        if is_main_process(rank):
+            print("Pretrained weights loaded successfully")
+
+    # Freeze encoder/decoder layers for fine-tuning
+    freeze_encoder = bool(train_cfg.get("freeze_encoder", False))
+    freeze_phone_decoder = bool(train_cfg.get("freeze_phone_decoder", False))
+
+    if freeze_encoder:
+        for param in model.src_embed.parameters():
+            param.requires_grad = False
+        for param in model.encoder.parameters():
+            param.requires_grad = False
+        if is_main_process(rank):
+            print("Encoder frozen (src_embed + encoder layers)")
+
+    if freeze_phone_decoder:
+        for param in model.phone_embed.parameters():
+            param.requires_grad = False
+        if hasattr(model, "phone_decoder"):
+            for param in model.phone_decoder.parameters():
+                param.requires_grad = False
+        for param in model.phone_out.parameters():
+            param.requires_grad = False
+        if is_main_process(rank):
+            print("Phone decoder frozen (phone_embed + phone_decoder + phone_out)")
 
     if is_main_process(rank):
         param_count = sum(p.numel() for p in model.parameters())
-        print(f"Model parameters: {param_count:,}")
+        trainable_count = sum(p.numel() for p in model.parameters() if p.requires_grad)
+        print(f"Model parameters: {param_count:,} (trainable: {trainable_count:,})")
 
     if dist_enabled:
         model = torch.nn.parallel.DistributedDataParallel(
@@ -304,6 +401,18 @@ def main() -> None:
     loss_weights = train_cfg.get("loss_weights", {})
     w_phone = float(loss_weights.get("phones", 1.0))
     w_prosody = float(loss_weights.get("prosody_or_stress", 1.0))
+    w_ctc = float(loss_weights.get("ctc", 0.0))
+
+    # Joint CTC loss functions (when using joint CTC + Attention)
+    ctc_phone_loss_fn = None
+    ctc_prosody_loss_fn = None
+    if joint_ctc:
+        phone_blank_id = phone_vocab.blank_id if phone_vocab.blank_id is not None else phone_vocab.pad_id
+        prosody_blank_id = prosody_vocab.blank_id if prosody_vocab.blank_id is not None else prosody_vocab.pad_id
+        ctc_phone_loss_fn = nn.CTCLoss(blank=phone_blank_id, zero_infinity=True)
+        ctc_prosody_loss_fn = nn.CTCLoss(blank=prosody_blank_id, zero_infinity=True)
+        if is_main_process(rank):
+            print(f"Joint CTC/Attention training enabled (w_ctc={w_ctc})")
 
     optimizer = torch.optim.AdamW(
         model.parameters(),
@@ -317,6 +426,17 @@ def main() -> None:
     log_every = int(train_cfg.get("log_every", 100))
     if log_every <= 0:
         log_every = 1
+
+    # R-Drop regularization
+    r_drop_alpha = float(train_cfg.get("r_drop_alpha", 0.0))
+    if r_drop_alpha > 0 and is_main_process(rank):
+        print(f"R-Drop regularization enabled (alpha={r_drop_alpha})")
+
+    # Scheduled sampling
+    scheduled_sampling_max = float(train_cfg.get("scheduled_sampling_max", 0.0))
+    scheduled_sampling_warmup = int(train_cfg.get("scheduled_sampling_warmup", 20))
+    if scheduled_sampling_max > 0 and is_main_process(rank):
+        print(f"Scheduled sampling enabled (max_p={scheduled_sampling_max}, warmup={scheduled_sampling_warmup} epochs)")
 
     # LR scheduler
     scheduler = _build_scheduler(optimizer, train_cfg, len(loader), epochs)
@@ -378,6 +498,11 @@ def main() -> None:
                 if is_main_process(rank):
                     print(f"Dataset size: {len(dataset):,} samples")
 
+        # KD iterator (recreated each epoch)
+        kd_iter = None
+        if kd_loader is not None:
+            kd_iter = iter(kd_loader)
+
         model.train()
         if sampler is not None:
             sampler.set_epoch(epoch)
@@ -395,7 +520,7 @@ def main() -> None:
 
             optimizer.zero_grad(set_to_none=True)
             with torch.cuda.amp.autocast(enabled=use_amp):
-                if use_ctc:
+                if use_ctc and not joint_ctc:
                     phone_logits, prosody_logits = model(src)
 
                     src_pad_mask = src == raw_model.src_vocab.pad_id
@@ -439,7 +564,10 @@ def main() -> None:
                     prosody_in = prosody[:, :-1]
                     prosody_out = prosody[:, 1:]
 
-                    phone_logits, prosody_logits = model(src, phones_in, prosody_in)
+                    if joint_ctc:
+                        phone_logits, prosody_logits, phone_ctc_logits, prosody_ctc_logits = model(src, phones_in, prosody_in)
+                    else:
+                        phone_logits, prosody_logits = model(src, phones_in, prosody_in)
 
                     phone_loss = phone_loss_fn(
                         phone_logits.reshape(-1, phone_logits.size(-1)),
@@ -451,6 +579,95 @@ def main() -> None:
                     )
 
                 loss = w_phone * phone_loss + w_prosody * prosody_loss
+
+                # R-Drop: forward again with different dropout mask, minimize KL divergence
+                if r_drop_alpha > 0 and not (use_ctc and not joint_ctc):
+                    if joint_ctc:
+                        phone_logits2, prosody_logits2, _, _ = model(src, phones_in, prosody_in)
+                    else:
+                        phone_logits2, prosody_logits2 = model(src, phones_in, prosody_in)
+
+                    phone_p = F.log_softmax(phone_logits.reshape(-1, phone_logits.size(-1)), dim=-1)
+                    phone_q = F.log_softmax(phone_logits2.reshape(-1, phone_logits2.size(-1)), dim=-1)
+                    prosody_p = F.log_softmax(prosody_logits.reshape(-1, prosody_logits.size(-1)), dim=-1)
+                    prosody_q = F.log_softmax(prosody_logits2.reshape(-1, prosody_logits2.size(-1)), dim=-1)
+
+                    kl_phone = (F.kl_div(phone_p, phone_q.exp(), reduction="batchmean") +
+                                F.kl_div(phone_q, phone_p.exp(), reduction="batchmean")) / 2
+                    kl_prosody = (F.kl_div(prosody_p, prosody_q.exp(), reduction="batchmean") +
+                                  F.kl_div(prosody_q, prosody_p.exp(), reduction="batchmean")) / 2
+
+                    loss = loss + r_drop_alpha * (kl_phone + kl_prosody)
+
+                # Add joint CTC loss
+                if joint_ctc and ctc_phone_loss_fn is not None:
+                    src_pad_mask = src == raw_model.src_vocab.pad_id
+                    input_lengths = (~src_pad_mask).sum(dim=1)
+
+                    phone_ctc_targets = []
+                    phone_ctc_target_lengths = []
+                    for i in range(phones.size(0)):
+                        toks = phones[i].tolist()
+                        toks = [t for t in toks if t not in (raw_model.phone_vocab.pad_id, raw_model.phone_vocab.bos_id, raw_model.phone_vocab.eos_id)]
+                        phone_ctc_targets.extend(toks)
+                        phone_ctc_target_lengths.append(len(toks))
+
+                    prosody_ctc_targets = []
+                    prosody_ctc_target_lengths = []
+                    for i in range(prosody.size(0)):
+                        toks = prosody[i].tolist()
+                        toks = [t for t in toks if t not in (raw_model.prosody_vocab.pad_id, raw_model.prosody_vocab.bos_id, raw_model.prosody_vocab.eos_id)]
+                        prosody_ctc_targets.extend(toks)
+                        prosody_ctc_target_lengths.append(len(toks))
+
+                    phone_ctc_log_probs = phone_ctc_logits.log_softmax(2).permute(1, 0, 2)
+                    prosody_ctc_log_probs = prosody_ctc_logits.log_softmax(2).permute(1, 0, 2)
+
+                    ctc_phone = ctc_phone_loss_fn(
+                        phone_ctc_log_probs,
+                        torch.tensor(phone_ctc_targets, dtype=torch.long, device=device),
+                        input_lengths,
+                        torch.tensor(phone_ctc_target_lengths, dtype=torch.long, device=device),
+                    )
+                    ctc_prosody = ctc_prosody_loss_fn(
+                        prosody_ctc_log_probs,
+                        torch.tensor(prosody_ctc_targets, dtype=torch.long, device=device),
+                        input_lengths,
+                        torch.tensor(prosody_ctc_target_lengths, dtype=torch.long, device=device),
+                    )
+                    loss = loss + w_ctc * (ctc_phone + ctc_prosody)
+
+                # Knowledge Distillation: blend with pseudo-label loss
+                if kd_iter is not None and kd_alpha > 0:
+                    try:
+                        kd_batch = next(kd_iter)
+                    except StopIteration:
+                        kd_iter = iter(kd_loader)
+                        kd_batch = next(kd_iter)
+
+                    kd_src = kd_batch["src"].to(device)
+                    kd_phones = kd_batch["phones"].to(device)
+                    kd_prosody = kd_batch["prosody"].to(device)
+                    kd_phones_in = kd_phones[:, :-1]
+                    kd_phones_out = kd_phones[:, 1:]
+                    kd_prosody_in = kd_prosody[:, :-1]
+                    kd_prosody_out = kd_prosody[:, 1:]
+
+                    if joint_ctc:
+                        kd_phone_logits, kd_prosody_logits, _, _ = model(kd_src, kd_phones_in, kd_prosody_in)
+                    else:
+                        kd_phone_logits, kd_prosody_logits = model(kd_src, kd_phones_in, kd_prosody_in)
+
+                    kd_phone_loss = phone_loss_fn(
+                        kd_phone_logits.reshape(-1, kd_phone_logits.size(-1)),
+                        kd_phones_out.reshape(-1),
+                    )
+                    kd_prosody_loss = prosody_loss_fn(
+                        kd_prosody_logits.reshape(-1, kd_prosody_logits.size(-1)),
+                        kd_prosody_out.reshape(-1),
+                    )
+                    kd_loss = w_phone * kd_phone_loss + w_prosody * kd_prosody_loss
+                    loss = (1.0 - kd_alpha) * loss + kd_alpha * kd_loss
 
             scaler.scale(loss).backward()
             if grad_clip > 0:
@@ -513,6 +730,7 @@ def main() -> None:
             val_loss, val_phone, val_prosody = _validate(
                 eval_model, val_loader, phone_loss_fn, prosody_loss_fn,
                 w_phone, w_prosody, device, use_amp, use_ctc,
+                joint_ctc=joint_ctc,
             )
             print(
                 f"epoch {epoch} val_loss {val_loss:.4f} "

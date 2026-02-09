@@ -1,6 +1,6 @@
-# Japanese G2P Improved v2 - Full improvement stack
-# Target: PER 2.5% or below, Prosody F1 0.93+
-# Size: ~26M params (FP16: 52MB, INT8: 20MB)
+# Japanese G2P - Improved v2 Architecture
+# Pre-LN + Shared Decoder + Deeper Encoder (6 layers) + Joint CTC
+# Target: WikiPron PER < 8.9%, ~22M params, ≤25M budget
 
 seed: 13
 device: auto
@@ -8,9 +8,9 @@ device: auto
 lang: ja
 
 data:
-  train_tsv: data/train/ja_train_300k.tsv
-  dev_tsv: data/eval/ja_dev.tsv
-  test_tsv: data/eval/ja_test.tsv
+  train_tsv: data/train/ja_sentence_train.tsv
+  dev_tsv: data/eval/ja_sentence_dev.tsv
+  test_tsv: data/eval/ja_sentence_test.tsv
   max_samples: 0
   num_workers: 4
   shuffle: true
@@ -23,54 +23,51 @@ vocab:
 model:
   d_model: 384
   nhead: 6
-  num_encoder_layers: 6
-  num_decoder_layers: 6
+  num_encoder_layers: 6     # 4→6 (deeper encoder)
+  num_decoder_layers: 4
   dim_feedforward: 1536
   dropout: 0.15
+  norm_first: true           # Pre-LN for training stability
+  shared_decoder: true       # Single decoder, dual heads (~9.5M savings)
+  joint_ctc: true            # Joint CTC/Attention for dual-mode inference
+  # conformer: false         # Enable later if needed (+1M/layer)
 
 train:
-  batch_size: 512
+  batch_size: 128            # Safe for 3x T4 (~7GB/GPU)
+  amp: true                  # FP16 mixed precision
   epochs: 100
-  lr: 1.0e-3
+  lr: 1.0e-3                # Linear scaling with batch_size=128
   weight_decay: 0.01
-  label_smoothing: 0.1
   grad_clip: 1.0
   max_steps: 0
-  amp: true
-
-  # Loss weights: prioritize phone accuracy over prosody
   loss_weights:
     phones: 1.0
-    prosody_or_stress: 0.3  # Reduced from 0.5
-
-  # Focal Loss for hard examples (kanji words)
+    prosody_or_stress: 0.3
+    ctc: 0.3                 # Joint CTC loss weight
   focal_loss:
     enabled: true
     gamma: 2.0
-
-  # Curriculum learning for Japanese
-  # Stage 1: kana only, Stage 2: + simple kanji, Stage 3: all
-  curriculum:
-    enabled: true
-    stage1_epochs: 30
-    stage2_epochs: 60
-
   log_every: 100
   save_dir: checkpoints/ja_improved_v2
   save_name: model.pt
-
   scheduler:
-    warmup_steps: 500
+    warmup_steps: 1000       # Scaled with batch_size=128
     min_lr: 1.0e-6
-
   early_stopping:
     patience: 15
     min_delta: 0.0
-
   wandb:
     enabled: true
     project: nn-g2p
-    name: ja_improved_v2
+    name: ja_improved_v2_train
 
 decode:
-  max_len: 128
+  max_len: 512
+  beam_size: 5
+  length_penalty: 1.0
+  max_len_ratio: 3.0
+  repetition_penalty: 1.2
+
+eval:
+  max_samples: 0             # Evaluate all samples
+  batch_size: 128

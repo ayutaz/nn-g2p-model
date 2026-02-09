@@ -1,0 +1,72 @@
+# Japanese G2P - Stage 2: Prosody Fine-tuning
+# Loads pretrained model from Stage 1 and fine-tunes prosody decoder only
+# Encoder and phone decoder are frozen to preserve PER performance
+
+seed: 13
+device: auto
+
+lang: ja
+
+data:
+  train_tsv: data/train/ja_sentence_train.tsv
+  dev_tsv: data/eval/ja_sentence_dev.tsv
+  test_tsv: data/eval/ja_sentence_test.tsv
+  max_samples: 0
+  num_workers: 4
+  shuffle: true
+
+vocab:
+  grapheme: configs/vocab/ja_grapheme.txt
+  phones: configs/vocab/ja_phones.txt
+  prosody_or_stress: configs/vocab/ja_prosody_or_stress.txt
+
+model:
+  d_model: 384
+  nhead: 6
+  num_encoder_layers: 4
+  num_decoder_layers: 4
+  dim_feedforward: 1536
+  dropout: 0.15
+
+train:
+  # Load Stage 1 checkpoint
+  resume_from: checkpoints/ja_sentence_focal/best_model.pt
+
+  # Freeze encoder and phone decoder for prosody-only fine-tuning
+  freeze_encoder: true
+  freeze_phone_decoder: true
+
+  batch_size: 128  # Increased from 64, leaves room for eval on same GPU
+  epochs: 30
+  lr: 1.0e-4  # Lower LR for fine-tuning (was 1e-3)
+  weight_decay: 0.01
+  label_smoothing: 0.1
+  grad_clip: 1.0
+  max_steps: 0
+  amp: true
+
+  # Prosody-focused loss weights
+  loss_weights:
+    phones: 0.0  # Phone decoder is frozen anyway
+    prosody_or_stress: 1.0  # Focus entirely on prosody
+
+  focal_loss:
+    enabled: true
+    gamma: 3.0  # Higher gamma to focus on harder samples
+
+  log_every: 100
+  save_dir: checkpoints/ja_sentence_focal_prosody
+  save_name: model.pt
+  scheduler:
+    warmup_steps: 250  # Shorter warmup for fine-tuning (adjusted for larger batch)
+    min_lr: 1.0e-6
+  early_stopping:
+    patience: 10
+    min_delta: 0.0
+  wandb:
+    enabled: true
+    project: nn-g2p
+    name: ja_sentence_focal_prosody_finetune
+
+decode:
+  max_len: 512

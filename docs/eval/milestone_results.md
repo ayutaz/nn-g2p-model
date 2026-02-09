@@ -1,0 +1,132 @@
+# マイルストーン別評価結果
+
+各Phaseの完了後に3ベンチマーク（WikiPron、SIGMORPHON 2021、ja_test）で評価を実施し、改善を定量的に確認する。
+
+## ベースライン (2026-02-06)
+
+### 変更内容
+- Stage 1: ja_sentence_focal.yaml (PER-focused, prosody_weight=0.3)
+- Stage 2: ja_sentence_focal_prosody_finetune.yaml (Prosody-focused)
+
+### 評価結果
+| ベンチマーク | PER | WER | Prosody F1 | 備考 |
+|-------------|-----|-----|------------|------|
+| WikiPron    | 15.70% | - | N/A | IPA正規化なし |
+| ja_test     | 0.41% | - | 0.802 | 文レベル評価 |
+
+---
+
+## Phase 2: Pre-LN + 共有Decoder + 6層Encoder + Joint CTC (2026-02-07)
+
+### 変更内容
+- アーキテクチャ: Pre-LN (`norm_first=True`)、共有decoder (`shared_decoder=True`)、encoder 4→6層、Joint CTC (`joint_ctc=True`, w_ctc=0.3)
+- パラメータ: 22M（旧モデルから共有decoderで~9.5M節約、encoder深化に再投資）
+- 学習: 3x T4 DDP, batch_size=128, lr=1e-3, AMP, Focal Loss (gamma=2.0)
+- config: `configs/train/ja_improved_v2.yaml`
+- 18 epoch完了（epoch 19で手動停止）、best model at epoch 18 (val_loss=0.0061)
+
+### 評価結果（beam=1 greedy decoding）
+| ベンチマーク | PER | WER | Prosody F1 | 備考 |
+|-------------|-----|-----|------------|------|
+| WikiPron (IPA正規化あり) | 12.91% | 59.34% | N/A | 26,251サンプル |
+| WikiPron (IPA正規化なし) | 13.91% | 61.40% | N/A | 26,251サンプル |
+| ja_test     | 0.65% | 16.78% | 0.691 | 10,000サンプル、文レベル評価 |
+
+### ベースラインとの比較
+| メトリクス | ベースライン (Stage 2) | v2 (Stage 1のみ) | 変化 |
+|-----------|----------------------|------------------|------|
+| WikiPron PER (正規化なし) | 15.70% | 13.91% | **-1.79pp (改善)** |
+| ja_test PER | 0.41% | 0.65% | +0.24pp (劣化) |
+| ja_test Prosody F1 | 0.802 | 0.691 | -0.111 (劣化) |
+
+### 考察
+- WikiPron PERは15.70%→13.91%と11.4%の相対改善。アーキテクチャ変更の効果あり
+- ja_test PER/Prosody F1の劣化はStage 1のみ（prosody_weight=0.3）のため想定内。Stage 2 prosody fine-tuningで回復見込み
+- 改善計画の目標WikiPron PER 7-9%には未到達。Phase 3（混合データ学習）が必要
+- beam=5ではさらに1-2%程度の改善が期待できるが、文レベルデータでのbeam searchは非常に遅い
+
+---
+
+## M1: 混合データ学習 (2026-02-08)
+
+### 変更内容
+- 文レベルデータ + WikiPron単語データの混合学習
+- config: `configs/train/ja_improved_v2_mixed.yaml`
+- 28 epoch完了、best model at epoch 28 (val_loss=0.0043)
+- 4x T4 DDP, batch_size=128, lr=1e-3, AMP, Focal Loss (gamma=2.0)
+
+### 評価結果（beam=1 greedy decoding）
+
+| ベンチマーク | PER | WER | Prosody F1 | 備考 |
+|-------------|-----|-----|------------|------|
+| WikiPron (IPA正規化あり) | 10.47% | - | N/A | 26,251サンプル |
+| WikiPron (IPA正規化なし) | 11.32% | - | N/A | 26,251サンプル |
+| ja_test | 0.37% | - | 0.773 | 10,000サンプル、文レベル評価 |
+
+### v2 Stage 1との比較
+
+| メトリクス | v2 Stage 1 | M1 Mixed | 変化 |
+|-----------|:----------:|:--------:|:----:|
+| WikiPron PER (IPA正規化あり) | 12.91% | **10.47%** | **-2.44pp (改善)** |
+| WikiPron PER (IPA正規化なし) | 13.91% | **11.32%** | **-2.59pp (改善)** |
+| ja_test PER | 0.65% | **0.37%** | **-0.28pp (改善)** |
+| ja_test Prosody F1 | 0.691 | **0.773** | **+0.082 (改善)** |
+
+### WikiPronエラー分析（IPA正規化あり, beam=1）
+
+総エラー: 20,001 / 190,969 ref phones
+- 挿入 2,569 (1.35%), 削除 8,905 (4.66%), 置換 8,527 (4.47%)
+
+| # | Confusion | 件数 | PER寄与 | 根本原因 |
+|---|-----------|------|---------|----------|
+| 1 | y → del | 8,386 | 4.39% | 拗音子音の予測失敗。refのky,ry等→正規化でk+y分解後、modelがkのみ出力しy欠落 |
+| 2 | o → u | 2,155 | 1.13% | 母音 /o/ vs /u/ の混同 |
+| 3 | e → i | 1,914 | 1.00% | 母音 /e/ vs /i/ の混同 |
+| 4 | eps → u | 1,784 | 0.93% | 余分な /u/ 挿入（母音添加） |
+| 5 | w → N | 1,299 | 0.68% | /w/ と撥音 /N/ の混同 |
+| 6 | n → N | 1,037 | 0.54% | /n/ と撥音 /N/ の混同 |
+
+### 考察
+- WikiPron PERは12.91%→10.47%と18.9%の相対改善。混合データ学習の効果が大きい
+- ja_test PER/Prosody F1も同時に改善。文レベルデータとの混合でバランスが取れた
+- 拗音子音の予測失敗が最大のボトルネック（PER寄与4.4%）。WikiPron固有のOOV単語での汎化が弱い
+- 目標WikiPron PER 8.9%にはあと1.57pt。M3-M4（ByT5教師＋疑似ラベル）で対応予定
+- Prosody F1は0.691→0.773に大幅改善。目標0.80にはM2（Prosody Fine-tuning）で対応
+
+---
+
+## M2: Prosody Fine-tuning (2026-02-09)
+
+### 変更内容
+- M1 best modelからprosody headのみfine-tuning（encoder + phone decoder凍結）
+- config: `configs/train/ja_improved_v2_prosody.yaml`
+- 30 epoch完了（early stopping未発動）、best model at epoch 25 (val_loss=0.0036)
+- 4x T4 DDP, batch_size=128, lr=1e-4, AMP, Focal Loss (gamma=3.0)
+- Trainable parameters: 9,544,080 / 22,089,788
+
+### 評価結果（beam=1 greedy decoding）
+
+| ベンチマーク | PER | WER | Prosody F1 | 備考 |
+|-------------|-----|-----|------------|------|
+| WikiPron (IPA正規化あり) | 10.54% | 55.27% | N/A | 26,251サンプル |
+| WikiPron (IPA正規化なし) | 11.39% | 57.51% | N/A | 26,251サンプル |
+| ja_test | 0.39% | 10.97% | 0.755 | 10,000サンプル、文レベル評価 |
+
+### M1との比較
+
+| メトリクス | M1 Mixed | M2 Prosody | 変化 |
+|-----------|:--------:|:----------:|:----:|
+| WikiPron PER (IPA正規化あり) | 10.47% | 10.54% | +0.07pp (微劣化) |
+| WikiPron PER (IPA正規化なし) | 11.32% | 11.39% | +0.07pp (微劣化) |
+| ja_test PER | 0.37% | 0.39% | +0.02pp (微劣化) |
+| ja_test Prosody F1 | 0.773 | 0.755 | -0.018 (劣化) |
+
+### 考察
+- Prosody F1が0.773→0.755と悪化。shared_decoderアーキテクチャでprosody headのみの凍結fine-tuningは効果がなかった
+- PERも微劣化（10.47%→10.54%）。encoder凍結によりphone性能も若干低下
+- **結論**: M2アプローチは不採用。M1モデルをベースに次のステップ（M3 ByT5教師学習）に進む
+- Prosody F1の目標0.80到達にはアーキテクチャ変更やデータ拡張が別途必要
+
+---
+
+(各Phase後に追記)

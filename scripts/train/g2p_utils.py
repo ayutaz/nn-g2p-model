@@ -251,6 +251,62 @@ class G2PDataset(Dataset):
         return self.samples[idx]
 
 
+class MixedG2PDataset(Dataset):
+    """Mixed word-level + sentence-level dataset for domain adaptation.
+
+    Samples from both datasets with a configurable word_ratio to reduce
+    domain mismatch between word-level evaluation and sentence-level training.
+
+    Args:
+        word_path: Path to word-level TSV
+        sentence_path: Path to sentence-level TSV
+        lang: Language code
+        word_ratio: Fraction of samples drawn from word dataset (0.0-1.0)
+        max_samples: Maximum total samples (0 = no limit)
+    """
+
+    def __init__(
+        self,
+        word_path: str,
+        sentence_path: str,
+        lang: str,
+        word_ratio: float = 0.3,
+        max_samples: int = 0,
+    ) -> None:
+        self.word_ds = G2PDataset(word_path, lang=lang)
+        self.sentence_ds = G2PDataset(sentence_path, lang=lang)
+        self.word_ratio = word_ratio
+
+        # Build interleaved index
+        n_word = len(self.word_ds)
+        n_sentence = len(self.sentence_ds)
+        total = n_word + n_sentence
+        if max_samples and max_samples < total:
+            total = max_samples
+
+        self._indices: List[Tuple[str, int]] = []
+        w_count = int(total * word_ratio)
+        s_count = total - w_count
+
+        # Sample indices (with wrap-around if needed)
+        for i in range(min(w_count, n_word)):
+            self._indices.append(("word", i))
+        for i in range(min(s_count, n_sentence)):
+            self._indices.append(("sentence", i))
+
+        # Shuffle the combined indices
+        random.shuffle(self._indices)
+
+    def __len__(self) -> int:
+        return len(self._indices)
+
+    def __getitem__(self, idx: int) -> Sample:
+        source, i = self._indices[idx]
+        if source == "word":
+            return self.word_ds[i]
+        return self.sentence_ds[i]
+
+
 class CurriculumScheduler:
     """
     Curriculum learning scheduler for G2P training.
@@ -359,8 +415,32 @@ class PositionalEncoding(nn.Module):
         return self.dropout(x)
 
 
+class ConformerConvModule(nn.Module):
+    """Conformer-style depthwise separable convolution module."""
+
+    def __init__(self, d_model: int, conv_kernel: int = 31, dropout: float = 0.1):
+        super().__init__()
+        self.layer_norm = nn.LayerNorm(d_model)
+        self.conv = nn.Sequential(
+            nn.Conv1d(d_model, d_model, conv_kernel,
+                      padding=conv_kernel // 2, groups=d_model),
+            nn.GELU(),
+            nn.Conv1d(d_model, d_model, 1),
+            nn.Dropout(dropout),
+        )
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        # x: (batch, seq_len, d_model)
+        residual = x
+        x = self.layer_norm(x)
+        x = x.transpose(1, 2)  # (batch, d_model, seq_len)
+        x = self.conv(x)
+        x = x.transpose(1, 2)  # (batch, seq_len, d_model)
+        return residual + x
+
+
 class G2PModel(nn.Module):
-    """G2P Transformer model using standard PyTorch nn.Transformer components."""
+    """G2P Transformer model with support for Pre-LN, shared decoder, Conformer, and joint CTC."""
 
     def __init__(
         self,
@@ -375,14 +455,22 @@ class G2PModel(nn.Module):
         dropout: float = 0.1,
         use_rope: bool = False,  # Ignored, kept for config compatibility
         use_ctc: bool = False,
+        norm_first: bool = False,
+        shared_decoder: bool = False,
+        conformer: bool = False,
+        conformer_kernel: int = 31,
+        joint_ctc: bool = False,
     ) -> None:
         super().__init__()
         self.src_vocab = src_vocab
         self.phone_vocab = phone_vocab
         self.prosody_vocab = prosody_vocab
         self.use_ctc = use_ctc
+        self.shared_decoder = shared_decoder
+        self.joint_ctc = joint_ctc
         self.d_model = d_model
 
+        # Encoder
         self.src_embed = nn.Embedding(len(src_vocab.tokens), d_model, padding_idx=src_vocab.pad_id)
         self.src_pos = PositionalEncoding(d_model, dropout=dropout)
 
@@ -392,48 +480,115 @@ class G2PModel(nn.Module):
             dim_feedforward=dim_feedforward,
             dropout=dropout,
             batch_first=True,
+            norm_first=norm_first,
         )
         self.encoder = nn.TransformerEncoder(
             enc_layer, num_layers=num_encoder_layers, enable_nested_tensor=False
         )
+        if norm_first:
+            self.encoder_final_norm = nn.LayerNorm(d_model)
+        else:
+            self.encoder_final_norm = None
 
-        if use_ctc:
+        # Optional Conformer convolution modules (one per encoder layer)
+        self.conformer_modules = None
+        if conformer:
+            self.conformer_modules = nn.ModuleList([
+                ConformerConvModule(d_model, conv_kernel=conformer_kernel, dropout=dropout)
+                for _ in range(num_encoder_layers)
+            ])
+
+        # CTC-only mode (no decoder)
+        if use_ctc and not joint_ctc:
             self.phone_ctc_head = nn.Linear(d_model, len(phone_vocab.tokens))
             self.prosody_ctc_head = nn.Linear(d_model, len(prosody_vocab.tokens))
         else:
-            dec_layer_phone = nn.TransformerDecoderLayer(
-                d_model=d_model,
-                nhead=nhead,
-                dim_feedforward=dim_feedforward,
-                dropout=dropout,
-                batch_first=True,
-            )
-            self.phone_embed = nn.Embedding(
-                len(phone_vocab.tokens), d_model, padding_idx=phone_vocab.pad_id
-            )
-            self.phone_pos = PositionalEncoding(d_model, dropout=dropout)
-            self.phone_decoder = nn.TransformerDecoder(dec_layer_phone, num_layers=num_decoder_layers)
-            self.phone_out = nn.Linear(d_model, len(phone_vocab.tokens))
+            # Joint CTC + Attention: add CTC heads alongside decoder
+            if joint_ctc:
+                self.phone_ctc_head = nn.Linear(d_model, len(phone_vocab.tokens))
+                self.prosody_ctc_head = nn.Linear(d_model, len(prosody_vocab.tokens))
 
-            dec_layer_prosody = nn.TransformerDecoderLayer(
-                d_model=d_model,
-                nhead=nhead,
-                dim_feedforward=dim_feedforward,
-                dropout=dropout,
-                batch_first=True,
-            )
-            self.prosody_embed = nn.Embedding(
-                len(prosody_vocab.tokens), d_model, padding_idx=prosody_vocab.pad_id
-            )
-            self.prosody_pos = PositionalEncoding(d_model, dropout=dropout)
-            self.prosody_decoder = nn.TransformerDecoder(
-                dec_layer_prosody, num_layers=num_decoder_layers
-            )
-            self.prosody_out = nn.Linear(d_model, len(prosody_vocab.tokens))
+            # Shared decoder: single decoder with stream-specific heads
+            if shared_decoder:
+                dec_layer = nn.TransformerDecoderLayer(
+                    d_model=d_model,
+                    nhead=nhead,
+                    dim_feedforward=dim_feedforward,
+                    dropout=dropout,
+                    batch_first=True,
+                    norm_first=norm_first,
+                )
+                self.shared_dec = nn.TransformerDecoder(
+                    dec_layer, num_layers=num_decoder_layers
+                )
+                if norm_first:
+                    self.decoder_final_norm = nn.LayerNorm(d_model)
+                else:
+                    self.decoder_final_norm = None
+
+                # Stream-specific components
+                self.phone_embed = nn.Embedding(
+                    len(phone_vocab.tokens), d_model, padding_idx=phone_vocab.pad_id
+                )
+                self.phone_pos = PositionalEncoding(d_model, dropout=dropout)
+                self.phone_head_norm = nn.LayerNorm(d_model)
+                self.phone_out = nn.Linear(d_model, len(phone_vocab.tokens))
+
+                self.prosody_embed = nn.Embedding(
+                    len(prosody_vocab.tokens), d_model, padding_idx=prosody_vocab.pad_id
+                )
+                self.prosody_pos = PositionalEncoding(d_model, dropout=dropout)
+                self.prosody_head_norm = nn.LayerNorm(d_model)
+                self.prosody_out = nn.Linear(d_model, len(prosody_vocab.tokens))
+            else:
+                # Dual decoder (original architecture)
+                dec_layer_phone = nn.TransformerDecoderLayer(
+                    d_model=d_model,
+                    nhead=nhead,
+                    dim_feedforward=dim_feedforward,
+                    dropout=dropout,
+                    batch_first=True,
+                    norm_first=norm_first,
+                )
+                self.phone_embed = nn.Embedding(
+                    len(phone_vocab.tokens), d_model, padding_idx=phone_vocab.pad_id
+                )
+                self.phone_pos = PositionalEncoding(d_model, dropout=dropout)
+                self.phone_decoder = nn.TransformerDecoder(dec_layer_phone, num_layers=num_decoder_layers)
+                self.phone_out = nn.Linear(d_model, len(phone_vocab.tokens))
+
+                dec_layer_prosody = nn.TransformerDecoderLayer(
+                    d_model=d_model,
+                    nhead=nhead,
+                    dim_feedforward=dim_feedforward,
+                    dropout=dropout,
+                    batch_first=True,
+                    norm_first=norm_first,
+                )
+                self.prosody_embed = nn.Embedding(
+                    len(prosody_vocab.tokens), d_model, padding_idx=prosody_vocab.pad_id
+                )
+                self.prosody_pos = PositionalEncoding(d_model, dropout=dropout)
+                self.prosody_decoder = nn.TransformerDecoder(
+                    dec_layer_prosody, num_layers=num_decoder_layers
+                )
+                self.prosody_out = nn.Linear(d_model, len(prosody_vocab.tokens))
 
     def encode(self, src: torch.Tensor, src_key_padding_mask: torch.Tensor) -> torch.Tensor:
         src_emb = self.src_pos(self.src_embed(src))
-        return self.encoder(src_emb, src_key_padding_mask=src_key_padding_mask)
+
+        if self.conformer_modules is not None:
+            # Interleave transformer layers with conformer conv modules
+            x = src_emb
+            for layer, conv in zip(self.encoder.layers, self.conformer_modules):
+                x = layer(x, src_key_padding_mask=src_key_padding_mask)
+                x = conv(x)
+        else:
+            x = self.encoder(src_emb, src_key_padding_mask=src_key_padding_mask)
+
+        if self.encoder_final_norm is not None:
+            x = self.encoder_final_norm(x)
+        return x
 
     def decode_phones(
         self,
@@ -441,17 +596,28 @@ class G2PModel(nn.Module):
         memory: torch.Tensor,
         src_key_padding_mask: torch.Tensor,
     ) -> torch.Tensor:
-        if self.use_ctc:
-            raise RuntimeError("decode_phones not available in CTC mode")
+        if self.use_ctc and not self.joint_ctc:
+            raise RuntimeError("decode_phones not available in CTC-only mode")
         tgt_mask = generate_square_subsequent_mask(tgt.size(1), tgt.device)
         tgt_emb = self.phone_pos(self.phone_embed(tgt))
-        out = self.phone_decoder(
-            tgt_emb,
-            memory,
-            tgt_mask=tgt_mask,
-            tgt_key_padding_mask=(tgt == self.phone_vocab.pad_id),
-            memory_key_padding_mask=src_key_padding_mask,
-        )
+
+        if self.shared_decoder:
+            out = self.shared_dec(
+                tgt_emb, memory,
+                tgt_mask=tgt_mask,
+                tgt_key_padding_mask=(tgt == self.phone_vocab.pad_id),
+                memory_key_padding_mask=src_key_padding_mask,
+            )
+            if self.decoder_final_norm is not None:
+                out = self.decoder_final_norm(out)
+            out = self.phone_head_norm(out)
+        else:
+            out = self.phone_decoder(
+                tgt_emb, memory,
+                tgt_mask=tgt_mask,
+                tgt_key_padding_mask=(tgt == self.phone_vocab.pad_id),
+                memory_key_padding_mask=src_key_padding_mask,
+            )
         return self.phone_out(out)
 
     def decode_prosody(
@@ -460,17 +626,28 @@ class G2PModel(nn.Module):
         memory: torch.Tensor,
         src_key_padding_mask: torch.Tensor,
     ) -> torch.Tensor:
-        if self.use_ctc:
-            raise RuntimeError("decode_prosody not available in CTC mode")
+        if self.use_ctc and not self.joint_ctc:
+            raise RuntimeError("decode_prosody not available in CTC-only mode")
         tgt_mask = generate_square_subsequent_mask(tgt.size(1), tgt.device)
         tgt_emb = self.prosody_pos(self.prosody_embed(tgt))
-        out = self.prosody_decoder(
-            tgt_emb,
-            memory,
-            tgt_mask=tgt_mask,
-            tgt_key_padding_mask=(tgt == self.prosody_vocab.pad_id),
-            memory_key_padding_mask=src_key_padding_mask,
-        )
+
+        if self.shared_decoder:
+            out = self.shared_dec(
+                tgt_emb, memory,
+                tgt_mask=tgt_mask,
+                tgt_key_padding_mask=(tgt == self.prosody_vocab.pad_id),
+                memory_key_padding_mask=src_key_padding_mask,
+            )
+            if self.decoder_final_norm is not None:
+                out = self.decoder_final_norm(out)
+            out = self.prosody_head_norm(out)
+        else:
+            out = self.prosody_decoder(
+                tgt_emb, memory,
+                tgt_mask=tgt_mask,
+                tgt_key_padding_mask=(tgt == self.prosody_vocab.pad_id),
+                memory_key_padding_mask=src_key_padding_mask,
+            )
         return self.prosody_out(out)
 
     def forward(
@@ -478,14 +655,24 @@ class G2PModel(nn.Module):
         src: torch.Tensor,
         phones_in: Optional[torch.Tensor] = None,
         prosody_in: Optional[torch.Tensor] = None,
-    ) -> Tuple[torch.Tensor, torch.Tensor]:
+    ) -> Tuple[torch.Tensor, ...]:
         src_key_padding_mask = src == self.src_vocab.pad_id
         memory = self.encode(src, src_key_padding_mask)
 
-        if self.use_ctc:
+        if self.use_ctc and not self.joint_ctc:
             phone_logits = self.phone_ctc_head(memory)
             prosody_logits = self.prosody_ctc_head(memory)
             return phone_logits, prosody_logits
+
+        if self.joint_ctc:
+            phone_ctc_logits = self.phone_ctc_head(memory)
+            prosody_ctc_logits = self.prosody_ctc_head(memory)
+            if phones_in is None:
+                # CTC-only inference
+                return phone_ctc_logits, prosody_ctc_logits
+            phone_logits = self.decode_phones(phones_in, memory, src_key_padding_mask)
+            prosody_logits = self.decode_prosody(prosody_in, memory, src_key_padding_mask)
+            return phone_logits, prosody_logits, phone_ctc_logits, prosody_ctc_logits
 
         phone_logits = self.decode_phones(phones_in, memory, src_key_padding_mask)
         prosody_logits = self.decode_prosody(prosody_in, memory, src_key_padding_mask)
@@ -534,27 +721,141 @@ def greedy_decode_with_memory(
     eos_id: int,
     max_len: int,
     stream: str,
+    max_len_ratio: float = 0.0,
+    repetition_penalty: float = 1.0,
 ) -> torch.Tensor:
-    """Greedy decode using pre-computed encoder memory."""
+    """Greedy decode using pre-computed encoder memory.
+
+    Args:
+        max_len_ratio: If > 0, effective max_len = min(max_len, src_len * ratio + 5)
+        repetition_penalty: If > 1.0, penalize already-generated tokens in logits
+    """
     batch_size = memory.size(0)
     device = memory.device
+
+    # Apply length ratio constraint
+    effective_max_len = max_len
+    if max_len_ratio > 0:
+        src_len = (~src_key_padding_mask).sum(dim=1).max().item()
+        effective_max_len = min(max_len, int(src_len * max_len_ratio + 5))
+
     ys = torch.full((batch_size, 1), bos_id, dtype=torch.long, device=device)
     finished = torch.zeros(batch_size, dtype=torch.bool, device=device)
-    for _ in range(max_len):
+    for _ in range(effective_max_len):
         if stream == "phones":
             logits = model.decode_phones(ys, memory, src_key_padding_mask)
         elif stream == "prosody":
             logits = model.decode_prosody(ys, memory, src_key_padding_mask)
         else:
             raise ValueError(f"Unknown stream: {stream}")
-        next_token = logits[:, -1, :].argmax(-1)
-        # Mask finished sequences to keep generating eos_id
+        next_logits = logits[:, -1, :]  # (batch, vocab)
+
+        # Apply repetition penalty
+        if repetition_penalty > 1.0:
+            for b in range(batch_size):
+                if not finished[b]:
+                    prev_tokens = ys[b].unique()
+                    next_logits[b, prev_tokens] /= repetition_penalty
+
+        next_token = next_logits.argmax(-1)
         next_token = torch.where(finished, torch.full_like(next_token, eos_id), next_token)
         ys = torch.cat([ys, next_token[:, None]], dim=1)
         finished |= next_token == eos_id
         if finished.all():
             break
     return ys
+
+
+def beam_search_decode_with_memory(
+    model: G2PModel,
+    memory: torch.Tensor,
+    src_key_padding_mask: torch.Tensor,
+    bos_id: int,
+    eos_id: int,
+    max_len: int,
+    stream: str,
+    beam_size: int = 5,
+    length_penalty: float = 1.0,
+    max_len_ratio: float = 3.0,
+) -> torch.Tensor:
+    """Beam search decode using pre-computed encoder memory.
+
+    Returns tensor of shape (batch, seq_len) with best hypothesis for each sample.
+    """
+    batch_size = memory.size(0)
+    device = memory.device
+
+    # Apply length ratio constraint
+    effective_max_len = max_len
+    if max_len_ratio > 0:
+        src_len = (~src_key_padding_mask).sum(dim=1).max().item()
+        effective_max_len = min(max_len, int(src_len * max_len_ratio + 5))
+
+    all_best: List[List[int]] = []
+
+    for b in range(batch_size):
+        # Extract single-sample memory: (1, src_len, d_model)
+        mem_b = memory[b:b+1]
+        mask_b = src_key_padding_mask[b:b+1]
+
+        # Each hypothesis: (log_prob, token_list)
+        hypotheses = [(0.0, [bos_id])]
+        completed = []
+
+        for step in range(effective_max_len):
+            candidates = []
+            for score, tokens in hypotheses:
+                if tokens[-1] == eos_id:
+                    completed.append((score, tokens))
+                    continue
+
+                tgt = torch.tensor([tokens], dtype=torch.long, device=device)
+                if stream == "phones":
+                    logits = model.decode_phones(tgt, mem_b, mask_b)
+                else:
+                    logits = model.decode_prosody(tgt, mem_b, mask_b)
+
+                log_probs = torch.log_softmax(logits[0, -1, :], dim=-1)
+                topk_log_probs, topk_ids = log_probs.topk(beam_size)
+
+                for k in range(beam_size):
+                    new_score = score + topk_log_probs[k].item()
+                    new_tokens = tokens + [topk_ids[k].item()]
+                    candidates.append((new_score, new_tokens))
+
+            if not candidates:
+                break
+
+            # Score with length penalty
+            def _score(item):
+                s, toks = item
+                length = len(toks) - 1  # Exclude BOS
+                return s / (length ** length_penalty) if length > 0 else s
+
+            candidates.sort(key=_score, reverse=True)
+            hypotheses = candidates[:beam_size]
+
+            # Early termination if all beams ended
+            if all(h[-1] == eos_id for _, h in hypotheses):
+                completed.extend(hypotheses)
+                break
+
+        # Add remaining hypotheses
+        completed.extend(hypotheses)
+
+        # Select best
+        if completed:
+            best = max(completed, key=lambda x: x[0] / max(len(x[1]) - 1, 1) ** length_penalty)
+            all_best.append(best[1])
+        else:
+            all_best.append([bos_id, eos_id])
+
+    # Pad to same length
+    max_out_len = max(len(seq) for seq in all_best)
+    result = torch.full((batch_size, max_out_len), eos_id, dtype=torch.long, device=device)
+    for i, seq in enumerate(all_best):
+        result[i, :len(seq)] = torch.tensor(seq, dtype=torch.long, device=device)
+    return result
 
 
 def resolve_device(device_str: str | None = None) -> torch.device:

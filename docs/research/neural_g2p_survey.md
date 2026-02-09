@@ -17,6 +17,7 @@
 
 ## 2. 本モデルの現状（比較基準）
 
+### 旧アーキテクチャ（ベースライン, 2-Stage学習済み）
 | ベンチマーク | 性能 | 備考 |
 |-------------|------|------|
 | 文レベル PER | 0.41% | ※データリーク64.7%あり、真の汎化性能は不明 |
@@ -24,6 +25,14 @@
 | SIGMORPHON 2021 WER | 58.80% | ベースライン5.20%との差が大きい |
 | ja_test PER（単語レベル） | 46.66% | 漢字読み曖昧性、文脈不足 |
 | Prosody F1 | 0.802 | MARINE公開版同等 |
+
+### v2アーキテクチャ（Pre-LN+共有Decoder+6層Encoder+Joint CTC, Stage 1のみ）
+| ベンチマーク | 性能 | 備考 |
+|-------------|------|------|
+| WikiPron PER (IPA正規化あり) | **12.91%** | beam=1, 旧15.70%から改善 |
+| WikiPron PER (IPA正規化なし) | **13.91%** | beam=1 |
+| 文レベル PER | 0.65% | beam=1, Stage 2未実施 |
+| Prosody F1 | 0.691 | Stage 2 prosody fine-tuning未実施 |
 
 ---
 
@@ -184,7 +193,8 @@
 | **CharsiuG2P** | PER 8.9% (100言語平均) | o | o | △（精度低い） |
 | **DeepPhonemizer** | SOTA comparable | o | o | △（要自前学習） |
 | **transphone** | PER 13% (教師あり) | o | o | o（精度不明） |
-| **本モデル** | WikiPron PER 15.70% | - | - | o |
+| **本モデル v2** | WikiPron PER 12.91% | - | - | o |
+| 本モデル (旧) | WikiPron PER 15.70% | - | - | o |
 | **GBERT** | SIGMORPHON改善 | x | o | x（要自前学習） |
 
 ---

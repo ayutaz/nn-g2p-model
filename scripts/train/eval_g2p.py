@@ -11,11 +11,15 @@ from torch.utils.data import DataLoader
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 sys.path.append(SCRIPT_DIR)
+# Also add scripts/data for normalize_ipa
+DATA_SCRIPT_DIR = os.path.join(os.path.dirname(SCRIPT_DIR), "data")
+sys.path.append(DATA_SCRIPT_DIR)
 
 from g2p_utils import (  # noqa: E402
     G2PDataset,
     G2PModel,
     Vocab,
+    beam_search_decode_with_memory,
     cleanup_distributed,
     compute_alignment_stats,
     compute_length_stratified_per,
@@ -32,6 +36,7 @@ from g2p_utils import (  # noqa: E402
     make_collate_fn,
     resolve_device,
 )
+from normalize_ipa import normalize_phones  # noqa: E402
 
 
 def _load_config(path: str) -> Dict[str, Any]:
@@ -72,6 +77,10 @@ def main() -> None:
     ap.add_argument("--wandb", action="store_true", help="Log metrics to wandb")
     ap.add_argument("--detailed", action="store_true",
                     help="Print extended metrics (edit breakdown, confusion matrix, etc.)")
+    ap.add_argument("--normalize-ipa", action="store_true",
+                    help="Apply IPA normalization to ref/hyp before scoring")
+    ap.add_argument("--beam-size", type=int, default=0,
+                    help="Override decode.beam_size from config (0 = use config)")
     args = ap.parse_args()
 
     config = _load_config(args.config)
@@ -111,6 +120,12 @@ def main() -> None:
         cleanup_distributed()
         return
 
+    norm_first = bool(model_cfg.get("norm_first", False))
+    shared_decoder = bool(model_cfg.get("shared_decoder", False))
+    conformer = bool(model_cfg.get("conformer", False))
+    conformer_kernel = int(model_cfg.get("conformer_kernel", 31))
+    joint_ctc = bool(model_cfg.get("joint_ctc", False))
+
     model = G2PModel(
         src_vocab,
         phone_vocab,
@@ -123,6 +138,11 @@ def main() -> None:
         dropout=float(model_cfg.get("dropout", 0.1)),
         use_rope=use_rope,
         use_ctc=use_ctc,
+        norm_first=norm_first,
+        shared_decoder=shared_decoder,
+        conformer=conformer,
+        conformer_kernel=conformer_kernel,
+        joint_ctc=joint_ctc,
     ).to(device)
 
     ckpt = torch.load(args.checkpoint, map_location=device)
@@ -130,6 +150,10 @@ def main() -> None:
     model.eval()
 
     max_len = int(decode_cfg.get("max_len", 128))
+    beam_size = int(args.beam_size or decode_cfg.get("beam_size", 1))
+    length_penalty = float(decode_cfg.get("length_penalty", 1.0))
+    max_len_ratio = float(decode_cfg.get("max_len_ratio", 0.0))
+    repetition_penalty = float(decode_cfg.get("repetition_penalty", 1.0))
 
     use_wandb = False
     wandb_run = None
@@ -165,7 +189,7 @@ def main() -> None:
             src = batch["src"].to(device)
             src_key_padding_mask = src == src_vocab.pad_id
 
-            if use_ctc:
+            if use_ctc and not joint_ctc:
                 phone_logits, prosody_logits = model(src)
                 phone_decoded_ids = ctc_greedy_decode(phone_logits, phone_blank_id)
                 prosody_decoded_ids = ctc_greedy_decode(prosody_logits, prosody_blank_id)
@@ -196,24 +220,32 @@ def main() -> None:
                 # Encode once, reuse memory for both phone and prosody decoding
                 memory = model.encode(src, src_key_padding_mask)
 
-                phone_pred_ids = greedy_decode_with_memory(
-                    model,
-                    memory,
-                    src_key_padding_mask,
-                    phone_vocab.bos_id,
-                    phone_vocab.eos_id,
-                    max_len,
-                    stream="phones",
-                )
-                prosody_pred_ids = greedy_decode_with_memory(
-                    model,
-                    memory,
-                    src_key_padding_mask,
-                    prosody_vocab.bos_id,
-                    prosody_vocab.eos_id,
-                    max_len,
-                    stream="prosody",
-                )
+                if beam_size > 1:
+                    phone_pred_ids = beam_search_decode_with_memory(
+                        model, memory, src_key_padding_mask,
+                        phone_vocab.bos_id, phone_vocab.eos_id, max_len,
+                        stream="phones", beam_size=beam_size,
+                        length_penalty=length_penalty, max_len_ratio=max_len_ratio,
+                    )
+                    prosody_pred_ids = beam_search_decode_with_memory(
+                        model, memory, src_key_padding_mask,
+                        prosody_vocab.bos_id, prosody_vocab.eos_id, max_len,
+                        stream="prosody", beam_size=beam_size,
+                        length_penalty=length_penalty, max_len_ratio=max_len_ratio,
+                    )
+                else:
+                    phone_pred_ids = greedy_decode_with_memory(
+                        model, memory, src_key_padding_mask,
+                        phone_vocab.bos_id, phone_vocab.eos_id, max_len,
+                        stream="phones", max_len_ratio=max_len_ratio,
+                        repetition_penalty=repetition_penalty,
+                    )
+                    prosody_pred_ids = greedy_decode_with_memory(
+                        model, memory, src_key_padding_mask,
+                        prosody_vocab.bos_id, prosody_vocab.eos_id, max_len,
+                        stream="prosody", max_len_ratio=max_len_ratio,
+                        repetition_penalty=repetition_penalty,
+                    )
 
                 for i in range(src.size(0)):
                     phone_tokens = phone_vocab.decode(phone_pred_ids[i].tolist())
@@ -239,6 +271,12 @@ def main() -> None:
                             "is_oov": batch["is_oov"][i],
                         }
                     )
+
+    # Apply IPA normalization if requested
+    if args.normalize_ipa:
+        print("Applying IPA normalization to ref and hyp...")
+        ref_phones = [normalize_phones(p) for p in ref_phones]
+        hyp_phones = [normalize_phones(p) for p in hyp_phones]
 
     per, per_dist, per_len = compute_per(ref_phones, hyp_phones)
     print(f"PER: {per:.6f} ({per_dist}/{per_len})")
