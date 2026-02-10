@@ -5,24 +5,34 @@ Fine-tune ByT5-small as a teacher model for G2P knowledge distillation.
 The teacher model is used only during training to generate soft labels
 and pseudo-labels. It is NOT deployed to mobile (no size constraint).
 
-Usage:
+Usage (single GPU):
     python scripts/train/train_teacher.py \
         --train-tsv data/train/ja_sentence_train.tsv \
         --dev-tsv data/eval/ja_sentence_dev.tsv \
         --output-dir checkpoints/teacher_byt5 \
-        --epochs 10 --batch-size 32
+        --epochs 10 --batch-size 8
+
+Usage (multi-GPU via torchrun):
+    torchrun --nproc_per_node=4 scripts/train/train_teacher.py \
+        --train-tsv data/train/ja_sentence_train.tsv \
+        --dev-tsv data/eval/ja_sentence_dev.tsv \
+        --output-dir checkpoints/teacher_byt5 \
+        --epochs 10 --batch-size 8
 
 Requirements:
-    pip install transformers
+    pip install transformers wandb
 """
 import argparse
 import csv
 import os
 import sys
-from typing import Dict, List, Optional
+from typing import Dict, List
 
 import torch
+import torch.distributed as dist
+from torch.nn.parallel import DistributedDataParallel as DDP
 from torch.utils.data import DataLoader, Dataset
+from torch.utils.data.distributed import DistributedSampler
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 sys.path.append(SCRIPT_DIR)
@@ -52,6 +62,10 @@ class G2PTeacherDataset(Dataset):
         return self.samples[idx]
 
 
+def is_main_process(rank: int) -> bool:
+    return rank <= 0
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description="Fine-tune ByT5 teacher for G2P")
     ap.add_argument("--train-tsv", required=True)
@@ -66,10 +80,48 @@ def main() -> None:
     ap.add_argument("--max-input-len", type=int, default=256)
     ap.add_argument("--max-target-len", type=int, default=512)
     ap.add_argument("--device", default="auto")
+    ap.add_argument("--log-every", type=int, default=100)
+    ap.add_argument("--wandb-project", default="nn-g2p")
+    ap.add_argument("--wandb-name", default="teacher_byt5")
     args = ap.parse_args()
 
     load_env()
     set_seed(42)
+
+    # DDP setup
+    dist_enabled = "WORLD_SIZE" in os.environ and int(os.environ["WORLD_SIZE"]) > 1
+    rank = -1
+    local_rank = 0
+    world_size = 1
+
+    if dist_enabled:
+        dist.init_process_group(backend="nccl")
+        rank = dist.get_rank()
+        local_rank = int(os.environ.get("LOCAL_RANK", 0))
+        world_size = dist.get_world_size()
+        torch.cuda.set_device(local_rank)
+
+    # wandb is required
+    import wandb
+    if not os.environ.get("WANDB_API_KEY"):
+        print("Error: WANDB_API_KEY is not set. wandb is required for training.")
+        sys.exit(1)
+
+    if is_main_process(rank):
+        wandb.init(
+            project=args.wandb_project,
+            name=args.wandb_name,
+            config={
+                "model_name": args.model_name,
+                "epochs": args.epochs,
+                "batch_size": args.batch_size,
+                "lr": args.lr,
+                "max_samples": args.max_samples,
+                "max_input_len": args.max_input_len,
+                "max_target_len": args.max_target_len,
+                "world_size": world_size,
+            },
+        )
 
     try:
         from transformers import AutoTokenizer, T5ForConditionalGeneration
@@ -77,19 +129,27 @@ def main() -> None:
         print("Error: `transformers` package required. Install with: pip install transformers")
         sys.exit(1)
 
-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    if args.device and args.device != "auto":
+    if dist_enabled:
+        device = torch.device(f"cuda:{local_rank}")
+    elif args.device and args.device != "auto":
         device = torch.device(args.device)
+    else:
+        device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
-    print(f"Loading model: {args.model_name}")
+    if is_main_process(rank):
+        print(f"Loading model: {args.model_name}")
+        if dist_enabled:
+            print(f"DDP enabled: {world_size} GPUs")
     tokenizer = AutoTokenizer.from_pretrained(args.model_name)
     model = T5ForConditionalGeneration.from_pretrained(args.model_name).to(device)
 
-    param_count = sum(p.numel() for p in model.parameters())
-    print(f"Teacher model parameters: {param_count:,}")
+    if is_main_process(rank):
+        param_count = sum(p.numel() for p in model.parameters())
+        print(f"Teacher model parameters: {param_count:,}")
 
     train_ds = G2PTeacherDataset(args.train_tsv, max_samples=args.max_samples)
-    print(f"Training samples: {len(train_ds):,}")
+    if is_main_process(rank):
+        print(f"Training samples: {len(train_ds):,}")
 
     def collate_fn(batch):
         inputs = [s["input"] for s in batch]
@@ -106,27 +166,43 @@ def main() -> None:
             "labels": labels,
         }
 
-    loader = DataLoader(train_ds, batch_size=args.batch_size, shuffle=True,
-                        num_workers=4, collate_fn=collate_fn)
+    sampler = None
+    shuffle = True
+    if dist_enabled:
+        sampler = DistributedSampler(train_ds, num_replicas=world_size, rank=rank, shuffle=True)
+        shuffle = False
+
+    loader = DataLoader(train_ds, batch_size=args.batch_size, shuffle=shuffle,
+                        sampler=sampler, num_workers=4, collate_fn=collate_fn)
+
+    # Wrap model with DDP
+    if dist_enabled:
+        model = DDP(model, device_ids=[local_rank], output_device=local_rank,
+                    find_unused_parameters=True)
 
     optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=0.01)
 
-    # ByT5 is unstable with fp16 AMP on T4; use bf16 if available, else fp32
+    # ByT5 is unstable with fp16 AMP; use bf16 if available, else fp32
     use_amp = False
     amp_dtype = torch.float32
     if device.type == "cuda":
         if torch.cuda.is_bf16_supported():
             use_amp = True
             amp_dtype = torch.bfloat16
-            print("Using bf16 AMP")
+            if is_main_process(rank):
+                print("Using bf16 AMP")
         else:
-            print("bf16 not supported, using fp32 (no AMP)")
-    scaler = torch.amp.GradScaler("cuda", enabled=use_amp and amp_dtype == torch.float16)
+            if is_main_process(rank):
+                print("bf16 not supported, using fp32 (no AMP)")
 
     os.makedirs(args.output_dir, exist_ok=True)
     best_loss = float("inf")
+    global_step = 0
 
     for epoch in range(1, args.epochs + 1):
+        if sampler is not None:
+            sampler.set_epoch(epoch)
+
         model.train()
         total_loss = 0.0
         n_batches = 0
@@ -145,37 +221,52 @@ def main() -> None:
                 )
                 loss = outputs.loss
 
-            if scaler.is_enabled():
-                scaler.scale(loss).backward()
-                scaler.unscale_(optimizer)
-                torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
-                scaler.step(optimizer)
-                scaler.update()
-            else:
-                loss.backward()
-                torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
-                optimizer.step()
+            loss.backward()
+            torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+            optimizer.step()
 
             total_loss += loss.item()
             n_batches += 1
+            global_step += 1
 
-            if step % 100 == 0:
+            if step % args.log_every == 0 and is_main_process(rank):
                 print(f"  epoch {epoch} step {step} loss {loss.item():.4f}", flush=True)
+                wandb.log({
+                    "train/loss": loss.item(),
+                    "train/epoch": epoch,
+                    "train/step": global_step,
+                    "train/lr": args.lr,
+                })
 
         avg_loss = total_loss / max(n_batches, 1)
-        print(f"epoch {epoch} avg_loss {avg_loss:.4f}")
+        if is_main_process(rank):
+            print(f"epoch {epoch} avg_loss {avg_loss:.4f}")
+            wandb.log({
+                "epoch/avg_loss": avg_loss,
+                "epoch/epoch": epoch,
+            })
 
-        # Save checkpoint
-        model.save_pretrained(os.path.join(args.output_dir, "latest"))
-        tokenizer.save_pretrained(os.path.join(args.output_dir, "latest"))
+        # Save checkpoint (only on main process)
+        if is_main_process(rank):
+            save_model = model.module if dist_enabled else model
+            save_model.save_pretrained(os.path.join(args.output_dir, "latest"))
+            tokenizer.save_pretrained(os.path.join(args.output_dir, "latest"))
 
-        if avg_loss < best_loss:
-            best_loss = avg_loss
-            model.save_pretrained(os.path.join(args.output_dir, "best"))
-            tokenizer.save_pretrained(os.path.join(args.output_dir, "best"))
-            print(f"  New best model (loss={avg_loss:.4f})")
+            if avg_loss < best_loss:
+                best_loss = avg_loss
+                save_model.save_pretrained(os.path.join(args.output_dir, "best"))
+                tokenizer.save_pretrained(os.path.join(args.output_dir, "best"))
+                print(f"  New best model (loss={avg_loss:.4f})")
 
-    print(f"Training complete. Best loss: {best_loss:.4f}")
+        if dist_enabled:
+            dist.barrier()
+
+    if is_main_process(rank):
+        print(f"Training complete. Best loss: {best_loss:.4f}")
+        wandb.finish()
+
+    if dist_enabled:
+        dist.destroy_process_group()
 
 
 if __name__ == "__main__":
