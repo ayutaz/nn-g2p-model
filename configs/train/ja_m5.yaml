@@ -46,7 +46,7 @@ train:
   weight_decay: 0.01
   grad_clip: 1.0
   max_steps: 0
-  r_drop_alpha: 0.3                    # M5-F: R-Drop regularization
+  r_drop_alpha: 0.0                    # Disabled for training speed
   loss_weights:
     phones: 1.0
     prosody_or_stress: 0.5             # M5-C: increased from 0.3
