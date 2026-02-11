@@ -78,9 +78,45 @@
 
 **解決策**: 疑似ラベルを100-200k語に拡大。KD alphaを0.2→0.3に増加。信頼度フィルタリング（`--min-confidence -2.0`）で品質担保。
 
+**`generate_pseudo_labels.py` 高速化オプション（実装済み）**:
+
+| オプション | 説明 | 効果 |
+|-----------|------|------|
+| `--max-new-tokens N` | 生成トークン数上限（0=`--max-output-len`使用）。ByT5バイトレベルでも単語G2Pなら80で十分 | ~6x高速化 |
+| `--fp16` | BF16/FP16推論。BF16対応GPUならBF16、そうでなければFP16に変換 | ~2x高速化 |
+| `padding="longest"` | バッチ内最長までパディング（旧: `max_length`まで）。常に有効 | ~2-3x高速化 |
+| `output_scores`条件付き | `--min-confidence > 0`の場合のみスコア計算を有効化 | ~1.1x高速化 |
+
+**合計推定効果**: 20-30x高速化。177k語を4GPU並列で約30分で完了可能。
+
+**実行コマンド（最適化版）**:
+```bash
+# 事前に4分割済み: data/pretrain/ja_wiki_words_chunk_{00..03}.txt
+for i in 0 1 2 3; do
+    CUDA_VISIBLE_DEVICES=$i uv run python scripts/data/generate_pseudo_labels.py \
+        --model-dir checkpoints/teacher_byt5/best \
+        --text-file data/pretrain/ja_wiki_words_chunk_0${i}.txt \
+        --output data/train/ja_pseudo_chunk_0${i}.tsv \
+        --batch-size 256 --beam-size 1 --max-new-tokens 80 --fp16 \
+        --device cuda &
+done
+wait
+```
+
+**後処理（チャンク結合 + 分解）**:
+```bash
+head -1 data/train/ja_pseudo_chunk_00.tsv > data/train/ja_pseudo_teacher_expanded.tsv
+for f in data/train/ja_pseudo_chunk_0{0,1,2,3}.tsv; do
+    tail -n+2 "$f" >> data/train/ja_pseudo_teacher_expanded.tsv
+done
+python scripts/data/decompose_palatalized.py \
+    --input data/train/ja_pseudo_teacher_expanded.tsv \
+    --output data/train/ja_pseudo_teacher_expanded_decomposed.tsv
+```
+
 **変更対象ファイル**:
 - `scripts/data/extract_wiki_words.py` — `--max-words 500000`で再実行
-- `scripts/data/generate_pseudo_labels.py` — 拡大語彙リストに対してラベル生成
+- `scripts/data/generate_pseudo_labels.py` — 高速化オプション追加済み（`--max-new-tokens`, `--fp16`, `padding="longest"`, 条件付き`output_scores`）
 - `configs/train/ja_improved_v2_pseudo.yaml` — `kd.alpha: 0.3`と新TSVパスを更新
 
 ---

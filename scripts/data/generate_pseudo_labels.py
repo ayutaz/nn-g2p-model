@@ -49,6 +49,7 @@ def generate_labels(
     beam_size: int = 5,
     max_input_len: int = 256,
     max_output_len: int = 512,
+    max_new_tokens: int = 0,
     device: torch.device = torch.device("cpu"),
     min_confidence: float = 0.0,
 ) -> List[dict]:
@@ -61,23 +62,29 @@ def generate_labels(
 
         inputs = tokenizer(
             batch_sents,
-            padding=True,
+            padding="longest",
             truncation=True,
             max_length=max_input_len,
             return_tensors="pt",
         ).to(device)
 
         with torch.no_grad():
-            outputs = model.generate(
+            gen_kwargs = dict(
                 input_ids=inputs["input_ids"],
                 attention_mask=inputs["attention_mask"],
-                max_length=max_output_len,
                 num_beams=beam_size,
-                output_scores=True,
-                return_dict_in_generate=True,
             )
+            if max_new_tokens > 0:
+                gen_kwargs["max_new_tokens"] = max_new_tokens
+            else:
+                gen_kwargs["max_length"] = max_output_len
+            if min_confidence > 0:
+                gen_kwargs["output_scores"] = True
+                gen_kwargs["return_dict_in_generate"] = True
+            outputs = model.generate(**gen_kwargs)
 
-        decoded = tokenizer.batch_decode(outputs.sequences, skip_special_tokens=True)
+        sequences = outputs.sequences if hasattr(outputs, "sequences") else outputs
+        decoded = tokenizer.batch_decode(sequences, skip_special_tokens=True)
 
         # Compute sequence-level confidence (average log probability)
         if hasattr(outputs, "sequences_scores") and outputs.sequences_scores is not None:
@@ -132,8 +139,12 @@ def main() -> None:
     ap.add_argument("--max-input-len", type=int, default=256)
     ap.add_argument("--max-output-len", type=int, default=512)
     ap.add_argument("--max-samples", type=int, default=0)
+    ap.add_argument("--max-new-tokens", type=int, default=0,
+                    help="Max new tokens to generate (0 = use --max-output-len)")
     ap.add_argument("--min-confidence", type=float, default=0.0,
                     help="Minimum sequence score to keep (0 = keep all)")
+    ap.add_argument("--fp16", action="store_true",
+                    help="Use FP16/BF16 for faster inference")
     ap.add_argument("--device", default="auto")
     args = ap.parse_args()
 
@@ -155,6 +166,14 @@ def main() -> None:
     model = T5ForConditionalGeneration.from_pretrained(args.model_dir).to(device)
     model.eval()
 
+    if args.fp16 and device.type == "cuda":
+        if torch.cuda.is_bf16_supported():
+            model = model.to(torch.bfloat16)
+            print("Using BF16 inference")
+        else:
+            model = model.half()
+            print("Using FP16 inference")
+
     param_count = sum(p.numel() for p in model.parameters())
     print(f"Teacher model parameters: {param_count:,}")
 
@@ -171,6 +190,7 @@ def main() -> None:
         beam_size=args.beam_size,
         max_input_len=args.max_input_len,
         max_output_len=args.max_output_len,
+        max_new_tokens=args.max_new_tokens,
         device=device,
         min_confidence=args.min_confidence,
     )
