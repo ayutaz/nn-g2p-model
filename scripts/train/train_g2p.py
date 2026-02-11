@@ -383,8 +383,24 @@ def main() -> None:
             label_smoothing=label_smoothing,
             ignore_index=phone_vocab.pad_id,
         )
+        # Build per-class alpha tensor for prosody if configured
+        prosody_class_weights = focal_cfg.get("prosody_class_weights", {})
+        prosody_alpha = None
+        if prosody_class_weights:
+            prosody_alpha = torch.ones(len(prosody_vocab.tokens))
+            for symbol, weight in prosody_class_weights.items():
+                idx = prosody_vocab.token_to_id.get(symbol)
+                if idx is not None:
+                    prosody_alpha[idx] = float(weight)
+                elif is_main_process(rank):
+                    print(f"Warning: prosody_class_weights symbol '{symbol}' not in vocab")
+            if is_main_process(rank):
+                weighted = {s: w for s, w in prosody_class_weights.items()
+                            if s in prosody_vocab.token_to_id}
+                print(f"Prosody per-class alpha: {weighted}")
         prosody_loss_fn = FocalLoss(
             gamma=focal_gamma,
+            alpha=prosody_alpha,
             label_smoothing=label_smoothing,
             ignore_index=prosody_vocab.pad_id,
         )

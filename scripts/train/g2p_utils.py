@@ -5,7 +5,7 @@ import random
 import re
 from dataclasses import dataclass
 from collections import Counter
-from typing import Any, Callable, Dict, Iterable, List, Optional, Sequence, Tuple
+from typing import Any, Callable, Dict, Iterable, List, Optional, Sequence, Tuple, Union
 
 import torch
 import torch.nn.functional as F
@@ -37,17 +37,20 @@ class FocalLoss(nn.Module):
     def __init__(
         self,
         gamma: float = 2.0,
-        alpha: Optional[float] = None,
+        alpha: Optional[Union[float, torch.Tensor]] = None,
         label_smoothing: float = 0.0,
         ignore_index: int = -100,
         reduction: str = "mean",
     ):
         super().__init__()
         self.gamma = gamma
-        self.alpha = alpha
         self.label_smoothing = label_smoothing
         self.ignore_index = ignore_index
         self.reduction = reduction
+        if isinstance(alpha, torch.Tensor):
+            self.register_buffer("alpha", alpha)
+        else:
+            self.alpha = alpha
 
     def forward(self, inputs: torch.Tensor, targets: torch.Tensor) -> torch.Tensor:
         """
@@ -104,7 +107,12 @@ class FocalLoss(nn.Module):
 
         # Apply alpha weighting if provided
         if self.alpha is not None:
-            focal_loss = self.alpha * focal_loss
+            if isinstance(self.alpha, torch.Tensor):
+                # Per-class alpha: index by target class
+                alpha_t = self.alpha.to(inputs.device)[targets]
+                focal_loss = alpha_t * focal_loss
+            else:
+                focal_loss = self.alpha * focal_loss
 
         # Apply reduction
         if self.reduction == "mean":

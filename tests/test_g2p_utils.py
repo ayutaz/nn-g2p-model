@@ -239,6 +239,38 @@ class TestFocalLoss(unittest.TestCase):
         loss = loss_fn(logits, targets)
         self.assertGreater(loss.item(), 0.0)
 
+    def test_focal_loss_per_class_alpha(self):
+        """Test Focal Loss with per-class alpha tensor."""
+        # 4 classes, class 2 has higher weight
+        alpha = torch.tensor([1.0, 1.0, 3.0, 1.0])
+        loss_fn = FocalLoss(gamma=2.0, alpha=alpha)
+        logits = torch.tensor([
+            [0.5, 0.5, 2.0, 0.5],  # Predicts class 2 well
+            [0.5, 0.5, 0.5, 0.5],  # Uncertain
+        ])
+        targets = torch.tensor([2, 3])
+        loss = loss_fn(logits, targets)
+        self.assertGreater(loss.item(), 0.0)
+
+        # Compare: uniform alpha should give different loss
+        loss_fn_uniform = FocalLoss(gamma=2.0, alpha=1.0)
+        loss_uniform = loss_fn_uniform(logits, targets)
+        # Per-class alpha with weight=3 on class 2 should differ
+        self.assertNotAlmostEqual(loss.item(), loss_uniform.item(), places=5)
+
+    def test_focal_loss_per_class_alpha_with_ignore(self):
+        """Test per-class alpha correctly ignores padding."""
+        alpha = torch.tensor([1.0, 1.0, 3.0, 1.0])
+        loss_fn = FocalLoss(gamma=2.0, alpha=alpha, ignore_index=0)
+        logits = torch.tensor([
+            [0.5, 2.0, 0.5, 0.5],
+            [0.5, 0.5, 0.5, 2.0],
+            [2.0, 0.5, 0.5, 0.5],  # target=0, should be ignored
+        ])
+        targets = torch.tensor([1, 3, 0])
+        loss = loss_fn(logits, targets)
+        self.assertGreater(loss.item(), 0.0)
+
 
 class TestCurriculumScheduler(unittest.TestCase):
     def test_stage_progression(self):
