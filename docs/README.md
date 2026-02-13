@@ -20,7 +20,16 @@
 - `docs/eval/neural_baseline_results.md` ニューラルベースライン評価結果
 - `docs/eval/marine_failures.tsv` marine失敗語の一覧
 - `docs/eval/nn_train_results.md` 学習モデルの初期評価結果
+- `docs/eval/milestone_results.md` マイルストーン別評価結果（M1〜M6-A）
+- `docs/eval/benchmark_evaluation.md` ベンチマーク評価設計
 
 ## 5. Plans
 - `docs/plans/next_steps.md` 次の具体タスク
 - `docs/plans/training_pipeline.md` 学習パイプライン設計
+
+## 6. Improvement
+- `docs/improvement/model_improvement_plan.md` モデル改善計画・ロードマップ
+- `docs/improvement/post_m4_improvement_proposals.md` M4以降の改善提案
+
+## 7. Reports
+- `docs/ja_g2p_training_report.md` 日本語G2P学習レポート

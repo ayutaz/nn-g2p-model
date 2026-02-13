@@ -19,6 +19,8 @@
 | **M1** | **10.47%** | **0.37%** | 0.773 | 文+単語混合データ学習 |
 | M3 | 10.76% | - | - | ByT5 教師モデル |
 | **M4** | **9.96%** | **0.34%** | 0.784 | 疑似ラベル Knowledge Distillation |
+| M5 | 10.43% | 0.80% | 0.741 | 拗音分解vocab + 大規模疑似ラベル（不採用） |
+| M6-A | 9.96% | 0.59% | 0.753 | 分解データ + M4 Resume（不採用） |
 
 ## クイックスタート
 
@@ -34,7 +36,7 @@ uv sync
 
 ```bash
 # 日本語
-python scripts/train/train_g2p.py --config configs/train/ja_m5.yaml
+python scripts/train/train_g2p.py --config configs/train/ja_improved_v2_pseudo.yaml
 
 # 英語
 python scripts/train/train_g2p.py --config configs/train/en_small.yaml
@@ -46,8 +48,8 @@ python scripts/train/train_g2p.py --config configs/train/en_small.yaml
 
 ```bash
 python scripts/train/eval_g2p.py \
-    --config configs/train/ja_m5.yaml \
-    --checkpoint checkpoints/ja_m5/model.pt \
+    --config configs/train/ja_improved_v2_pseudo.yaml \
+    --checkpoint checkpoints/ja_improved_v2_pseudo/model.pt \
     --split dev
 ```
 
@@ -55,8 +57,8 @@ python scripts/train/eval_g2p.py \
 
 ```bash
 python scripts/export/export_onnx.py \
-    --config configs/train/ja_m5.yaml \
-    --checkpoint checkpoints/ja_m5/model.pt
+    --config configs/train/ja_improved_v2_pseudo.yaml \
+    --checkpoint checkpoints/ja_improved_v2_pseudo/model.pt
 ```
 
 ## モデルアーキテクチャ
@@ -85,7 +87,7 @@ TSV 5 カラム:
 ```
 nn-g2p-model/
 ├── configs/
-│   ├── train/          # 学習設定 YAML（ja_m5.yaml 等）
+│   ├── train/          # 学習設定 YAML（ja_improved_v2_pseudo.yaml 等）
 │   └── vocab/          # ボキャブラリファイル（言語別）
 ├── scripts/
 │   ├── train/          # 学習・評価スクリプト
@@ -118,13 +120,13 @@ model:
 
 train:
   batch_size: 128
-  lr: 5.0e-4
+  lr: 3.0e-4
   focal_loss:
     enabled: true
     gamma: 2.0
   kd:
-    pseudo_label_tsv: data/train/ja_pseudo_teacher_expanded_decomposed.tsv
-    alpha: 0.3
+    pseudo_label_tsv: data/train/ja_pseudo_teacher.tsv
+    alpha: 0.2
 ```
 
 ## テスト

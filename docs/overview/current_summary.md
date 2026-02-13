@@ -1,7 +1,7 @@
 # 調査結果と要件まとめ（現時点）
 
 作成日: 2026-01-30
-更新日: 2026-02-02
+更新日: 2026-02-13
 
 ## 1. 目的
 - 日本語・英語対応のG2Pモデルを**精度優先**で構築する。
@@ -23,6 +23,8 @@
 - ベースライン結果: `docs/eval/baseline_results.md`
 - ニューラルベースライン結果: `docs/eval/neural_baseline_results.md`
 - 学習パイプライン設計: `docs/plans/training_pipeline.md`
+- マイルストーン別評価結果: `docs/eval/milestone_results.md`
+- M4以降の改善提案: `docs/improvement/post_m4_improvement_proposals.md`
 
 ## 3. 出力仕様（確定）
 - **内部標準**: IPA音素列 + プロソディ記号
@@ -46,31 +48,54 @@
 - **Phase 1**: 日本語・英語を言語別モデルで最速に精度確保。
 - **Phase 2**: 共通表記（IPA+プロソディ）を基準に統合モデル化。
 
-## 6. 学習データ生成（完了）
+## 6. 学習データ
 - **英語**: `data/train/en_train.tsv` 224,442行（CMUdict + MFA、eval除外）
-- **日本語**: `data/train/ja_train.tsv` 20,000行（wordfreq + Sudachi、eval除外、`run_marine=True`）
+- **日本語（単語）**: `data/train/ja_train_300k.tsv` 300k行（wordfreq + Sudachi）
+- **日本語（文レベル）**: `data/train/ja_sentence_train.tsv`（Wikipedia日本語版から生成）
+- **疑似ラベル**: `data/train/ja_pseudo_teacher.tsv` 20,202語（ByT5教師モデル生成）
 - **vocab**: `configs/vocab/*` 生成済み
-- **注記**: 日本語は速度優先で 20k に制限。必要なら拡大可能。
 
-## 7. 学習パイプライン（実装済み）
-- **config**: `configs/train/en_small.yaml` / `configs/train/ja_small.yaml`
-- **train**: `scripts/train/train_g2p.py`（wandbログ対応）
+## 7. 学習パイプライン
+- **config**: `configs/train/ja_improved_v2_pseudo.yaml`（M4ベストモデル）
+- **train**: `scripts/train/train_g2p.py`（wandbログ対応、DDP対応）
 - **eval**: `scripts/train/eval_g2p.py`（PER/Stress/Prosody）
+- **疑似ラベル生成**: `scripts/data/generate_pseudo_labels_fast.py`
+- **文レベルデータ生成**: `scripts/train/build_sentence_dataset_ja.py`
 
-## 8. 初期学習結果（sanity check）
-- **英語**: PER 0.3687 / Stress Acc 0.6812（dev 500件, 5k/2epoch）
-- **日本語**: PER 1.1086 / Prosody F1 0.4478（dev 500件, 5k/2epoch）
-詳細: `docs/eval/nn_train_results.md`
+## 8. 学習手法
+- **文+単語混合学習**: 文レベル70% + 単語レベル30%の混合でドメインミスマッチ解消（M1）
+- **Knowledge Distillation**: ByT5-small教師モデルの疑似ラベルによるKD（alpha=0.2）（M4）
+- **アーキテクチャ**: Pre-LN + 共有Decoder + 6層Encoder + Joint CTC（22Mパラメータ）
+- **Focal Loss**: gamma=2.0、クラス不均衡対応
 
 ## 9. 次の短期タスク
-1) 学習環境を **T4 GPU** に切り替えて本格学習
-2) 学習データ拡張 + epoch増加で精度改善
-3) 評価結果の継続記録（`docs/eval/` へ追記）
+1) `y → del` エラー対策（PER寄与4.4%の最大ボトルネック）
+2) Prosody F1 0.80 到達（現状0.784、あと0.016pt）
+3) WikiPron PER 8.9% 突破（現状9.96%、あと1.06pt）
 
-## 10. 最新ベースライン結果（2026-02-02）
-- **英語 g2p_en**: PER 0.0349 / Stress Acc 0.9486
-- **英語 OpenPhonemizer**: PER 0.3058 / Stress Acc 0.6012
-- **日本語 marine**: Prosody F1 0.9575（失敗 0）
+詳細: `docs/plans/next_steps.md`
+
+## 10. 最新ベストモデル結果（M4, 2026-02-10）
+
+| ベンチマーク | PER | Prosody F1 | 備考 |
+|-------------|-----|------------|------|
+| WikiPron (IPA正規化あり) | **9.96%** | N/A | 26,251サンプル |
+| ja_test | **0.34%** | **0.784** | 1,000サンプル、文レベル評価 |
+
+## 11. マイルストーン進捗サマリ
+
+| Milestone | WikiPron PER | ja_test PER | Prosody F1 | 状態 |
+|-----------|:------------:|:-----------:|:----------:|:-----|
+| ベースライン | 15.70% | 0.41% | 0.802 | 完了 |
+| v2 Stage 1 | 12.91% | 0.65% | 0.691 | 完了 |
+| **M1 Mixed** | **10.47%** | **0.37%** | 0.773 | 完了 |
+| M2 Prosody | 10.54% | 0.39% | 0.755 | 不採用 |
+| M3 Teacher | 10.76% | 1.22% | - | 完了（教師モデル） |
+| **M4 Pseudo** | **9.96%** | **0.34%** | **0.784** | **ベストモデル** |
+| M5 Decomposed | 10.43% | 0.80% | 0.741 | 不採用（全指標劣化） |
+| M6-A Resume | 9.96% | 0.59% | 0.753 | 不採用（Prosody劣化） |
+
+詳細: `docs/eval/milestone_results.md`
 
 ---
 
