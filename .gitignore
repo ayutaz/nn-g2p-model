@@ -10,3 +10,21 @@ outputs/
 # Large sentence-level datasets (regenerate with build_sentence_dataset_ja.py)
 data/train/ja_sentence_*.tsv
 data/eval/ja_sentence_*.tsv
+
+# Claude Code IDE config
+.claude/
+
+# Generated/large training data
+data/train/ja_pseudo_chunk_*.tsv
+data/train/ja_pseudo_teacher*.tsv
+data/train/ja_train_300k.tsv
+data/pretrain/
+
+# Logs
+*.log
+logs/
+
+# Node.js (not needed for this Python project)
+node_modules/
+package.json
+package-lock.json
