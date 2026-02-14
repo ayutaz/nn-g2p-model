@@ -324,9 +324,14 @@ def main() -> None:
         if is_main_process(rank):
             print(f"Loading pretrained weights from {resume_from}")
         ckpt = torch.load(resume_from, map_location=device)
-        model.load_state_dict(ckpt["model_state"])
+        missing, unexpected = model.load_state_dict(ckpt["model_state"], strict=False)
         if is_main_process(rank):
-            print("Pretrained weights loaded successfully")
+            if missing:
+                print(f"Resume: {len(missing)} new parameters (randomly initialized): {missing[:5]}{'...' if len(missing) > 5 else ''}")
+            if unexpected:
+                print(f"Resume: {len(unexpected)} unexpected keys ignored: {unexpected[:5]}{'...' if len(unexpected) > 5 else ''}")
+            if not missing and not unexpected:
+                print("Pretrained weights loaded successfully (exact match)")
 
     # Freeze encoder/decoder layers for fine-tuning
     freeze_encoder = bool(train_cfg.get("freeze_encoder", False))
@@ -377,9 +382,24 @@ def main() -> None:
         phone_loss_fn = nn.CTCLoss(blank=phone_blank_id, zero_infinity=True)
         prosody_loss_fn = nn.CTCLoss(blank=prosody_blank_id, zero_infinity=True)
     elif use_focal:
-        # Use Focal Loss for harder samples
+        # Build per-class alpha tensor for phones if configured
+        phone_class_weights = focal_cfg.get("phone_class_weights", {})
+        phone_alpha = None
+        if phone_class_weights:
+            phone_alpha = torch.ones(len(phone_vocab.tokens))
+            for symbol, weight in phone_class_weights.items():
+                idx = phone_vocab.token_to_id.get(symbol)
+                if idx is not None:
+                    phone_alpha[idx] = float(weight)
+                elif is_main_process(rank):
+                    print(f"Warning: phone_class_weights symbol '{symbol}' not in vocab")
+            if is_main_process(rank):
+                weighted = {s: w for s, w in phone_class_weights.items()
+                            if s in phone_vocab.token_to_id}
+                print(f"Phone per-class alpha: {weighted}")
         phone_loss_fn = FocalLoss(
             gamma=focal_gamma,
+            alpha=phone_alpha,
             label_smoothing=label_smoothing,
             ignore_index=phone_vocab.pad_id,
         )

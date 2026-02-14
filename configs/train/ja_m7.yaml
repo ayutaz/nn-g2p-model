@@ -1,0 +1,106 @@
+# Japanese G2P - M7: Targeted improvements on M4 best model
+# Phase 1: Per-class focal loss (y-deletion fix) + Conformer + prosody/CTC weight increase
+# Phase 2: Pretrained encoder (add pretrained_encoder path after pretraining)
+# Resume from M4 best (WikiPron PER 9.96%, Prosody F1 0.784)
+# Target: WikiPron PER < 8.9%, Prosody F1 > 0.80
+
+seed: 13
+device: auto
+
+lang: ja
+
+data:
+  train_tsv: data/train/ja_sentence_train.tsv
+  dev_tsv: data/eval/ja_sentence_dev.tsv
+  test_tsv: data/eval/ja_sentence_test.tsv
+  word_tsv: data/train/ja_train_300k.tsv
+  word_ratio: 0.3
+  max_samples: 0
+  num_workers: 4
+  shuffle: true
+
+vocab:
+  grapheme: configs/vocab/ja_grapheme_m4.txt
+  phones: configs/vocab/ja_phones_m4.txt
+  prosody_or_stress: configs/vocab/ja_prosody_or_stress_m4.txt
+
+model:
+  d_model: 384
+  nhead: 6
+  num_encoder_layers: 6
+  num_decoder_layers: 4
+  dim_feedforward: 1536
+  dropout: 0.15
+  norm_first: true
+  shared_decoder: true
+  joint_ctc: true
+  conformer: true              # NEW: local convolution for k+y pattern detection
+  conformer_kernel: 15         # Smaller kernel for character-level patterns
+
+train:
+  resume_from: checkpoints/ja_improved_v2_pseudo/best_model.pt
+
+  # Uncomment after Phase 2 encoder pretraining:
+  # pretrained_encoder: checkpoints/pretrained_enc_m7/best_model.pt
+
+  batch_size: 128
+  amp: true
+  epochs: 50
+  lr: 1.0e-4                  # Lower LR for fine-tuning from M4
+  weight_decay: 0.01
+  grad_clip: 1.0
+  max_steps: 0
+  loss_weights:
+    phones: 1.0
+    prosody_or_stress: 0.5     # 0.3 → 0.5: stronger prosody signal
+    ctc: 0.4                   # 0.3 → 0.4: monotonic alignment for deletion suppression
+  focal_loss:
+    enabled: true
+    gamma: 2.0
+    phone_class_weights:       # Target y→del errors (44% of PER)
+      ky: 3.0                  # Most confused palatalized consonants
+      ry: 3.0
+      gy: 3.0
+      ny: 2.5
+      hy: 2.5
+      by: 2.5
+      my: 2.5
+      py: 2.5
+      dy: 2.5
+      fy: 2.5
+      ty: 2.5
+      kw: 2.5
+      gw: 2.5
+    prosody_class_weights:     # Rare but important prosody markers
+      "$": 3.0                 # Accent nucleus (F1=0.692, lowest)
+      "]": 2.0                 # Phrase boundary
+      "#": 1.5                 # Word boundary
+  log_every: 100
+  save_dir: checkpoints/ja_m7
+  save_name: model.pt
+  scheduler:
+    warmup_steps: 500
+    min_lr: 1.0e-6
+  early_stopping:
+    patience: 15
+    min_delta: 0.0
+  wandb:
+    enabled: true
+    project: nn-g2p
+    name: ja_m7
+
+  # Knowledge distillation (same as M4)
+  kd:
+    pseudo_label_tsv: data/train/ja_pseudo_teacher.tsv
+    alpha: 0.2
+
+decode:
+  max_len: 512
+  beam_size: 5
+  length_penalty: 1.0
+  max_len_ratio: 3.0
+  repetition_penalty: 1.2
+
+eval:
+  max_samples: 0
+  batch_size: 128

@@ -77,20 +77,23 @@ TSV 4カラム: `lang`, `grapheme`, `phones`（IPA、スペース区切り）, `
 
 ## 現状サマリ（2026-02-14）
 
-### ベストモデル: M4（疑似ラベル Knowledge Distillation）
+### ベストモデル: M7（Conformer + クラス別Focal Loss）
 
 | ベンチマーク | PER | Prosody F1 | 備考 |
 |-------------|-----|------------|------|
-| WikiPron (IPA正規化あり) | **3.43%** | N/A | 26,251サンプル、目標 < 8.9% **達成** |
-| ja_test | **0.34%** | **0.784** | 1,000サンプル、文レベル評価 |
+| WikiPron (IPA正規化あり) | **3.45%** | N/A | 26,251サンプル、目標 < 8.9% **達成** |
+| ja_test | **0.28%** | **0.807** | 1,000サンプル、目標 > 0.80 **達成** |
 
-- WikiPron PER は IPA正規化バグ修正（拗音超音分解・撥音異音・長無声母音）により 9.96% → 3.43% に改善。モデル自体は M4 のまま
-- CharsiuG2P (~8.9%) を大幅上回る精度を達成
+- M4ベースにConformer有効化 + クラス別Focal Loss + Prosody重み増加で Prosody F1 0.784→0.807 に改善
+- WikiPron PER は M4 とほぼ同等（3.43%→3.45%）、CharsiuG2P (~8.9%) を大幅上回る
+- **PER・Prosody 両目標を達成**
 
 ### 重要ファイルパス
 
 | 用途 | パス |
 |------|------|
+| M7 チェックポイント | `checkpoints/ja_m7/best_model.pt` |
+| M7 config | `configs/train/ja_m7.yaml` |
 | M4 チェックポイント | `checkpoints/ja_improved_v2_pseudo/best_model.pt` |
 | M4 評価用 config | `configs/train/ja_m6a.yaml`（M4 vocab を参照） |
 | WikiPron 生データ | `data/eval/ja_wikipron.tsv` |
@@ -102,31 +105,31 @@ TSV 4カラム: `lang`, `grapheme`, `phones`（IPA、スペース区切り）, `
 
 ### 残りの課題
 
-1. **Prosody F1 0.80 未達**（現状 0.784、あと 0.016pt）
-2. **e→i 長母音混同**（1,915件）: `e e` → `e i` の二重母音混同
-3. **o→u 長母音混同**（1,031件）: `o o` → `o u` の二重母音混同
-4. 長母音トークン `e:` / `o:` 導入の検討（vocab変更が必要）
+1. **e→i 長母音混同**（1,915件）: `e e` → `e i` の二重母音混同
+2. **o→u 長母音混同**（1,097件）: `o o` → `o u` の二重母音混同
+3. 長母音トークン `e:` / `o:` 導入の検討（vocab変更が必要）
 
 ### 評価コマンド
 
 ```bash
-# WikiPron 評価（M4 best model）
+# WikiPron 評価（M7 best model）
 CUDA_VISIBLE_DEVICES=0 uv run python scripts/train/eval_g2p.py \
-    --config configs/train/ja_m6a.yaml \
-    --checkpoint checkpoints/ja_improved_v2_pseudo/best_model.pt \
+    --config configs/train/ja_m7.yaml \
+    --checkpoint checkpoints/ja_m7/best_model.pt \
     --tsv data/eval/ja_wikipron_converted.tsv --beam-size 1 --normalize-ipa --detailed
 
 # ja_test 評価
 CUDA_VISIBLE_DEVICES=0 uv run python scripts/train/eval_g2p.py \
-    --config configs/train/ja_m6a.yaml \
-    --checkpoint checkpoints/ja_improved_v2_pseudo/best_model.pt \
-    --split test --max-samples 1000
+    --config configs/train/ja_m7.yaml \
+    --checkpoint checkpoints/ja_m7/best_model.pt \
+    --split test --max-samples 1000 --beam-size 1
 ```
 
 ### 注意事項
 
-- M4 チェックポイントは `_m4` vocab（4857 grapheme, 44 phone, 50 prosody）を使用。`ja_m6a.yaml` で評価すること
-- `ja_improved_v2_pseudo.yaml` は新しい大きい vocab を参照しているため M4 評価には使用不可
+- M7/M4 チェックポイントは `_m4` vocab（4857 grapheme, 44 phone, 50 prosody）を使用
+- M7 は `ja_m7.yaml`、M4 は `ja_m6a.yaml` で評価すること
+- `ja_improved_v2_pseudo.yaml` は新しい大きい vocab を参照しているため M4/M7 評価には使用不可
 
 ## 言語
 
