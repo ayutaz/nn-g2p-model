@@ -85,8 +85,19 @@ TSV 4カラム: `lang`, `grapheme`, `phones`（IPA、スペース区切り）, `
 | ja_test | **0.28%** | **0.807** | 1,000サンプル、目標 > 0.80 **達成** |
 
 - M4ベースにConformer有効化 + クラス別Focal Loss + Prosody重み増加で Prosody F1 0.784→0.807 に改善
-- WikiPron PER は M4 とほぼ同等（3.43%→3.45%）、CharsiuG2P (~8.9%) を大幅上回る
+- WikiPron PER は M4 とほぼ同等（3.43%→3.45%）、CharsiuG2P (7.36%) を大幅上回る
 - **PER・Prosody 両目標を達成**
+
+### 公開モデルとの比較（WikiPron 26,251語, beam=1）
+
+| モデル | パラメータ数 | PER | WER | 推論速度 |
+|--------|------------|-----|-----|---------|
+| **M7** | **22M** | **3.45%** | **19.26%** | **537 w/s** |
+| CharsiuG2P | 300M | 7.36% | 34.95% | 127 w/s |
+| fdemelo-8l | 7.28M | 179.19% | 100.00% | 363 w/s |
+| fdemelo-12l | 12M | 450.75% | 100.00% | 63 w/s |
+
+M7 は CharsiuG2P に対し 14分の1 のパラメータ数で PER 2.1倍良好、推論速度 4.2倍高速。fdemelo モデルはローマ字日本語のみで学習されておりかな入力は学習分布外（OOD）のため実用不可。
 
 ### 重要ファイルパス
 
@@ -101,6 +112,7 @@ TSV 4カラム: `lang`, `grapheme`, `phones`（IPA、スペース区切り）, `
 | IPA正規化 | `scripts/data/normalize_ipa.py` |
 | WikiPron変換 | `scripts/data/convert_wikipron.py` |
 | マイルストーン結果 | `docs/eval/milestone_results.md` |
+| CharsiuG2P比較 | `scripts/eval/benchmark_charsiug2p.py` |
 | 改善提案 | `docs/improvement/post_m4_improvement_proposals.md` |
 
 ### 残りの課題
