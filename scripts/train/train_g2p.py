@@ -324,13 +324,47 @@ def main() -> None:
         if is_main_process(rank):
             print(f"Loading pretrained weights from {resume_from}")
         ckpt = torch.load(resume_from, map_location=device)
-        missing, unexpected = model.load_state_dict(ckpt["model_state"], strict=False)
+        ckpt_state = ckpt["model_state"]
+
+        # Handle vocab size mismatch (e.g. M7 44 phones → M8 46 phones)
+        model_state = model.state_dict()
+        resized_keys = []
+        for key in list(ckpt_state.keys()):
+            if key in model_state and ckpt_state[key].shape != model_state[key].shape:
+                old_tensor = ckpt_state[key]
+                new_shape = model_state[key].shape
+                if is_main_process(rank):
+                    print(f"Resizing '{key}': {list(old_tensor.shape)} → {list(new_shape)}")
+                # Expand tensor: copy old weights, init new rows with mean of non-special tokens
+                new_tensor = model_state[key].clone()  # random init as baseline
+                # Copy overlapping region
+                slices = tuple(slice(0, min(o, n)) for o, n in zip(old_tensor.shape, new_shape))
+                new_tensor[slices] = old_tensor[slices]
+                # For embedding/output weight (2D): init new rows with mean of existing non-special rows
+                if old_tensor.dim() == 2 and new_shape[0] > old_tensor.shape[0]:
+                    num_special = 4  # <pad>, <unk>, <s>, </s>
+                    if old_tensor.shape[0] > num_special:
+                        mean_vec = old_tensor[num_special:].mean(dim=0)
+                        for row_idx in range(old_tensor.shape[0], new_shape[0]):
+                            new_tensor[row_idx] = mean_vec
+                # For bias (1D): init new entries with mean of existing non-special entries
+                if old_tensor.dim() == 1 and new_shape[0] > old_tensor.shape[0]:
+                    num_special = 4
+                    if old_tensor.shape[0] > num_special:
+                        mean_val = old_tensor[num_special:].mean()
+                        new_tensor[old_tensor.shape[0]:] = mean_val
+                ckpt_state[key] = new_tensor
+                resized_keys.append(key)
+
+        missing, unexpected = model.load_state_dict(ckpt_state, strict=False)
         if is_main_process(rank):
+            if resized_keys:
+                print(f"Resized {len(resized_keys)} parameters for vocab expansion: {resized_keys}")
             if missing:
                 print(f"Resume: {len(missing)} new parameters (randomly initialized): {missing[:5]}{'...' if len(missing) > 5 else ''}")
             if unexpected:
                 print(f"Resume: {len(unexpected)} unexpected keys ignored: {unexpected[:5]}{'...' if len(unexpected) > 5 else ''}")
-            if not missing and not unexpected:
+            if not missing and not unexpected and not resized_keys:
                 print("Pretrained weights loaded successfully (exact match)")
 
     # Freeze encoder/decoder layers for fine-tuning

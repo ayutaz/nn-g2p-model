@@ -159,5 +159,34 @@ class TestNormalizeKatakana(unittest.TestCase):
         self.assertEqual(result, "バ")
 
 
+class TestMergeLongVowels(unittest.TestCase):
+    """Tests for merge_long_vowels.py preprocessing."""
+
+    def test_merge_phone_tokens(self):
+        """Test e e → e: and o o → o: in phone token list."""
+        from scripts.data.merge_long_vowels import merge_phone_tokens
+        self.assertEqual(merge_phone_tokens(["k", "e", "e", "k", "a"]), ["k", "e:", "k", "a"])
+        self.assertEqual(merge_phone_tokens(["k", "o", "o"]), ["k", "o:"])
+        # a a is not merged
+        self.assertEqual(merge_phone_tokens(["a", "a"]), ["a", "a"])
+        # Triple: e e e → e: e
+        self.assertEqual(merge_phone_tokens(["e", "e", "e"]), ["e:", "e"])
+
+    def test_merge_tsv_line(self):
+        """Test TSV line processing (phones column only)."""
+        from scripts.data.merge_long_vowels import merge_tsv_line
+        line = "ja\tけいけん\tk e e k e N\t^ k e [ e k e ] N $\t0"
+        result = merge_tsv_line(line)
+        # phones (col 2) merged, prosody (col 3) untouched
+        self.assertIn("k e: k e N", result)
+        self.assertIn("^ k e [ e k e ] N $", result)
+
+    def test_header_skipped(self):
+        """Test header line is not modified."""
+        from scripts.data.merge_long_vowels import merge_tsv_line
+        header = "lang\tgrapheme\tphones\tprosody_or_stress\tis_oov"
+        self.assertEqual(merge_tsv_line(header), header)
+
+
 if __name__ == "__main__":
     unittest.main()

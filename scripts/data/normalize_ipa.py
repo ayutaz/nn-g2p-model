@@ -118,6 +118,25 @@ def _strip_diacritics(phone: str) -> str:
     return "".join(result)
 
 
+def _merge_long_vowels(tokens: List[str]) -> List[str]:
+    """Merge consecutive identical e/o vowels: e e → e:, o o → o:."""
+    merge_set = {"e", "o"}
+    result: List[str] = []
+    i = 0
+    while i < len(tokens):
+        if (
+            i + 1 < len(tokens)
+            and tokens[i] in merge_set
+            and tokens[i] == tokens[i + 1]
+        ):
+            result.append(f"{tokens[i]}:")
+            i += 2
+        else:
+            result.append(tokens[i])
+            i += 1
+    return result
+
+
 def normalize_phones(phones: List[str], source: str = "auto") -> List[str]:
     """
     Normalize phone sequence for fair comparison.
@@ -151,10 +170,12 @@ def normalize_phones(phones: List[str], source: str = "auto") -> List[str]:
         if phone in VOWEL_NORMALIZE:
             normalized = VOWEL_NORMALIZE[phone]
             if normalized.endswith(":"):
-                # Long vowel: expand to two tokens
                 base = normalized[:-1]
-                result.append(base)
-                result.append(base)
+                if base in ("e", "o"):
+                    result.append(normalized)  # e: / o: kept as single token
+                else:
+                    result.append(base)
+                    result.append(base)        # a: / i: / u: expanded as before
             else:
                 result.append(normalized)
             i += 1
@@ -204,8 +225,11 @@ def normalize_phones(phones: List[str], source: str = "auto") -> List[str]:
             normalized = VOWEL_NORMALIZE[stripped]
             if normalized.endswith(":"):
                 base = normalized[:-1]
-                result.append(base)
-                result.append(base)
+                if base in ("e", "o"):
+                    result.append(normalized)
+                else:
+                    result.append(base)
+                    result.append(base)
             else:
                 result.append(normalized)
             i += 1
@@ -244,8 +268,11 @@ def normalize_phones(phones: List[str], source: str = "auto") -> List[str]:
         if len(phone) >= 2 and phone[-1] == "ː":
             base = phone[:-1]
             if base in {"a", "i", "u", "e", "o"}:
-                result.append(base)
-                result.append(base)
+                if base in ("e", "o"):
+                    result.append(f"{base}:")
+                else:
+                    result.append(base)
+                    result.append(base)
                 i += 1
                 continue
 
@@ -258,6 +285,9 @@ def normalize_phones(phones: List[str], source: str = "auto") -> List[str]:
         # Default: keep as-is
         result.append(phone)
         i += 1
+
+    # Post-processing 0: Merge consecutive e e → e:, o o → o:
+    result = _merge_long_vowels(result)
 
     # Post-processing: Remove allophonic palatalization before /i/
     # In Japanese, Cy+i → C+i because palatalization is automatic before /i/

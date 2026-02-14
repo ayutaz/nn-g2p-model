@@ -47,6 +47,14 @@ class TestG2PUtils(unittest.TestCase):
         tokens = vocab.decode(ids, strip_special=True)
         self.assertEqual(tokens, ["A"])
 
+    def test_vocab_long_vowel_tokens(self):
+        """Test that e: and o: can be encoded/decoded as single tokens."""
+        vocab = Vocab(["<pad>", "<unk>", "<s>", "</s>", "a", "e", "o", "e:", "o:"])
+        ids = vocab.encode(["a", "e:", "o:"])
+        self.assertEqual(ids, [4, 7, 8])
+        decoded = vocab.decode(ids)
+        self.assertEqual(decoded, ["a", "e:", "o:"])
+
     def test_tokenize_grapheme(self):
         self.assertEqual(tokenize_grapheme("en", "abc"), ["A", "B", "C"])
         self.assertEqual(tokenize_grapheme("ja", "あい"), ["あ", "い"])
@@ -508,6 +516,21 @@ class TestIPANormalization(unittest.TestCase):
         """Test long vowel with length mark."""
         self.assertEqual(normalize_phones(["aː"]), ["a", "a"])
         self.assertEqual(normalize_phones(["iː"]), ["i", "i"])
+        self.assertEqual(normalize_phones(["eː"]), ["e:"])  # e: kept as single token
+        self.assertEqual(normalize_phones(["oː"]), ["o:"])  # o: kept as single token
+
+    def test_long_vowel_merge(self):
+        """Test consecutive identical vowels e e → e:, o o → o:."""
+        self.assertEqual(normalize_phones(["e", "e"]), ["e:"])
+        self.assertEqual(normalize_phones(["o", "o"]), ["o:"])
+        # a a, i i, u u are NOT merged
+        self.assertEqual(normalize_phones(["a", "a"]), ["a", "a"])
+        self.assertEqual(normalize_phones(["i", "i"]), ["i", "i"])
+        # In context
+        self.assertEqual(normalize_phones(["k", "e", "e", "k", "a"]), ["k", "e:", "k", "a"])
+        self.assertEqual(normalize_phones(["k", "o", "o", "k", "a"]), ["k", "o:", "k", "a"])
+        # Triple vowels: e e e → e: e (first two merged)
+        self.assertEqual(normalize_phones(["e", "e", "e"]), ["e:", "e"])
 
     def test_model_and_wikipron_match(self):
         """Test that model and WikiPron representations normalize to the same form."""
@@ -524,6 +547,16 @@ class TestIPANormalization(unittest.TestCase):
         # Model uses 'sh', WikiPron uses 'ɕ'
         model = normalize_phones(["sh", "i"])
         wp = normalize_phones(["ɕ", "i"])
+        self.assertEqual(model, wp)
+
+        # Model uses 'e:', WikiPron uses 'eː' — both normalize to 'e:'
+        model = normalize_phones(["e:"])
+        wp = normalize_phones(["eː"])
+        self.assertEqual(model, wp)
+
+        # Model uses 'o:', WikiPron uses 'oː' — both normalize to 'o:'
+        model = normalize_phones(["o:"])
+        wp = normalize_phones(["oː"])
         self.assertEqual(model, wp)
 
     def test_phones_to_normalized_string(self):
