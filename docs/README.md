@@ -20,7 +20,7 @@
 - `docs/eval/neural_baseline_results.md` ニューラルベースライン評価結果
 - `docs/eval/marine_failures.tsv` marine失敗語の一覧
 - `docs/eval/nn_train_results.md` 学習モデルの初期評価結果
-- `docs/eval/milestone_results.md` マイルストーン別評価結果（M1〜M6-A）
+- `docs/eval/milestone_results.md` マイルストーン別評価結果（M1〜M6-A + IPA正規化修正）
 - `docs/eval/benchmark_evaluation.md` ベンチマーク評価設計
 
 ## 5. Plans
