@@ -77,6 +77,54 @@ TSV 4カラム: `lang`, `grapheme`, `phones`（IPA、スペース区切り）, `
 
 ## 現状サマリ（2026-02-14）
 
+### M8: 長母音トークン導入（コード変更完了、学習未実施）
+
+M7 の主要エラーパターンであった長母音混同（`e e` → `e i`, `o o` → `o u`）を解消するため、長母音トークン `e:` / `o:` を導入。**コード・config・vocab の変更は全て完了済み**（commit `c44d7c3`）。データ変換・学習・評価は未実施。
+
+**変更内容:**
+- `configs/vocab/ja_phones_m8.txt`: M4 vocab (44 tokens) に `e:` / `o:` を追加 → 46 tokens
+- `configs/train/ja_m8.yaml`: M7 ベースの config。M8 vocab 参照、`e:` / `o:` に class weight 2.0、M7 から resume
+- `scripts/data/merge_long_vowels.py`: TSV の phones カラムで `e e` → `e:`, `o o` → `o:` に変換するスクリプト
+
+**M8 の次ステップ（GPU 環境で実行）:**
+
+```bash
+# Step 1: 学習データの長母音マージ（inplace）
+uv run python scripts/data/merge_long_vowels.py --inplace \
+    data/train/ja_sentence_train.tsv \
+    data/eval/ja_sentence_dev.tsv \
+    data/eval/ja_sentence_test.tsv \
+    data/train/ja_train_300k.tsv \
+    data/train/ja_pseudo_teacher.tsv
+
+# Step 2: WikiPron 評価データの再変換 + 長母音マージ
+uv run python scripts/data/convert_wikipron.py \
+    --input data/eval/ja_wikipron.tsv \
+    --output data/eval/ja_wikipron_converted.tsv
+uv run python scripts/data/merge_long_vowels.py --inplace \
+    data/eval/ja_wikipron_converted.tsv
+
+# Step 3: M8 学習
+CUDA_VISIBLE_DEVICES=0 uv run python scripts/train/train_g2p.py \
+    --config configs/train/ja_m8.yaml
+
+# Step 4: M8 評価（WikiPron）
+CUDA_VISIBLE_DEVICES=0 uv run python scripts/train/eval_g2p.py \
+    --config configs/train/ja_m8.yaml \
+    --checkpoint checkpoints/ja_m8/best_model.pt \
+    --tsv data/eval/ja_wikipron_converted.tsv --beam-size 1 --normalize-ipa --detailed
+
+# Step 5: M8 評価（ja_test）
+CUDA_VISIBLE_DEVICES=0 uv run python scripts/train/eval_g2p.py \
+    --config configs/train/ja_m8.yaml \
+    --checkpoint checkpoints/ja_m8/best_model.pt \
+    --split test --max-samples 1000 --beam-size 1
+
+# Step 6: 結果を CLAUDE.md に追記
+```
+
+**目標:** WikiPron PER < 3.0%（M7: 3.45%）、Prosody F1 ≧ 0.80 維持
+
 ### ベストモデル: M7（Conformer + クラス別Focal Loss）
 
 | ベンチマーク | PER | Prosody F1 | 備考 |
@@ -114,23 +162,39 @@ M7 は CharsiuG2P に対し 14分の1 のパラメータ数で PER 2.1倍良好�
 | マイルストーン結果 | `docs/eval/milestone_results.md` |
 | CharsiuG2P比較 | `scripts/eval/benchmark_charsiug2p.py` |
 | 改善提案 | `docs/improvement/post_m4_improvement_proposals.md` |
+| M8 config | `configs/train/ja_m8.yaml` |
+| M8 phone vocab | `configs/vocab/ja_phones_m8.txt` |
+| 長母音マージスクリプト | `scripts/data/merge_long_vowels.py` |
 
-### 残りの課題
+### 残りの課題（M8）
 
-1. **e→i 長母音混同**（1,915件）: `e e` → `e i` の二重母音混同
-2. **o→u 長母音混同**（1,097件）: `o o` → `o u` の二重母音混同
-3. 長母音トークン `e:` / `o:` 導入の検討（vocab変更が必要）
+1. **データ変換**: 学習データ・WikiPron の長母音マージ（上記 Step 1-2）
+2. **M8 学習実行**: GPU 環境で `ja_m8.yaml` を使って学習（Step 3）
+3. **M8 評価**: WikiPron PER < 3.0% 目標、Prosody F1 ≧ 0.80 維持を確認（Step 4-5）
+4. **CLAUDE.md 更新**: M8 の結果をベストモデルセクションに反映（Step 6）
 
 ### 評価コマンド
 
 ```bash
+# WikiPron 評価（M8）
+CUDA_VISIBLE_DEVICES=0 uv run python scripts/train/eval_g2p.py \
+    --config configs/train/ja_m8.yaml \
+    --checkpoint checkpoints/ja_m8/best_model.pt \
+    --tsv data/eval/ja_wikipron_converted.tsv --beam-size 1 --normalize-ipa --detailed
+
+# ja_test 評価（M8）
+CUDA_VISIBLE_DEVICES=0 uv run python scripts/train/eval_g2p.py \
+    --config configs/train/ja_m8.yaml \
+    --checkpoint checkpoints/ja_m8/best_model.pt \
+    --split test --max-samples 1000 --beam-size 1
+
 # WikiPron 評価（M7 best model）
 CUDA_VISIBLE_DEVICES=0 uv run python scripts/train/eval_g2p.py \
     --config configs/train/ja_m7.yaml \
     --checkpoint checkpoints/ja_m7/best_model.pt \
     --tsv data/eval/ja_wikipron_converted.tsv --beam-size 1 --normalize-ipa --detailed
 
-# ja_test 評価
+# ja_test 評価（M7）
 CUDA_VISIBLE_DEVICES=0 uv run python scripts/train/eval_g2p.py \
     --config configs/train/ja_m7.yaml \
     --checkpoint checkpoints/ja_m7/best_model.pt \
@@ -139,6 +203,9 @@ CUDA_VISIBLE_DEVICES=0 uv run python scripts/train/eval_g2p.py \
 
 ### 注意事項
 
+- M8 は `_m8` phone vocab（46 tokens: M4 の 44 + `e:` + `o:`）を使用。grapheme/prosody vocab は M4 と共通
+- M8 学習前に**必ず学習データの長母音マージ（Step 1-2）を実行**すること。マージ前のデータで学習すると `e:` / `o:` が出現せず学習できない
+- M8 は M7 チェックポイントから resume する設計。phone embedding 層は M8 vocab サイズに自動拡張される
 - M7/M4 チェックポイントは `_m4` vocab（4857 grapheme, 44 phone, 50 prosody）を使用
 - M7 は `ja_m7.yaml`、M4 は `ja_m6a.yaml` で評価すること
 - `ja_improved_v2_pseudo.yaml` は新しい大きい vocab を参照しているため M4/M7 評価には使用不可
