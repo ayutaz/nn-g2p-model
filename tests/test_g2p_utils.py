@@ -548,6 +548,89 @@ class TestIPANormalization(unittest.TestCase):
         """Test that glottal stop is removed."""
         self.assertEqual(normalize_phones(["ʔ", "a"]), ["a"])
 
+    def test_palatalization_superscript(self):
+        """Test Cʲ → C y decomposition (WikiPron narrow IPA)."""
+        self.assertEqual(normalize_phones(["kʲ", "o"]), ["k", "y", "o"])
+        self.assertEqual(normalize_phones(["ɾʲ", "i"]), ["r", "i"])  # allophonic before /i/
+        self.assertEqual(normalize_phones(["ɾʲ", "u"]), ["r", "y", "u"])  # phonemic before /u/
+        self.assertEqual(normalize_phones(["ɡʲ", "a"]), ["g", "y", "a"])
+
+    def test_labialization_superscript(self):
+        """Test Cʷ → C w decomposition (WikiPron narrow IPA)."""
+        self.assertEqual(normalize_phones(["kʷ", "a"]), ["k", "w", "a"])
+
+    def test_velar_approximant(self):
+        """Test ɰ → w normalization."""
+        self.assertEqual(normalize_phones(["ɰ", "a"]), ["w", "a"])
+
+    def test_velar_nasal(self):
+        """Test ŋ → N normalization."""
+        self.assertEqual(normalize_phones(["ŋ"]), ["N"])
+
+    def test_close_central_vowel(self):
+        """Test ɨ → u normalization."""
+        self.assertEqual(normalize_phones(["ɨ"]), ["u"])
+
+    def test_nasalized_velar_approximant(self):
+        """Test ɰ̃ → N (moraic nasal allophone before vowels)."""
+        self.assertEqual(normalize_phones(["ɰ̃", "a"]), ["N", "a"])
+
+    def test_allophonic_palatalization_before_i(self):
+        """Test C y i → C i (allophonic palatalization before /i/)."""
+        # ky i → k i (き = ki, not kyi)
+        self.assertEqual(normalize_phones(["ky", "i"]), ["k", "i"])
+        self.assertEqual(normalize_phones(["ny", "i"]), ["n", "i"])
+        self.assertEqual(normalize_phones(["ry", "i"]), ["r", "i"])
+        self.assertEqual(normalize_phones(["hy", "i"]), ["h", "i"])
+        # Phonemic palatalization before other vowels preserved
+        self.assertEqual(normalize_phones(["ky", "a"]), ["k", "y", "a"])
+        self.assertEqual(normalize_phones(["ky", "o"]), ["k", "y", "o"])
+        self.assertEqual(normalize_phones(["ky", "u"]), ["k", "y", "u"])
+
+    def test_moraic_nasal_allophone_normalization(self):
+        """Test n/m before consonants → N (moraic nasal allophones)."""
+        # n before coronal → N
+        self.assertEqual(normalize_phones(["n", "t", "a"]), ["N", "t", "a"])
+        self.assertEqual(normalize_phones(["n", "d", "a"]), ["N", "d", "a"])
+        self.assertEqual(normalize_phones(["n", "s", "a"]), ["N", "s", "a"])
+        self.assertEqual(normalize_phones(["n", "z", "a"]), ["N", "z", "a"])
+        self.assertEqual(normalize_phones(["n", "r", "a"]), ["N", "r", "a"])
+        self.assertEqual(normalize_phones(["n", "ts", "a"]), ["N", "ts", "a"])
+        self.assertEqual(normalize_phones(["n", "ch", "a"]), ["N", "ch", "a"])
+        self.assertEqual(normalize_phones(["n", "sh", "a"]), ["N", "sh", "a"])
+        self.assertEqual(normalize_phones(["n", "j", "a"]), ["N", "j", "a"])
+        # n n → Q n (gemination rule takes priority over moraic nasal)
+        self.assertEqual(normalize_phones(["n", "n", "a"]), ["Q", "n", "a"])
+        # n before vowel → stays n (な行)
+        self.assertEqual(normalize_phones(["n", "a"]), ["n", "a"])
+        self.assertEqual(normalize_phones(["n", "i"]), ["n", "i"])
+        # m before labial → N
+        self.assertEqual(normalize_phones(["m", "b", "a"]), ["N", "b", "a"])
+        self.assertEqual(normalize_phones(["m", "p", "a"]), ["N", "p", "a"])
+        # m m → Q m (gemination rule takes priority)
+        self.assertEqual(normalize_phones(["m", "m", "a"]), ["Q", "m", "a"])
+        # m before vowel → stays m (ま行)
+        self.assertEqual(normalize_phones(["m", "a"]), ["m", "a"])
+        # m before non-labial consonant → stays m
+        self.assertEqual(normalize_phones(["m", "k", "a"]), ["m", "k", "a"])
+
+    def test_superscript_model_wikipron_match(self):
+        """Test model and WikiPron superscript forms normalize identically."""
+        # Model 'ky o' vs WikiPron 'kʲ o'
+        model = normalize_phones(["ky", "o"])
+        wp = normalize_phones(["kʲ", "o"])
+        self.assertEqual(model, wp)
+
+        # Model 'k i' vs WikiPron 'kʲ i' (allophonic before /i/)
+        model = normalize_phones(["k", "i"])
+        wp = normalize_phones(["kʲ", "i"])
+        self.assertEqual(model, wp)
+
+        # Model 'r y i' vs WikiPron 'ɾʲ i' (allophonic before /i/)
+        model = normalize_phones(["r", "i"])
+        wp = normalize_phones(["ɾʲ", "i"])
+        self.assertEqual(model, wp)
+
 
 class TestPhase2Architecture(unittest.TestCase):
     """Tests for Phase 2: Pre-LN, shared decoder, Conformer, joint CTC."""

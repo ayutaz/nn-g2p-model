@@ -30,6 +30,8 @@ IPA_TO_PHONE = {
     "o̞": "o",
     "ɨᵝ": "u",  # Compressed/devoiced u
     "ɨ": "u",
+    "ɨᵝː": "u u",  # Devoiced long u (compressed)
+    "ɨː": "u u",    # Devoiced long u
 
     # Long vowels (represented with ː)
     "aː": "a a",
@@ -67,6 +69,7 @@ IPA_TO_PHONE = {
     "w": "w",
     "ɰᵝ": "w",
     "ɰ": "w",
+    "ɰ̃": "N",     # Nasalized velar approximant = moraic nasal allophone before vowels
 
     # Affricates
     "t͡s": "ts",

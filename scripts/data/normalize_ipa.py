@@ -47,6 +47,7 @@ VOWEL_NORMALIZE: Dict[str, str] = {
     "i̥": "i",
     "ɪ": "i",
     "ʊ": "u",
+    "ɨ": "u",      # Close central unrounded vowel -> u
     # Long vowels with length mark
     "aː": "a:",
     "iː": "i:",
@@ -78,6 +79,9 @@ CONSONANT_NORMALIZE: Dict[str, str] = {
     "dz": "z",
     "ɡ": "g",      # IPA ɡ (U+0261) -> ASCII g
     "ʔ": "",        # Glottal stop - remove
+    "ɰ": "w",      # Velar approximant -> w (WikiPron uses ɰ for Japanese /w/)
+    "ɰ̃": "N",      # Nasalized velar approximant -> N (moraic nasal before vowels)
+    "ŋ": "N",      # Velar nasal -> N (moraic nasal allophone)
 }
 
 # Geminate consonants that can appear doubled in WikiPron
@@ -105,8 +109,6 @@ def _strip_diacritics(phone: str) -> str:
     superscripts_to_remove = {
         'ᵝ',  # Superscript beta (compressed)
         'ʰ',  # Aspiration
-        'ʲ',  # Palatalization superscript
-        'ʷ',  # Labialization superscript
         '̃',   # Nasalization
     }
     result = []
@@ -172,6 +174,29 @@ def normalize_phones(phones: List[str], source: str = "auto") -> List[str]:
             i += 1
             continue
 
+        # Step 3.5: Palatalization superscript decomposition (kʲ → k y)
+        if 'ʲ' in phone:
+            base = phone.replace('ʲ', '')
+            # Apply consonant normalization to base first
+            if base in CONSONANT_NORMALIZE:
+                base = CONSONANT_NORMALIZE[base]
+            if base:
+                result.append(base)
+            result.append("y")
+            i += 1
+            continue
+
+        # Step 3.6: Labialization superscript decomposition (kʷ → k w)
+        if 'ʷ' in phone:
+            base = phone.replace('ʷ', '')
+            if base in CONSONANT_NORMALIZE:
+                base = CONSONANT_NORMALIZE[base]
+            if base:
+                result.append(base)
+            result.append("w")
+            i += 1
+            continue
+
         # Step 4: Strip diacritics from remaining phones
         stripped = _strip_diacritics(phone)
         if stripped != phone and stripped in VOWEL_NORMALIZE:
@@ -234,7 +259,47 @@ def normalize_phones(phones: List[str], source: str = "auto") -> List[str]:
         result.append(phone)
         i += 1
 
-    return result
+    # Post-processing: Remove allophonic palatalization before /i/
+    # In Japanese, Cy+i → C+i because palatalization is automatic before /i/
+    # WikiPron narrow IPA marks this (kʲi) but model convention doesn't (ki)
+    CONSONANTS = {"k", "g", "n", "h", "b", "m", "r", "p", "d", "f", "t", "s", "z",
+                  "sh", "ch", "ts", "j", "w", "N"}
+    filtered = []
+    j = 0
+    while j < len(result):
+        if (j + 2 < len(result)
+                and result[j] in CONSONANTS
+                and result[j + 1] == "y"
+                and result[j + 2] == "i"):
+            # C y i → C i (allophonic palatalization)
+            filtered.append(result[j])
+            # skip the 'y'
+            j += 2  # next iteration picks up 'i'
+        else:
+            filtered.append(result[j])
+            j += 1
+
+    # Post-processing 2: Moraic nasal allophone normalization
+    # WikiPron narrow IPA uses [n] before coronals and [m] before labials
+    # for the moraic nasal ん, but model convention uses N for all allophones.
+    CORONAL = {"t", "d", "n", "s", "z", "ts", "ch", "j", "sh", "r", "ry"}
+    LABIAL = {"p", "b", "m", "my", "by", "py"}
+    result2 = []
+    k = 0
+    while k < len(filtered):
+        if (k + 1 < len(filtered)
+                and filtered[k] == "n"
+                and filtered[k + 1] in CORONAL):
+            result2.append("N")
+        elif (k + 1 < len(filtered)
+                and filtered[k] == "m"
+                and filtered[k + 1] in LABIAL):
+            result2.append("N")
+        else:
+            result2.append(filtered[k])
+        k += 1
+
+    return result2
 
 
 def normalize_phones_list(phones_list: List[List[str]]) -> List[List[str]]:
@@ -303,6 +368,17 @@ if __name__ == "__main__":
         ("ry u u", "r y u u"),         # ry decomposition
         ("sh i N", "ɕ i ɴ"),          # consonant + nasal normalization
         ("ch a", "tɕ a"),              # affricate normalization
+        ("ky o", "kʲ o"),             # palatalization superscript (kʲ → k y)
+        ("k i", "kʲ i"),              # allophonic palatalization before /i/ (kʲi → ki)
+        ("r i", "ɾʲ i"),              # ɾʲi → ri (allophonic before /i/)
+        ("w a", "ɰ a"),               # ɰ → w
+        ("N a", "ɰ̃ a"),               # ɰ̃ → N (moraic nasal)
+        ("N", "ŋ"),                    # ŋ → N
+        ("k w a", "kʷ a"),            # labialization superscript (kʷ → k w)
+        ("N t a", "n t a"),             # moraic nasal allophone [n] before coronal
+        ("N b a", "m b a"),             # moraic nasal allophone [m] before labial
+        ("n a", "n a"),                 # regular n before vowel (な行) stays n
+        ("m a", "m a"),                 # regular m before vowel (ま行) stays m
     ]
 
     for model, wp in test_cases:
