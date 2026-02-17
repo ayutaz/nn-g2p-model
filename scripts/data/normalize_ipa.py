@@ -119,12 +119,21 @@ def _strip_diacritics(phone: str) -> str:
 
 
 def _merge_long_vowels(tokens: List[str]) -> List[str]:
-    """Merge consecutive identical e/o vowels: e e → e:, o o → o:."""
+    """Merge consecutive identical e/o vowels and e i diphthong:
+       e e → e:, o o → o:, e i → e: (えい = [eː])."""
     merge_set = {"e", "o"}
     result: List[str] = []
     i = 0
     while i < len(tokens):
+        # e i → e: (standard Japanese えい = [eː])
         if (
+            i + 1 < len(tokens)
+            and tokens[i] == "e"
+            and tokens[i + 1] == "i"
+        ):
+            result.append("e:")
+            i += 2
+        elif (
             i + 1 < len(tokens)
             and tokens[i] in merge_set
             and tokens[i] == tokens[i + 1]

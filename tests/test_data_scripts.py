@@ -159,6 +159,41 @@ class TestNormalizeKatakana(unittest.TestCase):
         self.assertEqual(result, "バ")
 
 
+class TestNormalizeIpaMergeLongVowels(unittest.TestCase):
+    """Tests for _merge_long_vowels in normalize_ipa.py."""
+
+    def test_merge_ee_oo(self):
+        """Test e e → e: and o o → o: merging."""
+        from scripts.data.normalize_ipa import _merge_long_vowels
+        self.assertEqual(_merge_long_vowels(["k", "e", "e", "k", "a"]), ["k", "e:", "k", "a"])
+        self.assertEqual(_merge_long_vowels(["k", "o", "o"]), ["k", "o:"])
+        # a a is NOT merged
+        self.assertEqual(_merge_long_vowels(["a", "a"]), ["a", "a"])
+
+    def test_merge_ei_to_long_e(self):
+        """Test e i → e: (えい = [eː] in standard Japanese)."""
+        from scripts.data.normalize_ipa import _merge_long_vowels
+        # Basic e i → e:
+        self.assertEqual(_merge_long_vowels(["s", "e", "i"]), ["s", "e:"])
+        # e i in context
+        self.assertEqual(_merge_long_vowels(["k", "e", "i", "k", "e", "N"]),
+                         ["k", "e:", "k", "e", "N"])
+        # Multiple e i sequences
+        self.assertEqual(_merge_long_vowels(["e", "i", "e", "i"]), ["e:", "e:"])
+        # Standalone i not affected
+        self.assertEqual(_merge_long_vowels(["k", "i"]), ["k", "i"])
+        # e at end of sequence (no i following)
+        self.assertEqual(_merge_long_vowels(["k", "e"]), ["k", "e"])
+
+    def test_merge_priority_ei_over_ee(self):
+        """Test that e i is matched before e e in mixed sequences."""
+        from scripts.data.normalize_ipa import _merge_long_vowels
+        # e e i → e: i (e e matched first, then standalone i)
+        self.assertEqual(_merge_long_vowels(["e", "e", "i"]), ["e:", "i"])
+        # e i e → e: e (e i matched first, then standalone e)
+        self.assertEqual(_merge_long_vowels(["e", "i", "e"]), ["e:", "e"])
+
+
 class TestMergeLongVowels(unittest.TestCase):
     """Tests for merge_long_vowels.py preprocessing."""
 
@@ -173,13 +208,14 @@ class TestMergeLongVowels(unittest.TestCase):
         self.assertEqual(merge_phone_tokens(["e", "e", "e"]), ["e:", "e"])
 
     def test_merge_tsv_line(self):
-        """Test TSV line processing (phones column only)."""
+        """Test TSV line processing (phones and prosody columns)."""
         from scripts.data.merge_long_vowels import merge_tsv_line
         line = "ja\tけいけん\tk e e k e N\t^ k e [ e k e ] N $\t0"
         result = merge_tsv_line(line)
-        # phones (col 2) merged, prosody (col 3) untouched
+        # phones (col 2) merged
         self.assertIn("k e: k e N", result)
-        self.assertIn("^ k e [ e k e ] N $", result)
+        # prosody (col 3) also merged: e [ e → e: [
+        self.assertIn("^ k e: [ k e ] N $", result)
 
     def test_header_skipped(self):
         """Test header line is not modified."""

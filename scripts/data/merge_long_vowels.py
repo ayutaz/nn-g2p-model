@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 """
-Merge consecutive identical long vowels in TSV phone columns.
+Merge consecutive identical long vowels in TSV phone and prosody columns.
 
 Converts:
   e e → e:
   o o → o:
 
-Only modifies the phones column (column 3, 0-indexed column 2).
-Prosody column is left untouched.
+Modifies both the phones column (column 3, 0-indexed column 2) and
+the prosody column (column 4, 0-indexed column 3).  In the prosody
+column, phone tokens may be separated by prosody markers (^ $ [ ] _ # ?);
+the merge skips over these markers and keeps them in place.
 """
 
 import argparse
@@ -20,6 +22,9 @@ HEADER_PREFIX = "lang\tgrapheme\t"
 
 # Vowels to merge when consecutive
 MERGE_VOWELS = {"e", "o"}
+
+# Prosody-only symbols (not phone tokens)
+PROSODY_MARKERS = {"^", "$", "[", "]", "_", "#", "?"}
 
 
 def merge_phone_tokens(tokens: List[str]) -> List[str]:
@@ -40,8 +45,39 @@ def merge_phone_tokens(tokens: List[str]) -> List[str]:
     return result
 
 
+def merge_prosody_tokens(tokens: List[str]) -> List[str]:
+    """Merge consecutive identical vowel phone tokens in prosody sequence.
+
+    Handles prosody markers between the vowels:
+      'e [ e' → 'e: ['
+      'o o'   → 'o:'
+    """
+    result: List[str] = []
+    i = 0
+    while i < len(tokens):
+        if tokens[i] in MERGE_VOWELS:
+            # Look ahead past any prosody markers to find the next phone token
+            j = i + 1
+            markers_between: List[str] = []
+            while j < len(tokens) and tokens[j] in PROSODY_MARKERS:
+                markers_between.append(tokens[j])
+                j += 1
+            # Check if the next phone token is the same vowel
+            if j < len(tokens) and tokens[j] == tokens[i]:
+                result.append(f"{tokens[i]}:")
+                result.extend(markers_between)
+                i = j + 1
+            else:
+                result.append(tokens[i])
+                i += 1
+        else:
+            result.append(tokens[i])
+            i += 1
+    return result
+
+
 def merge_tsv_line(line: str) -> str:
-    """Process a single TSV line, merging phones column only."""
+    """Process a single TSV line, merging both phones and prosody columns."""
     line = line.rstrip("\n")
     if line.startswith(HEADER_PREFIX) or line.startswith("lang\t"):
         return line
@@ -53,6 +89,12 @@ def merge_tsv_line(line: str) -> str:
     tokens = phones_str.split()
     merged = merge_phone_tokens(tokens)
     parts[2] = " ".join(merged)
+    # Column 3 is prosody (0-indexed) — merge phone tokens there too
+    if len(parts) >= 4 and parts[3].strip():
+        prosody_str = parts[3]
+        prosody_tokens = prosody_str.split()
+        merged_prosody = merge_prosody_tokens(prosody_tokens)
+        parts[3] = " ".join(merged_prosody)
     return "\t".join(parts)
 
 

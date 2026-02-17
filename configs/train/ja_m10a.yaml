@@ -1,0 +1,111 @@
+# Japanese G2P - M10a: Resume M9 + Expanded Pseudo Labels (177k) + R-Drop
+# Based on M9 (WikiPron PER 2.17%, Prosody F1 0.834)
+# Changes from M9:
+#   1. Resume from M9 (not M8)
+#   2. Pseudo labels expanded: 20k → 177k (ja_pseudo_teacher_expanded.tsv)
+#   3. R-Drop enabled (alpha=0.3) for better generalization
+#   4. Lower LR (5e-5) for continued training
+#   5. Extended epochs (80) and patience (20) for R-Drop convergence
+
+seed: 13
+device: auto
+
+lang: ja
+
+data:
+  train_tsv: data/train/ja_sentence_train.tsv
+  dev_tsv: data/eval/ja_sentence_dev.tsv
+  test_tsv: data/eval/ja_sentence_test.tsv
+  word_tsv: data/train/ja_train_300k.tsv
+  word_ratio: 0.3
+  max_samples: 0
+  num_workers: 4
+  shuffle: true
+
+vocab:
+  grapheme: configs/vocab/ja_grapheme_m4.txt
+  phones: configs/vocab/ja_phones_m8.txt       # 46 tokens (m4 + e: + o:)
+  prosody_or_stress: configs/vocab/ja_prosody_or_stress_m8.txt  # 52 tokens (m4 + e: + o:)
+
+model:
+  d_model: 384
+  nhead: 6
+  num_encoder_layers: 6
+  num_decoder_layers: 4
+  dim_feedforward: 1536
+  dropout: 0.15
+  norm_first: true
+  shared_decoder: true
+  joint_ctc: true
+  conformer: true
+  conformer_kernel: 15
+
+train:
+  resume_from: checkpoints/ja_m9/best_model.pt  # Resume from M9
+
+  batch_size: 64            # Reduced from 128 (R-Drop 2x forward pass doubles memory)
+  amp: true
+  epochs: 80           # Extended from 50 (R-Drop needs more epochs)
+  lr: 5.0e-5           # Lowered from 1e-4 (continued training)
+  weight_decay: 0.01
+  grad_clip: 1.0
+  max_steps: 0
+  r_drop_alpha: 0.3    # NEW: R-Drop regularization
+  loss_weights:
+    phones: 1.0
+    prosody_or_stress: 0.5
+    ctc: 0.4
+  focal_loss:
+    enabled: true
+    gamma: 2.0
+    phone_class_weights:
+      ky: 3.0
+      ry: 3.0
+      gy: 3.0
+      ny: 2.5
+      hy: 2.5
+      by: 2.5
+      my: 2.5
+      py: 2.5
+      dy: 2.5
+      fy: 2.5
+      ty: 2.5
+      kw: 2.5
+      gw: 2.5
+      "e:": 5.0
+      "o:": 2.0
+    prosody_class_weights:
+      "$": 3.0
+      "]": 2.0
+      "#": 1.5
+      "e:": 3.0
+      "o:": 1.5
+  log_every: 100
+  save_dir: checkpoints/ja_m10a
+  save_name: model.pt
+  scheduler:
+    warmup_steps: 500
+    min_lr: 1.0e-6
+  early_stopping:
+    patience: 20        # Extended from 15 (R-Drop initial loss instability)
+    min_delta: 0.0
+  wandb:
+    enabled: true
+    project: nn-g2p
+    name: ja_m10a
+
+  # Knowledge distillation — expanded pseudo labels
+  kd:
+    pseudo_label_tsv: data/train/ja_pseudo_teacher_expanded.tsv  # 20k → 177k
+    alpha: 0.2
+
+decode:
+  max_len: 512
+  beam_size: 5
+  length_penalty: 1.0
+  max_len_ratio: 3.0
+  repetition_penalty: 1.2
+
+eval:
+  max_samples: 0
+  batch_size: 128
